@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -374,4 +375,853 @@
     <main class="menu-container" id="menuContainer"></main>
 
     <footer class="footer-area">
-      <p class="footer-note" id="footerNote">Made fresh
+      <p class="footer-note" id="footerNote">Made fresh to order • Hygienic mineral water • Sawaliya Bhel</p>
+      <div><span class="live-sync-pill" id="liveSyncBadge">🟡 Connecting Live Sync...</span></div>
+      <div>
+        <button class="admin-trigger-btn" onclick="openPinModal()">
+          <span>🔐</span><span>Admin / Owner Login</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- STICKY CART BAR -->
+  <div class="sticky-cart" id="stickyCart" onclick="openCheckout()" role="button" tabindex="0">
+    <div class="cart-left">
+      <span class="cart-count" id="cartCountText">0 Items</span>
+      <span class="cart-total" id="cartTotalText">₹0</span>
+    </div>
+    <div class="cart-cta"><span id="viewCartText">Checkout</span><span>→</span></div>
+  </div>
+
+  <!-- CHECKOUT MODAL -->
+  <div class="modal-backdrop" id="checkoutModal" onclick="handleBackdropClick(event, 'checkoutModal')">
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+      <div class="modal-header">
+        <h2 class="modal-title" id="checkoutTitle">Your Order &amp; Checkout</h2>
+        <button class="close-btn" onclick="closeCheckout()" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="free-hint" id="freeDeliveryHint"></div>
+        <div class="summary-box" id="orderSummaryBox"></div>
+
+        <form id="checkoutForm" onsubmit="placeWhatsAppOrder(event)" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="custName" id="lblName">Customer Name *</label>
+            <input type="text" id="custName" class="form-input" placeholder="e.g., Rahul Sharma" required />
+            <div class="form-error" id="errName">Please enter your name</div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="custPhone" id="lblPhone">Mobile Number *</label>
+            <input type="tel" id="custPhone" class="form-input" maxlength="10" inputmode="numeric" placeholder="10-digit mobile number" required />
+            <div class="form-error" id="errPhone">Please enter a valid 10-digit mobile number</div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="custAddress" id="lblAddress">Delivery Address / Landmark *</label>
+            <textarea id="custAddress" class="form-textarea" rows="2" placeholder="House/Flat No, Building, Near Landmark..." required></textarea>
+            <div class="form-error" id="errAddress">Please enter your delivery address</div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" id="lblPayment">Payment Method</label>
+            <div class="payment-options">
+              <label class="pay-card selected" id="payCodCard">
+                <input type="radio" name="paymentMethod" value="Cash on Delivery" checked onchange="updatePaymentStyle()" />
+                <span id="txtCod">💵 Cash on Delivery</span>
+              </label>
+              <label class="pay-card" id="payUpiCard">
+                <input type="radio" name="paymentMethod" value="UPI" onchange="updatePaymentStyle()" />
+                <span id="txtUpi">📱 UPI (GPay/PhonePe)</span>
+              </label>
+            </div>
+          </div>
+          <div class="delivery-note" id="checkoutDeliveryNote">ℹ️ Delivery Charge: ₹20 (Free on orders of ₹150+)</div>
+          <button type="submit" class="whatsapp-btn">
+            <span>💬</span><span id="btnPlaceOrder">Place Order on WhatsApp</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- PIN LOCK MODAL -->
+  <div class="modal-backdrop center-modal" id="pinModal" onclick="handleBackdropClick(event, 'pinModal')">
+    <div class="modal-card">
+      <div style="font-size: 2rem;">🔐</div>
+      <h3 style="margin-top: 6px; font-size: 1.1rem; font-weight: 800;">Owner Admin Login</h3>
+      <p style="font-size: 0.8rem; color: var(--muted); margin-top: 4px;">Enter 4-digit PIN (Default: <strong>1234</strong>)</p>
+      <form onsubmit="verifyPin(event)">
+        <input type="password" id="pinInput" class="pin-input" maxlength="4" inputmode="numeric" placeholder="••••" autocomplete="off" />
+        <div class="form-error" id="pinError" style="text-align: center;">Incorrect PIN. Try 1234.</div>
+        <div class="pin-actions">
+          <button type="button" class="btn-secondary" onclick="closePinModal()">Cancel</button>
+          <button type="submit" class="btn-primary">Unlock</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ADMIN PANEL -->
+  <div class="admin-shell hidden" id="adminView">
+    <header class="admin-header">
+      <h2><span>🛠️</span><span>Owner Admin Panel</span></h2>
+      <button class="logout-btn" onclick="logoutAdmin()">Logout ✕</button>
+    </header>
+
+    <div class="admin-body">
+      <div class="firebase-alert hidden" id="adminFirebaseAlert" style="margin:0;">
+        <span>⚠️</span><span id="adminFirebaseErrorText">Firebase not connected.</span>
+      </div>
+
+      <section class="admin-card">
+        <div class="admin-card-title">🏪 Shop Status (Dukan Khuli / Band)</div>
+        <div class="shop-toggle-box" id="adminToggleBox">
+          <div>
+            <div class="toggle-label-main" id="adminStatusTitle">SHOP IS OPEN</div>
+            <div class="toggle-label-sub" id="adminStatusSub">Customers can place orders</div>
+          </div>
+          <label class="switch" aria-label="Toggle Shop Open or Closed">
+            <input type="checkbox" id="adminShopOpenSwitch" onchange="toggleShopStatus()" />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </section>
+
+      <section class="admin-card">
+        <div class="admin-card-title">⚙️ Shop Settings</div>
+        <form onsubmit="saveShopSettings(event)">
+          <div class="form-group">
+            <label class="form-label" for="setShopName">Shop Name</label>
+            <input type="text" id="setShopName" class="form-input" required />
+          </div>
+          <div class="admin-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="setDeliveryFee">Delivery Charge (₹)</label>
+              <input type="number" id="setDeliveryFee" class="form-input" min="0" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="setFreeMin">Free Delivery Min Order (₹)</label>
+              <input type="number" id="setFreeMin" class="form-input" min="0" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="setWhatsapp">WhatsApp Number (with 91)</label>
+            <input type="tel" id="setWhatsapp" class="form-input" placeholder="919876543210" required />
+          </div>
+          <button type="submit" class="save-full-btn">💾 Save Shop Settings</button>
+        </form>
+      </section>
+
+      <section class="admin-card">
+        <div class="admin-card-title">➕ Add New Menu Item</div>
+        <form id="addItemForm" onsubmit="addNewMenuItem(event)">
+          <div class="form-group">
+            <label class="form-label" for="newItemName">Item Name *</label>
+            <input type="text" id="newItemName" class="form-input" placeholder="e.g., Ragda Patties" required />
+          </div>
+          <div class="admin-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="newItemPrice">Price (₹) *</label>
+              <input type="number" id="newItemPrice" class="form-input" min="1" placeholder="40" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="newItemCategory">Category *</label>
+              <select id="newItemCategory" class="form-select">
+                <option value="Pani Puri">Pani Puri</option>
+                <option value="Chaat">Chaat</option>
+                <option value="Family Packs">Family Packs</option>
+                <option value="Extras">Extras</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="newItemEmoji">Emoji / Icon</label>
+            <input type="text" id="newItemEmoji" class="form-input" value="🧆" maxlength="4" />
+            <div class="emoji-chips">
+              <button type="button" class="emoji-chip" onclick="pickEmoji('🟢')">🟢</button>
+              <button type="button" class="emoji-chip" onclick="pickEmoji('🌶️')">🌶️</button>
+              <button type="button" class="emoji-chip" onclick="pickEmoji('🥙')">🥙</button>
+              <button type="button" class="emoji-chip" onclick="pickEmoji('🥣')">🥣</button>
+              <button type="button" class="emoji-chip" onclick="pickEmoji('🥗')">🥗</button>
+              <button type="button" class="emoji-chip" onclick="pickEmoji('🎉')">🎉</button>
+              <button type="button" class="emoji-chip" onclick="pickEmoji('🍾')">🍾</button>
+              <button type="button" class="emoji-chip" onclick="pickEmoji('🍋')">🍋</button>
+            </div>
+          </div>
+          <button type="submit" class="btn-primary" style="width: 100%; padding: 12px;">+ Add Item to Menu</button>
+        </form>
+      </section>
+
+      <section class="admin-card">
+        <div class="admin-card-title">📝 Manage Menu Items (<span id="adminMenuCount">0</span>)</div>
+        <div id="adminMenuList"></div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const ADMIN_PIN = "1234";
+    const CACHE_KEYS = { settings: "sawaliya_cache_settings_v1", menu: "sawaliya_cache_menu_v1" };
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyD-UHyOL78npZR-Wp6DCud6UCEfDcFLPx0",
+      authDomain: "sawaliya-bhel.firebaseapp.com",
+      projectId: "sawaliya-bhel",
+      storageBucket: "sawaliya-bhel.firebasestorage.app",
+      messagingSenderId: "329733717882",
+      appId: "1:329733717882:web:0ac320e966b614303da0c3",
+      measurementId: "G-C7WS2B0TGX"
+    };
+
+    const DEFAULT_SETTINGS = {
+      shopName: "Sawaliya Bhel",
+      isOpen: true,
+      deliveryCharge: 20,
+      freeDeliveryMin: 150,
+      whatsappNumber: "91XXXXXXXXXX"
+    };
+
+    const DEFAULT_MENU = [
+      { id: "reg-pani-puri", sortOrder: 1, category: "Pani Puri", name: "Regular Pani Puri (6 pcs)", nameHi: "रेगुलर पाणी पुरी (6 नग)", desc: "Crispy puris with spiced potato-ragda & teekha-meetha pani", descHi: "कुरकुरीत पुरी, मसाला बटाटा व तिखट-गोड पाणी", price: 20, emoji: "🟢", tag: "Bestseller", inStock: true },
+      { id: "masala-pani-puri", sortOrder: 2, category: "Pani Puri", name: "Masala Pani Puri", nameHi: "मसाला पाणी पुरी", desc: "Extra spicy masala stuffing with crispy boondi & tangy pani", descHi: "झणझणीत मसाला स्टफिंग आणि बुंदीसोबत", price: 30, emoji: "🌶️", tag: "Spicy", inStock: true },
+      { id: "family-pack", sortOrder: 3, category: "Family Packs", name: "Pani Puri Family Pack (50 pcs + 2 Flavored Pani)", nameHi: "फॅमिली पॅक (50 पुरी + 2 फ्लेवर पाणी)", desc: "50 crispy puris, ragda/aloo masala, teekha & meetha pani + boondi", descHi: "50 पुरी, रगडा/बटाटा मसाला, तिखट व गोड पाणी + बुंदी", price: 150, emoji: "🎉", tag: "Party Pack", inStock: true },
+      { id: "sev-puri", sortOrder: 4, category: "Chaat", name: "Sev Puri", nameHi: "शेव पुरी", desc: "Loaded with potatoes, 3 chutneys, onions & crunchy nylon sev", descHi: "बटाटा, ३ प्रकारच्या चटण्या आणि बारीक शेव", price: 40, emoji: "🥙", tag: "Popular", inStock: true },
+      { id: "dahi-puri", sortOrder: 5, category: "Chaat", name: "Dahi Puri", nameHi: "दही पुरी", desc: "Chilled sweet curd, tangy tamarind chutney, masala & sev", descHi: "थंडगार गोड दही, चिंच चटणी आणि शेव", price: 50, emoji: "🥣", tag: "Chef's Special", inStock: true },
+      { id: "sukha-bhel", sortOrder: 6, category: "Chaat", name: "Sukha Bhel", nameHi: "सुकी भेळ", desc: "Crunchy murmura, farsan, peanuts, green chutney & lemon", descHi: "कुरकुरीत चुरमुरे, फरसाण, शेंगदाणे व चटणी", price: 30, emoji: "🥗", tag: "Crispy", inStock: true },
+      { id: "extra-pani", sortOrder: 7, category: "Extras", name: "Extra Pani Bottle (500ml)", nameHi: "एक्स्ट्रा पाणी बॉटल (500ml)", desc: "Chilled mint-coriander teekha pani packed hygienically", descHi: "थंडगार पुदिना-कोथिंबीर तिखट पाणी", price: 30, emoji: "🍾", tag: "Add-on", inStock: true }
+    ];
+
+    const CATEGORIES = [
+      { key: "All", en: "All Items", hi: "सर्व मेनू" },
+      { key: "Pani Puri", en: "Pani Puri", hi: "पाणी पुरी" },
+      { key: "Chaat", en: "Chaat", hi: "चाट & भेळ" },
+      { key: "Family Packs", en: "Family Packs", hi: "फॅमिली पॅक" },
+      { key: "Extras", en: "Extras", hi: "एक्स्ट्रा" }
+    ];
+
+    function clone(obj) { return JSON.parse(JSON.stringify(obj)); }
+    function readCache(key, fallback) {
+      try { const r = localStorage.getItem(key); return r ? JSON.parse(r) : clone(fallback); }
+      catch (e) { return clone(fallback); }
+    }
+    function writeCache(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+    }
+
+    let shopSettings = readCache(CACHE_KEYS.settings, DEFAULT_SETTINGS);
+    let menuItems = readCache(CACHE_KEYS.menu, DEFAULT_MENU);
+    let currentLang = "en";
+    let activeCategory = "All";
+    let cart = {};
+    let isAdminLoggedIn = false;
+    let fb = null;
+    let firebaseConnected = false;
+
+    function getUIText() {
+      const fee = Number(shopSettings.deliveryCharge ?? 20);
+      const minFree = Number(shopSettings.freeDeliveryMin ?? 150);
+      const name = shopSettings.shopName || "Sawaliya Bhel";
+      return {
+        en: {
+          shopTitle: name, shopSubtitle: "Fresh Pani Puri & Chaat Corner",
+          openNow: "Open Now", closedNow: "Closed",
+          closedBanner: "Abhi dukan band hai! Orders are currently paused.",
+          timing: "🕒 Delivery: 11 AM – 8 PM",
+          banner: "Ghar baithe garma-garam Pani Puri mangwayein!",
+          offerStrip: fee === 0 ? "Free Home Delivery on all orders!" : "Delivery Charge: ₹" + fee + " (Free on orders of ₹" + minFree + "+)",
+          add: "+ ADD", outOfStock: "Out of Stock", closedBtn: "Closed",
+          item: "Item", items: "Items", checkout: "Checkout", checkoutTitle: "Your Order & Checkout",
+          subtotal: "Items Total", delivery: "Delivery Charge", free: "FREE", grandTotal: "Grand Total",
+          lblName: "Customer Name *", lblPhone: "Mobile Number *", lblAddress: "Delivery Address / Landmark *",
+          lblPayment: "Payment Method", cod: "💵 Cash on Delivery", upi: "📱 UPI (GPay/PhonePe)",
+          note: "ℹ️ Delivery Charge: ₹" + fee + " (Free on orders of ₹" + minFree + "+)",
+          placeOrder: "Place Order on WhatsApp",
+          footer: "Made fresh to order • Hygienic mineral water • " + name,
+          freeUnlocked: "🎉 Free Delivery Unlocked!",
+          addMoreFree: function (amt) { return "🛵 Add ₹" + amt + " more for FREE delivery (min ₹" + minFree + ")"; }
+        },
+        hi: {
+          shopTitle: name, shopSubtitle: "ताजी पाणी पुरी आणि चाट कॉर्नर",
+          openNow: "सध्या चालू (Open)", closedNow: "बंद (Closed)",
+          closedBanner: "Abhi dukan band hai! सध्या ऑर्डर बंद आहेत.",
+          timing: "🕒 डिलिव्हरी: सकाळी ११ ते रात्री ८",
+          banner: "घर बसल्या गरमा-गरम पाणी पुरी मागवा!",
+          offerStrip: fee === 0 ? "सर्व ऑर्डरवर मोफत होम डिलिव्हरी!" : "डिलिव्हरी चार्ज: ₹" + fee + " (₹" + minFree + "+ ऑर्डरवर मोफत)",
+          add: "+ जोडा", outOfStock: "स्टॉक संपला", closedBtn: "बंद आहे",
+          item: "आयटम", items: "आयटम्स", checkout: "ऑर्डर करा", checkoutTitle: "तुमची ऑर्डर आणि पत्ता",
+          subtotal: "एकूण बिल", delivery: "डिलिव्हरी चार्ज", free: "मोफत (FREE)", grandTotal: "एकूण देय रक्कम",
+          lblName: "तुमचे नाव *", lblPhone: "मोबाईल नंबर *", lblAddress: "डिलिव्हरी पत्ता / जवळची खूण *",
+          lblPayment: "पेमेंट पद्धत", cod: "💵 कॅश ऑन डिलिव्हरी", upi: "📱 UPI (GPay/PhonePe)",
+          note: "ℹ️ डिलिव्हरी चार्ज: ₹" + fee + " (₹" + minFree + "+ वर मोफत डिलिव्हरी)",
+          placeOrder: "WhatsApp वर ऑर्डर पाठवा",
+          footer: "ताजी व स्वच्छ घरपोच सेवा • " + name,
+          freeUnlocked: "🎉 मोफत डिलिव्हरी लागू झाली आहे!",
+          addMoreFree: function (amt) { return "🛵 मोफत डिलिव्हरीसाठी अजून ₹" + amt + " चे आयटम जोडा"; }
+        }
+      }[currentLang];
+    }
+
+    function renderCustomerStore() {
+      sanitizeCart();
+      renderLanguage();
+      updateShopStatusBanner();
+      renderTabs();
+      renderMenu();
+      updateCartUI();
+    }
+
+    function sanitizeCart() {
+      if (!shopSettings.isOpen) { cart = {}; return; }
+      Object.keys(cart).forEach(function (id) {
+        const item = menuItems.find(function (m) { return m.id === id; });
+        if (!item || item.inStock === false) delete cart[id];
+      });
+    }
+
+    function updateShopStatusBanner() {
+      const t = getUIText();
+      const badge = document.getElementById("statusBadge");
+      const text = document.getElementById("statusText");
+      const closedAlert = document.getElementById("closedAlert");
+      if (shopSettings.isOpen) {
+        badge.classList.remove("closed");
+        text.textContent = t.openNow;
+        closedAlert.classList.add("hidden");
+      } else {
+        badge.classList.add("closed");
+        text.textContent = t.closedNow;
+        document.getElementById("closedAlertText").textContent = t.closedBanner;
+        closedAlert.classList.remove("hidden");
+      }
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.getElementById("btnEn").classList.toggle("active", lang === "en");
+      document.getElementById("btnHi").classList.toggle("active", lang === "hi");
+      renderCustomerStore();
+      if (document.getElementById("checkoutModal").classList.contains("open")) renderOrderSummary();
+    }
+
+    function renderLanguage() {
+      const t = getUIText();
+      document.title = (shopSettings.shopName || "Sawaliya Bhel") + " | Fresh Pani Puri & Chaat Delivery";
+      document.getElementById("shopTitle").textContent = t.shopTitle;
+      document.getElementById("shopSubtitle").textContent = t.shopSubtitle;
+      document.getElementById("timingText").textContent = t.timing;
+      document.getElementById("bannerText").textContent = t.banner;
+      document.getElementById("offerStripText").textContent = t.offerStrip;
+      document.getElementById("viewCartText").textContent = t.checkout;
+      document.getElementById("checkoutTitle").textContent = t.checkoutTitle;
+      document.getElementById("lblName").textContent = t.lblName;
+      document.getElementById("lblPhone").textContent = t.lblPhone;
+      document.getElementById("lblAddress").textContent = t.lblAddress;
+      document.getElementById("lblPayment").textContent = t.lblPayment;
+      document.getElementById("txtCod").textContent = t.cod;
+      document.getElementById("txtUpi").textContent = t.upi;
+      document.getElementById("checkoutDeliveryNote").textContent = t.note;
+      document.getElementById("btnPlaceOrder").textContent = t.placeOrder;
+      document.getElementById("footerNote").textContent = t.footer;
+    }
+
+    function renderTabs() {
+      document.getElementById("categoryTabs").innerHTML = CATEGORIES.map(function (cat) {
+        return '<button class="tab-btn ' + (activeCategory === cat.key ? "active" : "") + '" onclick="selectCategory(\'' + cat.key + '\')">' +
+          (currentLang === "hi" ? cat.hi : cat.en) + '</button>';
+      }).join("");
+    }
+
+    function selectCategory(catKey) { activeCategory = catKey; renderTabs(); renderMenu(); }
+
+    function renderMenu() {
+      const container = document.getElementById("menuContainer");
+      const t = getUIText();
+      const categoriesToShow = activeCategory === "All"
+        ? CATEGORIES.filter(function (c) { return c.key !== "All"; })
+        : CATEGORIES.filter(function (c) { return c.key === activeCategory; });
+
+      let html = "";
+      categoriesToShow.forEach(function (cat) {
+        const items = menuItems.filter(function (item) { return item.category === cat.key; });
+        if (!items.length) return;
+        html += '<div class="category-title">🍽️ ' + (currentLang === "hi" ? cat.hi : cat.en) + '</div><div class="menu-list">';
+        items.forEach(function (item) {
+          const isAvailable = item.inStock !== false;
+          const qty = cart[item.id] || 0;
+          const displayName = currentLang === "hi" ? (item.nameHi || item.name) : item.name;
+          const displayDesc = currentLang === "hi" ? (item.descHi || item.desc || "") : (item.desc || "");
+          let actionHtml = "";
+          if (!shopSettings.isOpen) {
+            actionHtml = '<button class="add-btn" disabled>' + t.closedBtn + '</button>';
+          } else if (!isAvailable) {
+            actionHtml = '<button class="add-btn" disabled>' + t.outOfStock + '</button>';
+          } else if (qty === 0) {
+            actionHtml = '<button class="add-btn" onclick="changeQty(\'' + escapeAttr(item.id) + '\', 1)">' + t.add + '</button>';
+          } else {
+            actionHtml = '<div class="stepper"><button onclick="changeQty(\'' + escapeAttr(item.id) + '\', -1)" aria-label="Decrease">−</button><span>' + qty + '</span><button onclick="changeQty(\'' + escapeAttr(item.id) + '\', 1)" aria-label="Increase">+</button></div>';
+          }
+          html +=
+            '<div class="menu-card ' + (!isAvailable ? "out-of-stock" : "") + '">' +
+              '<div class="item-icon" aria-hidden="true">' + escapeHtml(item.emoji || "🧆") + '</div>' +
+              '<div class="item-info">' +
+                (!isAvailable ? '<span class="item-tag oos">' + t.outOfStock + '</span>' : (item.tag ? '<span class="item-tag">' + escapeHtml(item.tag) + '</span>' : "")) +
+                '<div class="item-name">' + escapeHtml(displayName) + '</div>' +
+                (displayDesc ? '<div class="item-desc">' + escapeHtml(displayDesc) + '</div>' : "") +
+                '<div class="item-price">₹' + item.price + '</div>' +
+              '</div>' +
+              '<div class="qty-area">' + actionHtml + '</div>' +
+            '</div>';
+        });
+        html += '</div>';
+      });
+      container.innerHTML = html || '<p style="text-align:center;color:var(--muted);padding:24px;">No items in this category.</p>';
+    }
+
+    function changeQty(itemId, delta) {
+      if (!shopSettings.isOpen) { showToast("Abhi dukan band hai!"); return; }
+      const next = (cart[itemId] || 0) + delta;
+      if (next <= 0) delete cart[itemId];
+      else cart[itemId] = next;
+      renderMenu();
+      updateCartUI();
+    }
+
+    function getCartTotals() {
+      let totalItems = 0, subtotal = 0;
+      Object.entries(cart).forEach(function (entry) {
+        const item = menuItems.find(function (m) { return m.id === entry[0]; });
+        if (item && item.inStock !== false) {
+          totalItems += entry[1];
+          subtotal += Number(item.price) * entry[1];
+        }
+      });
+      const fee = Number(shopSettings.deliveryCharge ?? 20);
+      const minFree = Number(shopSettings.freeDeliveryMin ?? 150);
+      const deliveryCharge = subtotal === 0 ? 0 : (subtotal >= minFree ? 0 : fee);
+      return { totalItems: totalItems, subtotal: subtotal, deliveryCharge: deliveryCharge, grandTotal: subtotal + deliveryCharge };
+    }
+
+    function updateCartUI() {
+      const totals = getCartTotals();
+      const sticky = document.getElementById("stickyCart");
+      const t = getUIText();
+      if (totals.totalItems > 0 && shopSettings.isOpen) {
+        sticky.classList.add("visible");
+        document.getElementById("cartCountText").textContent = totals.totalItems + " " + (totals.totalItems === 1 ? t.item : t.items);
+        document.getElementById("cartTotalText").textContent = "₹" + totals.subtotal;
+      } else {
+        sticky.classList.remove("visible");
+      }
+    }
+
+    function openCheckout() {
+      if (!shopSettings.isOpen) { showToast("Abhi dukan band hai!"); return; }
+      if (getCartTotals().totalItems === 0) return;
+      renderOrderSummary();
+      document.getElementById("checkoutModal").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeCheckout() {
+      document.getElementById("checkoutModal").classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    function handleBackdropClick(e, modalId) {
+      if (e.target.id === modalId) {
+        if (modalId === "checkoutModal") closeCheckout();
+        if (modalId === "pinModal") closePinModal();
+      }
+    }
+
+    function renderOrderSummary() {
+      const totals = getCartTotals();
+      const t = getUIText();
+      const minFree = Number(shopSettings.freeDeliveryMin ?? 150);
+      const hintEl = document.getElementById("freeDeliveryHint");
+      if (totals.deliveryCharge === 0) {
+        hintEl.className = "free-hint unlocked";
+        hintEl.textContent = t.freeUnlocked;
+      } else {
+        hintEl.className = "free-hint";
+        hintEl.textContent = t.addMoreFree(minFree - totals.subtotal);
+      }
+
+      let rows = "";
+      Object.entries(cart).forEach(function (entry) {
+        const item = menuItems.find(function (m) { return m.id === entry[0]; });
+        if (!item) return;
+        const name = currentLang === "hi" ? (item.nameHi || item.name) : item.name;
+        rows += '<div class="summary-item"><span>' + entry[1] + ' × ' + escapeHtml(name) + '</span><strong>₹' + (Number(item.price) * entry[1]) + '</strong></div>';
+      });
+      rows +=
+        '<div class="summary-divider"></div>' +
+        '<div class="summary-item"><span>' + t.subtotal + '</span><span>₹' + totals.subtotal + '</span></div>' +
+        '<div class="summary-item"><span>' + t.delivery + '</span><span style="color:' + (totals.deliveryCharge === 0 ? "#16a34a" : "inherit") + ';font-weight:700;">' + (totals.deliveryCharge === 0 ? t.free : "₹" + totals.deliveryCharge) + '</span></div>' +
+        '<div class="summary-divider"></div>' +
+        '<div class="summary-item summary-total"><span>' + t.grandTotal + '</span><span>₹' + totals.grandTotal + '</span></div>';
+      document.getElementById("orderSummaryBox").innerHTML = rows;
+    }
+
+    function updatePaymentStyle() {
+      const selected = document.querySelector('input[name="paymentMethod"]:checked').value;
+      document.getElementById("payCodCard").classList.toggle("selected", selected === "Cash on Delivery");
+      document.getElementById("payUpiCard").classList.toggle("selected", selected === "UPI");
+    }
+
+    function placeWhatsAppOrder(e) {
+      e.preventDefault();
+      if (!shopSettings.isOpen) { closeCheckout(); showToast("Abhi dukan band hai!"); return; }
+      const name = document.getElementById("custName").value.trim();
+      const phone = document.getElementById("custPhone").value.trim().replace(/\D/g, "");
+      const address = document.getElementById("custAddress").value.trim();
+      const payment = document.querySelector('input[name="paymentMethod"]:checked').value;
+
+      let valid = true;
+      document.getElementById("errName").style.display = name ? "none" : "block";
+      if (!name) valid = false;
+      const phoneValid = /^\d{10}$/.test(phone);
+      document.getElementById("errPhone").style.display = phoneValid ? "none" : "block";
+      if (!phoneValid) valid = false;
+      document.getElementById("errAddress").style.display = address ? "none" : "block";
+      if (!address) valid = false;
+      if (!valid) return;
+
+      const totals = getCartTotals();
+      let itemLines = "";
+      Object.entries(cart).forEach(function (entry, index) {
+        const item = menuItems.find(function (m) { return m.id === entry[0]; });
+        if (item) itemLines += (index + 1) + ". " + item.name + " × " + entry[1] + " = ₹" + (Number(item.price) * entry[1]) + "\n";
+      });
+
+      const message =
+        "*🌶️ NEW ORDER - " + (shopSettings.shopName || "Sawaliya Bhel").toUpperCase() + " 🧆*\n\n" +
+        "*Order Items:*\n" + itemLines +
+        "\n----------------------------\n*Subtotal:* ₹" + totals.subtotal +
+        "\n*Delivery Charge:* " + (totals.deliveryCharge === 0 ? "FREE" : "₹" + totals.deliveryCharge) +
+        "\n*Grand Total:* *₹" + totals.grandTotal + "*\n----------------------------\n\n" +
+        "*Customer Details:*\n👤 *Name:* " + name + "\n📞 *Mobile:* " + phone + "\n📍 *Address:* " + address + "\n💳 *Payment:* " + payment;
+
+      const cleanWa = (shopSettings.whatsappNumber || "").replace(/\D/g, "") || "91XXXXXXXXXX";
+      window.open("https://wa.me/" + cleanWa + "?text=" + encodeURIComponent(message), "_blank");
+    }
+
+    // Admin Panel
+    function openPinModal() {
+      document.getElementById("pinInput").value = "";
+      document.getElementById("pinError").style.display = "none";
+      document.getElementById("pinModal").classList.add("open");
+      setTimeout(function () { document.getElementById("pinInput").focus(); }, 100);
+    }
+    function closePinModal() { document.getElementById("pinModal").classList.remove("open"); }
+    function verifyPin(e) {
+      e.preventDefault();
+      if (document.getElementById("pinInput").value.trim() === ADMIN_PIN) {
+        closePinModal();
+        openAdminPanel();
+      } else {
+        document.getElementById("pinError").style.display = "block";
+        document.getElementById("pinInput").value = "";
+        document.getElementById("pinInput").focus();
+      }
+    }
+    function openAdminPanel() {
+      isAdminLoggedIn = true;
+      document.getElementById("customerView").classList.add("hidden");
+      document.getElementById("stickyCart").classList.remove("visible");
+      document.getElementById("adminView").classList.remove("hidden");
+      window.scrollTo(0, 0);
+      renderAdminPanel();
+    }
+    function logoutAdmin() {
+      isAdminLoggedIn = false;
+      document.getElementById("adminView").classList.add("hidden");
+      document.getElementById("customerView").classList.remove("hidden");
+      window.scrollTo(0, 0);
+      renderCustomerStore();
+      showToast("Returned to Customer View");
+    }
+    function renderAdminPanel() { renderAdminStatusToggle(); renderAdminSettingsForm(); renderAdminMenuList(); }
+
+    function renderAdminStatusToggle() {
+      const box = document.getElementById("adminToggleBox");
+      const sw = document.getElementById("adminShopOpenSwitch");
+      const title = document.getElementById("adminStatusTitle");
+      const sub = document.getElementById("adminStatusSub");
+      sw.checked = Boolean(shopSettings.isOpen);
+      if (shopSettings.isOpen) {
+        box.classList.remove("closed"); title.textContent = "SHOP IS OPEN"; sub.textContent = "Customers can browse and order";
+      } else {
+        box.classList.add("closed"); title.textContent = "SHOP IS CLOSED"; sub.textContent = 'Customers see: "Abhi dukan band hai"';
+      }
+    }
+
+    async function toggleShopStatus() {
+      const newStatus = document.getElementById("adminShopOpenSwitch").checked;
+      shopSettings.isOpen = newStatus;
+      writeCache(CACHE_KEYS.settings, shopSettings);
+      renderAdminStatusToggle();
+      if (!fb) { showToast("Saved locally (Firebase offline)"); return; }
+      showToast("Saving...");
+      try {
+        await fb.setDoc(fb.settingsDocRef, { isOpen: newStatus }, { merge: true });
+        showToast(newStatus ? "Saved! Shop is OPEN 🟢" : "Saved! Shop is CLOSED 🔴");
+      } catch (err) {
+        showFirebaseError("Failed to save shop status: " + (err.code || err.message));
+      }
+    }
+
+    function renderAdminSettingsForm() {
+      document.getElementById("setShopName").value = shopSettings.shopName || "Sawaliya Bhel";
+      document.getElementById("setDeliveryFee").value = shopSettings.deliveryCharge ?? 20;
+      document.getElementById("setFreeMin").value = shopSettings.freeDeliveryMin ?? 150;
+      document.getElementById("setWhatsapp").value = shopSettings.whatsappNumber || "91XXXXXXXXXX";
+    }
+
+    async function saveShopSettings(e) {
+      e.preventDefault();
+      const updated = {
+        shopName: document.getElementById("setShopName").value.trim() || "Sawaliya Bhel",
+        deliveryCharge: Math.max(0, Number(document.getElementById("setDeliveryFee").value) || 0),
+        freeDeliveryMin: Math.max(0, Number(document.getElementById("setFreeMin").value) || 0),
+        whatsappNumber: document.getElementById("setWhatsapp").value.trim() || "91XXXXXXXXXX"
+      };
+      shopSettings = Object.assign({}, shopSettings, updated);
+      writeCache(CACHE_KEYS.settings, shopSettings);
+      if (!fb) { showToast("Saved locally (Firebase offline)"); return; }
+      showToast("Saving...");
+      try {
+        await fb.setDoc(fb.settingsDocRef, updated, { merge: true });
+        showToast("Saved! ✅");
+      } catch (err) {
+        showFirebaseError("Failed to save settings: " + (err.code || err.message));
+      }
+    }
+
+    function pickEmoji(em) { document.getElementById("newItemEmoji").value = em; }
+
+    async function addNewMenuItem(e) {
+      e.preventDefault();
+      const name = document.getElementById("newItemName").value.trim();
+      const price = Number(document.getElementById("newItemPrice").value);
+      const category = document.getElementById("newItemCategory").value;
+      const emoji = document.getElementById("newItemEmoji").value.trim() || "🧆";
+      if (!name || !price || price <= 0) return;
+
+      const payload = { name: name, nameHi: name, price: price, category: category, emoji: emoji, inStock: true, tag: "Fresh", sortOrder: menuItems.length + 10, createdAt: Date.now() };
+      if (!fb) {
+        menuItems.push(Object.assign({ id: "local-" + Date.now() }, payload));
+        writeCache(CACHE_KEYS.menu, menuItems);
+        document.getElementById("addItemForm").reset();
+        document.getElementById("newItemEmoji").value = "🧆";
+        renderAdminMenuList();
+        showToast("Added locally (Firebase offline)");
+        return;
+      }
+      showToast("Saving...");
+      try {
+        await fb.addDoc(fb.menuCollectionRef, payload);
+        document.getElementById("addItemForm").reset();
+        document.getElementById("newItemEmoji").value = "🧆";
+        showToast('Saved! Added "' + name + '" ✅');
+      } catch (err) {
+        showFirebaseError("Failed to add item: " + (err.code || err.message));
+      }
+    }
+
+    function renderAdminMenuList() {
+      const listEl = document.getElementById("adminMenuList");
+      document.getElementById("adminMenuCount").textContent = menuItems.length;
+      if (menuItems.length === 0) { listEl.innerHTML = '<p style="color:#64748b;font-size:0.85rem;">No items in menu. Add one above!</p>'; return; }
+      const catOptions = ["Pani Puri", "Chaat", "Family Packs", "Extras"];
+      listEl.innerHTML = menuItems.map(function (item) {
+        const isStock = item.inStock !== false;
+        const safeId = escapeAttr(item.id);
+        return (
+          '<div class="admin-item-card">' +
+            '<div class="admin-item-top"><div class="admin-item-emoji">' + escapeHtml(item.emoji || "🧆") + '</div>' +
+            '<input type="text" class="form-input" value="' + escapeAttr(item.name) + '" onchange="updateItemField(\'' + safeId + '\', \'name\', this.value)" aria-label="Item Name" /></div>' +
+            '<div class="admin-grid-2">' +
+              '<div><label class="form-label">Price (₹)</label><input type="number" class="form-input" min="1" value="' + item.price + '" onchange="updateItemField(\'' + safeId + '\', \'price\', this.value)" /></div>' +
+              '<div><label class="form-label">Category</label><select class="form-select" onchange="updateItemField(\'' + safeId + '\', \'category\', this.value)">' +
+                catOptions.map(function (c) { return '<option value="' + c + '" ' + (item.category === c ? "selected" : "") + '>' + c + '</option>'; }).join("") +
+              '</select></div>' +
+            '</div>' +
+            '<div class="admin-item-controls">' +
+              '<div class="stock-toggle-wrap"><label class="switch switch-sm"><input type="checkbox" ' + (isStock ? "checked" : "") + ' onchange="updateItemField(\'' + safeId + '\', \'inStock\', this.checked)" /><span class="slider"></span></label>' +
+              '<span style="color:' + (isStock ? "#16a34a" : "#dc2626") + ';">' + (isStock ? "In Stock" : "Out of Stock") + '</span></div>' +
+              '<button type="button" class="delete-btn" onclick="deleteMenuItem(\'' + safeId + '\', \'' + escapeAttr(item.name) + '\')">🗑️ Delete</button>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join("");
+    }
+
+    async function updateItemField(itemId, field, value) {
+      const patch = {};
+      if (field === "name") {
+        const trimmed = value.trim();
+        if (!trimmed) { renderAdminMenuList(); return; }
+        patch.name = trimmed; patch.nameHi = trimmed;
+      } else if (field === "price") {
+        const num = Number(value);
+        if (!num || num <= 0) { renderAdminMenuList(); return; }
+        patch.price = num;
+      } else if (field === "category") {
+        patch.category = value;
+      } else if (field === "inStock") {
+        patch.inStock = Boolean(value);
+      }
+
+      const localIdx = menuItems.findIndex(function (m) { return m.id === itemId; });
+      if (localIdx !== -1) { Object.assign(menuItems[localIdx], patch); writeCache(CACHE_KEYS.menu, menuItems); }
+      if (!fb) { renderAdminMenuList(); showToast("Saved locally (Firebase offline)"); return; }
+      showToast("Saving...");
+      try {
+        await fb.updateDoc(fb.doc(fb.db, "menuItems", itemId), patch);
+        showToast("Saved! ✅");
+      } catch (err) {
+        showFirebaseError("Failed to update item: " + (err.code || err.message));
+      }
+    }
+
+    async function deleteMenuItem(itemId, itemName) {
+      if (!confirm('Delete "' + itemName + '" from menu?')) return;
+      if (!fb) {
+        menuItems = menuItems.filter(function (m) { return m.id !== itemId; });
+        writeCache(CACHE_KEYS.menu, menuItems);
+        renderAdminMenuList();
+        showToast("Deleted locally");
+        return;
+      }
+      showToast("Deleting...");
+      try {
+        await fb.deleteDoc(fb.doc(fb.db, "menuItems", itemId));
+        showToast("Deleted! 🗑️");
+      } catch (err) {
+        showFirebaseError("Failed to delete item: " + (err.code || err.message));
+      }
+    }
+
+    // Safe Firebase Init + Visible Fallback Banner
+    function showFirebaseError(reason) {
+      firebaseConnected = false;
+      const msg = "Live database connection issue (" + reason + "). Showing fallback/cached menu. Check internet or Firebase Firestore Rules.";
+      document.getElementById("firebaseErrorText").textContent = msg;
+      document.getElementById("firebaseErrorAlert").classList.remove("hidden");
+      document.getElementById("adminFirebaseErrorText").textContent = msg;
+      document.getElementById("adminFirebaseAlert").classList.remove("hidden");
+      const pill = document.getElementById("liveSyncBadge");
+      pill.className = "live-sync-pill error";
+      pill.textContent = "🔴 Live Sync Offline (Fallback Mode)";
+    }
+
+    function markFirebaseConnected() {
+      firebaseConnected = true;
+      document.getElementById("firebaseErrorAlert").classList.add("hidden");
+      document.getElementById("adminFirebaseAlert").classList.add("hidden");
+      const pill = document.getElementById("liveSyncBadge");
+      pill.className = "live-sync-pill connected";
+      pill.textContent = "🟢 Live Sync Connected";
+    }
+
+    async function initFirebaseSafely() {
+      const timeoutId = setTimeout(function () {
+        if (!firebaseConnected) showFirebaseError("Connection timed out");
+      }, 7000);
+
+      try {
+        const mods = await Promise.all([
+          import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"),
+          import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js")
+        ]);
+        const appMod = mods[0], fsMod = mods[1];
+        const app = appMod.initializeApp(firebaseConfig);
+        const db = fsMod.getFirestore(app);
+        const settingsDocRef = fsMod.doc(db, "settings", "shop");
+        const menuCollectionRef = fsMod.collection(db, "menuItems");
+
+        fb = {
+          db: db, settingsDocRef: settingsDocRef, menuCollectionRef: menuCollectionRef,
+          doc: fsMod.doc, setDoc: fsMod.setDoc, addDoc: fsMod.addDoc,
+          updateDoc: fsMod.updateDoc, deleteDoc: fsMod.deleteDoc
+        };
+
+        const settingsSnap = await fsMod.getDoc(settingsDocRef);
+        if (!settingsSnap.exists()) await fsMod.setDoc(settingsDocRef, DEFAULT_SETTINGS);
+
+        const menuSnap = await fsMod.getDocs(menuCollectionRef);
+        if (menuSnap.empty) {
+          await Promise.all(DEFAULT_MENU.map(function (item) {
+            const copy = clone(item); const id = copy.id; delete copy.id;
+            return fsMod.setDoc(fsMod.doc(db, "menuItems", id), copy);
+          }));
+        }
+
+        fsMod.onSnapshot(settingsDocRef, function (docSnap) {
+          clearTimeout(timeoutId);
+          markFirebaseConnected();
+          if (docSnap.exists()) {
+            shopSettings = Object.assign({}, DEFAULT_SETTINGS, docSnap.data());
+            writeCache(CACHE_KEYS.settings, shopSettings);
+          }
+          renderCustomerStore();
+          if (isAdminLoggedIn) { renderAdminStatusToggle(); renderAdminSettingsForm(); }
+          if (document.getElementById("checkoutModal").classList.contains("open")) {
+            if (!shopSettings.isOpen) { closeCheckout(); showToast("Abhi dukan band hai!"); }
+            else renderOrderSummary();
+          }
+        }, function (err) {
+          clearTimeout(timeoutId);
+          showFirebaseError(err.code || err.message || "settings listener error");
+        });
+
+        fsMod.onSnapshot(menuCollectionRef, function (querySnapshot) {
+          clearTimeout(timeoutId);
+          markFirebaseConnected();
+          const items = [];
+          querySnapshot.forEach(function (d) { items.push(Object.assign({ id: d.id }, d.data())); });
+          items.sort(function (a, b) {
+            const oa = a.sortOrder ?? 9999, ob = b.sortOrder ?? 9999;
+            if (oa !== ob) return oa - ob;
+            const ca = a.createdAt ?? 0, cb = b.createdAt ?? 0;
+            if (ca !== cb) return ca - cb;
+            return (a.name || "").localeCompare(b.name || "");
+          });
+          menuItems = items;
+          writeCache(CACHE_KEYS.menu, menuItems);
+          renderCustomerStore();
+          if (isAdminLoggedIn) renderAdminMenuList();
+          if (document.getElementById("checkoutModal").classList.contains("open")) {
+            if (getCartTotals().totalItems === 0) closeCheckout();
+            else renderOrderSummary();
+          }
+        }, function (err) {
+          clearTimeout(timeoutId);
+          showFirebaseError(err.code || err.message || "menu listener error");
+        });
+      } catch (err) {
+        clearTimeout(timeoutId);
+        console.error("Firebase init failed:", err);
+        showFirebaseError(err.code || err.message || "CDN blocked or offline");
+      }
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { el.classList.remove("show"); }, 2200);
+    }
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+    function escapeAttr(str) { return escapeHtml(str).replace(/'/g, "&#39;"); }
+
+    renderCustomerStore();
+    initFirebaseSafely();
+  </script>
+</body>
+</html>
+```
