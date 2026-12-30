@@ -50,10 +50,7 @@
     .brand-name { font-size: 1.32rem; font-weight: 800; letter-spacing: -0.3px; line-height: 1.15; }
     .brand-sub { font-size: 0.78rem; opacity: 0.92; margin-top: 2px; }
     .lang-toggle { display: inline-flex; background: rgba(255, 255, 255, 0.2); border-radius: 20px; padding: 3px; flex-shrink: 0; }
-    .lang-btn {
-      border: none; background: transparent; color: #fff; font-size: 0.72rem;
-      font-weight: 700; padding: 5px 9px; border-radius: 16px; cursor: pointer;
-    }
+    .lang-btn { border: none; background: transparent; color: #fff; font-size: 0.72rem; font-weight: 700; padding: 5px 9px; border-radius: 16px; cursor: pointer; }
     .lang-btn.active { background: #fff; color: var(--red); }
 
     .meta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
@@ -75,7 +72,6 @@
     }
     .promo-banner span.emoji { font-size: 1.35rem; flex-shrink: 0; }
 
-    /* Banners */
     .closed-alert {
       margin: 12px 16px 0; background: #fee2e2; border: 1.5px solid #ef4444; color: #991b1b;
       padding: 12px 14px; border-radius: 14px; display: flex; align-items: center;
@@ -212,10 +208,52 @@
     .payment-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .pay-card {
       border: 1.5px solid #e5e7eb; border-radius: 12px; padding: 10px;
-      display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 0.84rem; font-weight: 700;
+      display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 0.8rem; font-weight: 700;
     }
-    .pay-card input { accent-color: var(--red); width: 16px; height: 16px; }
+    .pay-card input { accent-color: var(--red); width: 16px; height: 16px; flex-shrink: 0; }
     .pay-card.selected { border-color: var(--red); background: #fef2f2; color: var(--red); }
+
+    /* Direct UPI Payment Box */
+    .upi-box {
+      margin-top: 10px; background: #f8fafc; border: 1.5px solid #cbd5e1;
+      border-radius: 14px; padding: 14px; text-align: center;
+    }
+    .upi-title { font-size: 0.86rem; font-weight: 800; color: #0f172a; margin-bottom: 8px; }
+    .upi-qr-wrap {
+      background: #fff; display: inline-flex; padding: 8px; border-radius: 12px;
+      border: 1px solid #e2e8f0; margin-bottom: 10px;
+    }
+    .upi-qr-img { width: 168px; height: 168px; display: block; border-radius: 6px; }
+    .upi-app-btn {
+      display: flex; align-items: center; justify-content: center; gap: 7px;
+      width: 100%; text-decoration: none;
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+      color: #fff; font-size: 0.9rem; font-weight: 800;
+      padding: 11px 14px; border-radius: 12px; margin-bottom: 10px;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+    }
+    .upi-copy-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: #fff; border: 1px solid #e2e8f0; border-radius: 10px;
+      padding: 7px 10px; margin-bottom: 12px; font-size: 0.8rem;
+    }
+    .upi-id-text { font-weight: 700; color: #1e293b; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .copy-upi-btn {
+      border: none; background: #e2e8f0; color: #0f172a; font-size: 0.74rem;
+      font-weight: 800; padding: 5px 10px; border-radius: 8px; cursor: pointer; flex-shrink: 0;
+    }
+    .upi-check-row {
+      display: flex; align-items: center; gap: 8px; text-align: left;
+      font-size: 0.8rem; font-weight: 700; color: #166534;
+      background: #dcfce7; border: 1px solid #86efac; border-radius: 10px;
+      padding: 8px 10px; cursor: pointer; margin-top: 8px;
+    }
+    .upi-check-row input { width: 17px; height: 17px; accent-color: var(--green); flex-shrink: 0; }
+    .upi-unconfigured {
+      font-size: 0.8rem; color: #9a3412; background: #fff7ed;
+      border: 1px solid #fed7aa; padding: 10px; border-radius: 10px; font-weight: 600;
+    }
+
     .delivery-note {
       font-size: 0.78rem; color: #7c2d12; background: #fff7ed; border: 1px solid #fed7aa;
       padding: 8px 10px; border-radius: 10px; margin: 12px 0 16px; font-weight: 600;
@@ -242,9 +280,7 @@
       font-size: 0.72rem; font-weight: 600; padding: 6px 14px; border-radius: 999px;
       cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
     }
-    .admin-trigger-btn.logged-in {
-      background: #dcfce7; color: #166534; border-color: #86efac; font-weight: 700;
-    }
+    .admin-trigger-btn.logged-in { background: #dcfce7; color: #166534; border-color: #86efac; font-weight: 700; }
 
     .login-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
     .btn-primary { background: var(--red); color: #fff; border: none; border-radius: 12px; padding: 11px 14px; font-weight: 800; font-size: 0.9rem; cursor: pointer; }
@@ -263,7 +299,6 @@
     .store-back-btn { background: rgba(255, 255, 255, 0.14); color: #fff; border: none; padding: 6px 10px; border-radius: 9px; font-size: 0.74rem; font-weight: 700; cursor: pointer; }
     .logout-btn { background: #ef4444; color: #fff; border: none; padding: 6px 10px; border-radius: 9px; font-size: 0.74rem; font-weight: 800; cursor: pointer; }
 
-    /* Admin Nav Tabs */
     .admin-tabs {
       display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
       padding: 12px 14px 4px; background: #f1f5f9; position: sticky; top: 53px; z-index: 25;
@@ -274,16 +309,12 @@
       cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;
     }
     .admin-tab-btn.active { background: #0f172a; border-color: #0f172a; color: #fff; box-shadow: 0 4px 10px rgba(15, 23, 42, 0.18); }
-    .badge-count {
-      background: var(--red); color: #fff; font-size: 0.7rem; font-weight: 800;
-      padding: 2px 7px; border-radius: 999px;
-    }
+    .badge-count { background: var(--red); color: #fff; font-size: 0.7rem; font-weight: 800; padding: 2px 7px; border-radius: 999px; }
 
     .admin-body { padding: 10px 14px 20px; display: flex; flex-direction: column; gap: 14px; }
     .admin-card { background: #fff; border-radius: 16px; padding: 14px; border: 1px solid #e2e8f0; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04); }
     .admin-card-title { font-size: 0.96rem; font-weight: 800; color: #0f172a; margin-bottom: 12px; display: flex; align-items: center; gap: 6px; }
 
-    /* Alert & Notification Bar inside Admin */
     .alert-bar {
       background: #fff; border: 1px solid #cbd5e1; border-radius: 14px; padding: 10px 12px;
       display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 0.78rem;
@@ -294,7 +325,6 @@
     }
     .enable-alerts-btn.enabled { background: #16a34a; }
 
-    /* New Order Highlighted Banner */
     .new-order-banner {
       background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
       color: #fff; padding: 13px 14px; border-radius: 14px;
@@ -304,7 +334,6 @@
     }
     @keyframes bounceIn { 0% { transform: scale(0.95); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
 
-    /* Order Cards */
     .order-card {
       background: #fff; border-radius: 16px; padding: 14px;
       border: 1.5px solid #e2e8f0; box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
@@ -317,15 +346,18 @@
     .order-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
     .order-id { font-size: 0.82rem; font-weight: 800; color: #0f172a; }
     .order-time { font-size: 0.72rem; color: #64748b; font-weight: 600; }
-    .order-status-pill {
-      font-size: 0.72rem; font-weight: 800; padding: 3px 9px; border-radius: 999px;
-    }
+    .order-status-pill { font-size: 0.72rem; font-weight: 800; padding: 3px 9px; border-radius: 999px; }
     .pill-New { background: #fee2e2; color: #b91c1c; }
     .pill-Preparing { background: #ffedd5; color: #c2410c; }
     .pill-Out { background: #dbeafe; color: #1d4ed8; }
     .pill-Delivered { background: #dcfce7; color: #15803d; }
 
     .order-customer { font-size: 0.84rem; color: #1e293b; margin-bottom: 8px; line-height: 1.5; }
+    .utr-badge {
+      display: inline-block; margin-top: 4px; background: #ede9fe; color: #5b21b6;
+      border: 1px solid #c4b5fd; font-size: 0.76rem; font-weight: 800;
+      padding: 3px 8px; border-radius: 8px;
+    }
     .order-items-box {
       background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px;
       padding: 8px 10px; font-size: 0.8rem; margin-bottom: 8px;
@@ -351,7 +383,6 @@
     }
     .step-btn.active { background: #0f172a; border-color: #0f172a; color: #fff; }
 
-    /* Shop Toggle & Menu Editor */
     .shop-toggle-box {
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
       padding: 12px 14px; border-radius: 14px; background: var(--green-bg); border: 1.5px solid #86efac;
@@ -502,6 +533,7 @@
             <textarea id="custAddress" class="form-textarea" rows="2" placeholder="House/Flat No, Building, Near Landmark..." required></textarea>
             <div class="form-error" id="errAddress">Please enter your delivery address</div>
           </div>
+
           <div class="form-group">
             <label class="form-label" id="lblPayment">Payment Method</label>
             <div class="payment-options">
@@ -510,11 +542,15 @@
                 <span id="txtCod">💵 Cash on Delivery</span>
               </label>
               <label class="pay-card" id="payUpiCard">
-                <input type="radio" name="paymentMethod" value="UPI" onchange="updatePaymentStyle()" />
-                <span id="txtUpi">📱 UPI (GPay/PhonePe)</span>
+                <input type="radio" name="paymentMethod" value="UPI / Online Payment" onchange="updatePaymentStyle()" />
+                <span id="txtUpi">📱 UPI / Online Payment</span>
               </label>
             </div>
+
+            <!-- DYNAMIC DIRECT UPI PAYMENT BOX -->
+            <div class="upi-box hidden" id="upiPaymentBox"></div>
           </div>
+
           <div class="delivery-note" id="checkoutDeliveryNote">ℹ️ Delivery Charge: ₹20 (Free on orders of ₹150+)</div>
           <button type="submit" class="whatsapp-btn" id="placeOrderBtn">
             <span>💬</span><span id="btnPlaceOrder">Place Order on WhatsApp</span>
@@ -575,7 +611,6 @@
         <span>⚠️</span><span id="adminFirebaseErrorText">Firebase not connected.</span>
       </div>
 
-      <!-- NEW ORDER HIGHLIGHT BANNER -->
       <div class="new-order-banner hidden" id="newOrderBanner">
         <div>
           <div style="font-weight:800;font-size:0.95rem;">🔔 Naya Order Aaya Hai!</div>
@@ -616,7 +651,7 @@
         </section>
 
         <section class="admin-card">
-          <div class="admin-card-title">⚙️ Shop Settings</div>
+          <div class="admin-card-title">⚙️ Shop &amp; UPI Settings</div>
           <form onsubmit="saveShopSettings(event)">
             <div class="form-group">
               <label class="form-label" for="setShopName">Shop Name</label>
@@ -628,13 +663,23 @@
                 <input type="number" id="setDeliveryFee" class="form-input" min="0" required />
               </div>
               <div class="form-group">
-                <label class="form-label" for="setFreeMin">Free Delivery Min Order (₹)</label>
+                <label class="form-label" for="setFreeMin">Free Delivery Min (₹)</label>
                 <input type="number" id="setFreeMin" class="form-input" min="0" required />
               </div>
             </div>
             <div class="form-group">
               <label class="form-label" for="setWhatsapp">WhatsApp Number (10 digits or with 91)</label>
               <input type="tel" id="setWhatsapp" class="form-input" placeholder="919876543210" required />
+            </div>
+            <div class="admin-grid-2">
+              <div class="form-group">
+                <label class="form-label" for="setUpiId">Shop UPI ID</label>
+                <input type="text" id="setUpiId" class="form-input" placeholder="sawaliyabhel@ybl" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="setPayeeName">UPI Payee Name</label>
+                <input type="text" id="setPayeeName" class="form-input" placeholder="Sawaliya Bhel" />
+              </div>
             </div>
             <button type="submit" class="save-full-btn">💾 Save Shop Settings</button>
           </form>
@@ -692,7 +737,7 @@
     // =========================================================================
     // 1. DEFAULT DATA & STATE
     // =========================================================================
-    const CACHE_KEYS = { settings: "sawaliya_cache_settings_v2", menu: "sawaliya_cache_menu_v2" };
+    const CACHE_KEYS = { settings: "sawaliya_cache_settings_v3", menu: "sawaliya_cache_menu_v3" };
 
     const firebaseConfig = {
       apiKey: "AIzaSyD-UHyOL78npZR-Wp6DCud6UCEfDcFLPx0",
@@ -709,7 +754,9 @@
       isOpen: true,
       deliveryCharge: 20,
       freeDeliveryMin: 150,
-      whatsappNumber: ""
+      whatsappNumber: "",
+      upiId: "",
+      payeeName: "Sawaliya Bhel"
     };
 
     const DEFAULT_MENU = [
@@ -748,7 +795,6 @@
     let activeCategory = "All";
     let cart = {};
 
-    // Auth & Admin runtime state
     let currentAdminUser = null;
     let isAdminViewOpen = false;
     let activeAdminTab = "orders";
@@ -756,7 +802,6 @@
     let initialOrdersSnapshotDone = false;
     let knownOrderIds = new Set();
 
-    // Firebase SDK handles
     let fb = null;
     let firebaseConnected = false;
 
@@ -802,7 +847,7 @@
       if (!("Notification" in window)) {
         btn.textContent = "Sound On";
         btn.classList.add("enabled");
-        statusTxt.textContent = "Sound chime enabled (Browser notifications not supported)";
+        statusTxt.textContent = "Sound chime enabled";
         return;
       }
       if (Notification.permission === "granted") {
@@ -811,7 +856,7 @@
         statusTxt.textContent = "Sound chime & phone notifications are ON";
       } else if (Notification.permission === "denied") {
         btn.textContent = "Blocked";
-        statusTxt.textContent = "Notifications blocked in browser settings (sound still works)";
+        statusTxt.textContent = "Notifications blocked in browser (sound still works)";
       } else {
         btn.textContent = "Enable Alerts";
         btn.classList.remove("enabled");
@@ -823,9 +868,7 @@
       unlockAudio();
       playOrderChime();
       if ("Notification" in window && Notification.permission === "default") {
-        try {
-          await Notification.requestPermission();
-        } catch (e) {}
+        try { await Notification.requestPermission(); } catch (e) {}
       }
       updateNotificationButtonUI();
       showToast("🔔 Order alerts enabled!");
@@ -849,12 +892,10 @@
       }
     }
 
-    function dismissNewOrderBanner() {
-      document.getElementById("newOrderBanner").classList.add("hidden");
-    }
+    function dismissNewOrderBanner() { document.getElementById("newOrderBanner").classList.add("hidden"); }
 
     // =========================================================================
-    // 3. WHATSAPP NUMBER NORMALIZATION (Fixes "91"-only Bug)
+    // 3. WHATSAPP NUMBER & DIRECT UPI HELPERS
     // =========================================================================
     function formatWhatsAppDigits(raw) {
       const digits = String(raw || "").replace(/\D/g, "");
@@ -866,11 +907,30 @@
     function buildWhatsAppUrl(rawNumber, message) {
       const cleanWa = formatWhatsAppDigits(rawNumber);
       const encoded = encodeURIComponent(message);
-      if (cleanWa) {
-        return "https://wa.me/" + cleanWa + "?text=" + encoded;
+      return cleanWa ? ("https://wa.me/" + cleanWa + "?text=" + encoded) : ("https://api.whatsapp.com/send?text=" + encoded);
+    }
+
+    function buildUpiPaymentLink(grandTotal) {
+      const upiId = (shopSettings.upiId || "").trim();
+      const payeeName = (shopSettings.payeeName || shopSettings.shopName || "Sawaliya Bhel").trim();
+      return "upi://pay?pa=" + upiId + "&pn=" + encodeURIComponent(payeeName) + "&am=" + grandTotal + "&cu=INR&tn=Order";
+    }
+
+    async function copyShopUpiId() {
+      const upiId = (shopSettings.upiId || "").trim();
+      if (!upiId) return;
+      try {
+        await navigator.clipboard.writeText(upiId);
+        showToast("UPI ID Copied! ✅");
+      } catch (e) {
+        const tmp = document.createElement("input");
+        tmp.value = upiId;
+        document.body.appendChild(tmp);
+        tmp.select();
+        document.execCommand("copy");
+        document.body.removeChild(tmp);
+        showToast("UPI ID Copied! ✅");
       }
-      // Safe fallback when shop WhatsApp isn't configured yet: never sends "wa.me/91"
-      return "https://api.whatsapp.com/send?text=" + encoded;
     }
 
     // =========================================================================
@@ -892,7 +952,7 @@
           item: "Item", items: "Items", checkout: "Checkout", checkoutTitle: "Your Order & Checkout",
           subtotal: "Items Total", delivery: "Delivery Charge", free: "FREE", grandTotal: "Grand Total",
           lblName: "Customer Name *", lblPhone: "Mobile Number *", lblAddress: "Delivery Address / Landmark *",
-          lblPayment: "Payment Method", cod: "💵 Cash on Delivery", upi: "📱 UPI (GPay/PhonePe)",
+          lblPayment: "Payment Method", cod: "💵 Cash on Delivery", upi: "📱 UPI / Online Payment",
           note: "ℹ️ Delivery Charge: ₹" + fee + " (Free on orders of ₹" + minFree + "+)",
           placeOrder: "Place Order on WhatsApp",
           footer: "Made fresh to order • Hygienic mineral water • " + name,
@@ -910,7 +970,7 @@
           item: "आयटम", items: "आयटम्स", checkout: "ऑर्डर करा", checkoutTitle: "तुमची ऑर्डर आणि पत्ता",
           subtotal: "एकूण बिल", delivery: "डिलिव्हरी चार्ज", free: "मोफत (FREE)", grandTotal: "एकूण देय रक्कम",
           lblName: "तुमचे नाव *", lblPhone: "मोबाईल नंबर *", lblAddress: "डिलिव्हरी पत्ता / जवळची खूण *",
-          lblPayment: "पेमेंट पद्धत", cod: "💵 कॅश ऑन डिलिव्हरी", upi: "📱 UPI (GPay/PhonePe)",
+          lblPayment: "पेमेंट पद्धत", cod: "💵 कॅश ऑन डिलिव्हरी", upi: "📱 UPI / ऑनलाइन पेमेंट",
           note: "ℹ️ डिलिव्हरी चार्ज: ₹" + fee + " (₹" + minFree + "+ वर मोफत डिलिव्हरी)",
           placeOrder: "WhatsApp वर ऑर्डर पाठवा",
           footer: "ताजी व स्वच्छ घरपोच सेवा • " + name,
@@ -943,12 +1003,9 @@
       const text = document.getElementById("statusText");
       const closedAlert = document.getElementById("closedAlert");
       if (shopSettings.isOpen) {
-        badge.classList.remove("closed");
-        text.textContent = t.openNow;
-        closedAlert.classList.add("hidden");
+        badge.classList.remove("closed"); text.textContent = t.openNow; closedAlert.classList.add("hidden");
       } else {
-        badge.classList.add("closed");
-        text.textContent = t.closedNow;
+        badge.classList.add("closed"); text.textContent = t.closedNow;
         document.getElementById("closedAlertText").textContent = t.closedBanner;
         closedAlert.classList.remove("hidden");
       }
@@ -1037,7 +1094,7 @@
     }
 
     // =========================================================================
-    // 5. CART, FIRESTORE ORDER SAVE & WHATSAPP CHECKOUT
+    // 5. CART, DIRECT UPI PAYMENT BOX & CHECKOUT
     // =========================================================================
     function changeQty(itemId, delta) {
       if (!shopSettings.isOpen) { showToast("Abhi dukan band hai!"); return; }
@@ -1084,6 +1141,7 @@
       if (!shopSettings.isOpen) { showToast("Abhi dukan band hai!"); return; }
       if (getCartTotals().totalItems === 0) return;
       renderOrderSummary();
+      updatePaymentStyle();
       document.getElementById("checkoutModal").classList.add("open");
       document.body.style.overflow = "hidden";
     }
@@ -1127,12 +1185,65 @@
         '<div class="summary-divider"></div>' +
         '<div class="summary-item summary-total"><span>' + t.grandTotal + '</span><span>₹' + totals.grandTotal + '</span></div>';
       document.getElementById("orderSummaryBox").innerHTML = rows;
+
+      if (document.querySelector('input[name="paymentMethod"]:checked').value !== "Cash on Delivery") {
+        renderUpiPaymentBox();
+      }
     }
 
     function updatePaymentStyle() {
       const selected = document.querySelector('input[name="paymentMethod"]:checked').value;
-      document.getElementById("payCodCard").classList.toggle("selected", selected === "Cash on Delivery");
-      document.getElementById("payUpiCard").classList.toggle("selected", selected === "UPI");
+      const isUpi = selected !== "Cash on Delivery";
+      document.getElementById("payCodCard").classList.toggle("selected", !isUpi);
+      document.getElementById("payUpiCard").classList.toggle("selected", isUpi);
+
+      const box = document.getElementById("upiPaymentBox");
+      if (isUpi) {
+        box.classList.remove("hidden");
+        renderUpiPaymentBox();
+      } else {
+        box.classList.add("hidden");
+      }
+    }
+
+    function renderUpiPaymentBox() {
+      const box = document.getElementById("upiPaymentBox");
+      const upiId = (shopSettings.upiId || "").trim();
+      const grandTotal = getCartTotals().grandTotal;
+
+      if (!upiId) {
+        box.innerHTML =
+          '<div class="upi-unconfigured">' +
+            '⚠️ Shop UPI ID is not set yet. Please select <strong>Cash on Delivery</strong> or ask the shop owner to add their UPI ID in Admin Settings.' +
+          '</div>';
+        return;
+      }
+
+      // Preserve user-typed UTR / checkbox if re-rendered on live update
+      const prevUtr = document.getElementById("custUpiUtr") ? document.getElementById("custUpiUtr").value : "";
+      const prevDone = document.getElementById("custUpiDone") ? document.getElementById("custUpiDone").checked : false;
+
+      const upiLink = buildUpiPaymentLink(grandTotal);
+      const qrSrc = "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=" + encodeURIComponent(upiLink);
+
+      box.innerHTML =
+        '<div class="upi-title">Scan &amp; Pay Exact Amount: <span style="color:var(--red);">₹' + grandTotal + '</span></div>' +
+        '<div class="upi-qr-wrap">' +
+          '<img src="' + qrSrc + '" alt="UPI Payment QR Code" class="upi-qr-img" onerror="this.parentElement.innerHTML=\'<div style=padding:14px;font-size:0.78rem;color:#64748b;>QR preview offline — use Pay Now button or Copy UPI ID below</div>\'" />' +
+        '</div>' +
+        '<a href="' + upiLink + '" class="upi-app-btn">📲 Pay ₹' + grandTotal + ' Now via UPI App</a>' +
+        '<div class="upi-copy-row">' +
+          '<span class="upi-id-text">UPI: ' + escapeHtml(upiId) + '</span>' +
+          '<button type="button" class="copy-upi-btn" onclick="copyShopUpiId()">📋 Copy UPI ID</button>' +
+        '</div>' +
+        '<div class="form-group" style="margin-bottom:6px;">' +
+          '<label class="form-label" for="custUpiUtr">12-Digit UPI UTR / Reference No. (Optional)</label>' +
+          '<input type="text" id="custUpiUtr" class="form-input" maxlength="12" inputmode="numeric" placeholder="e.g., 412345678901" value="' + escapeAttr(prevUtr) + '" />' +
+        '</div>' +
+        '<label class="upi-check-row">' +
+          '<input type="checkbox" id="custUpiDone" ' + (prevDone ? "checked" : "") + ' />' +
+          '<span>✅ Payment Done (Maine UPI payment kar diya hai)</span>' +
+        '</label>';
     }
 
     async function placeWhatsAppOrder(e) {
@@ -1143,6 +1254,7 @@
       const phone = document.getElementById("custPhone").value.trim().replace(/\D/g, "");
       const address = document.getElementById("custAddress").value.trim();
       const payment = document.querySelector('input[name="paymentMethod"]:checked').value;
+      const isUpi = payment !== "Cash on Delivery";
 
       let valid = true;
       document.getElementById("errName").style.display = name ? "none" : "block";
@@ -1156,6 +1268,11 @@
 
       const totals = getCartTotals();
       if (totals.orderItems.length === 0) return;
+
+      const utrInput = document.getElementById("custUpiUtr");
+      const doneInput = document.getElementById("custUpiDone");
+      const upiUtr = isUpi && utrInput ? utrInput.value.trim() : "";
+      const paymentDone = isUpi && doneInput ? doneInput.checked : false;
 
       const orderId = "SB-" + Date.now().toString().slice(-6);
       const orderPayload = {
@@ -1171,11 +1288,17 @@
         status: "New",
         createdAt: Date.now()
       };
+      if (upiUtr) orderPayload.upiUtr = upiUtr;
+      if (paymentDone) orderPayload.paymentDone = true;
 
       let itemLines = "";
       totals.orderItems.forEach(function (it, idx) {
         itemLines += (idx + 1) + ". " + it.name + " × " + it.qty + " = ₹" + it.total + "\n";
       });
+
+      let paymentLine = "💳 *Payment:* " + payment;
+      if (upiUtr) paymentLine += "\n🔖 *UPI UTR:* " + upiUtr;
+      else if (paymentDone) paymentLine += " (✅ Payment Done)";
 
       const message =
         "*🌶️ NEW ORDER (" + orderId + ") - " + (shopSettings.shopName || "Sawaliya Bhel").toUpperCase() + " 🧆*\n\n" +
@@ -1183,13 +1306,12 @@
         "\n----------------------------\n*Subtotal:* ₹" + totals.subtotal +
         "\n*Delivery Charge:* " + (totals.deliveryCharge === 0 ? "FREE" : "₹" + totals.deliveryCharge) +
         "\n*Grand Total:* *₹" + totals.grandTotal + "*\n----------------------------\n\n" +
-        "*Customer Details:*\n👤 *Name:* " + name + "\n📞 *Mobile:* " + phone + "\n📍 *Address:* " + address + "\n💳 *Payment:* " + payment;
+        "*Customer Details:*\n👤 *Name:* " + name + "\n📞 *Mobile:* " + phone + "\n📍 *Address:* " + address + "\n" + paymentLine;
 
       const whatsappUrl = buildWhatsAppUrl(shopSettings.whatsappNumber, message);
       const btn = document.getElementById("placeOrderBtn");
       btn.disabled = true;
 
-      // Pre-open window synchronously so mobile browsers don't block popup after async Firestore save
       const waWin = window.open("", "_blank");
 
       if (fb && fb.ordersCollectionRef) {
@@ -1197,7 +1319,7 @@
           await fb.addDoc(fb.ordersCollectionRef, orderPayload);
           showToast("Order placed! Opening WhatsApp...");
         } catch (err) {
-          console.error("Failed to save order to Firestore:", err);
+          console.error("Failed to save order:", err);
         }
       }
 
@@ -1207,38 +1329,27 @@
       renderMenu();
       updateCartUI();
 
-      if (waWin) {
-        waWin.location.href = whatsappUrl;
-      } else {
-        window.location.href = whatsappUrl;
-      }
+      if (waWin) waWin.location.href = whatsappUrl;
+      else window.location.href = whatsappUrl;
     }
 
     // =========================================================================
-    // 6. FIREBASE AUTHENTICATION (EMAIL & PASSWORD) & ADMIN NAVIGATION
+    // 6. FIREBASE AUTHENTICATION & ADMIN PANEL NAVIGATION
     // =========================================================================
     function handleAdminEntry() {
       unlockAudio();
-      if (currentAdminUser) {
-        openAdminPanel();
-      } else {
-        openLoginModal();
-      }
+      if (currentAdminUser) openAdminPanel();
+      else openLoginModal();
     }
 
     function openLoginModal() {
-      if (!fb || !fb.auth) {
-        showToast("Firebase Auth still loading. Try again in a moment.");
-        return;
-      }
+      if (!fb || !fb.auth) { showToast("Firebase Auth still loading. Try again."); return; }
       document.getElementById("loginError").style.display = "none";
       document.getElementById("loginModal").classList.add("open");
       setTimeout(function () { document.getElementById("adminEmail").focus(); }, 100);
     }
 
-    function closeLoginModal() {
-      document.getElementById("loginModal").classList.remove("open");
-    }
+    function closeLoginModal() { document.getElementById("loginModal").classList.remove("open"); }
 
     async function loginAdminWithFirebase(e) {
       e.preventDefault();
@@ -1264,7 +1375,7 @@
         let msg = "Incorrect email or password.";
         if (err.code === "auth/invalid-email") msg = "Please enter a valid email address.";
         else if (err.code === "auth/too-many-requests") msg = "Too many attempts. Please wait a minute.";
-        else if (err.code === "auth/network-request-failed") msg = "Network error. Check your internet connection.";
+        else if (err.code === "auth/network-request-failed") msg = "Network error. Check internet.";
         errEl.textContent = msg;
         errEl.style.display = "block";
       } finally {
@@ -1351,21 +1462,12 @@
             all.push(Object.assign({ docId: d.id }, d.data()));
           });
 
-          // Sort newest-first
-          all.sort(function (a, b) {
-            const ta = getTimeMs(a.createdAt);
-            const tb = getTimeMs(b.createdAt);
-            return tb - ta;
-          });
-
+          all.sort(function (a, b) { return getTimeMs(b.createdAt) - getTimeMs(a.createdAt); });
           liveOrders = all;
           renderLiveOrders();
 
-          if (!initialOrdersSnapshotDone) {
-            initialOrdersSnapshotDone = true;
-          } else if (newlyAdded.length > 0 && isAdminViewOpen) {
-            triggerNewOrderAlert(newlyAdded[0]);
-          }
+          if (!initialOrdersSnapshotDone) initialOrdersSnapshotDone = true;
+          else if (newlyAdded.length > 0 && isAdminViewOpen) triggerNewOrderAlert(newlyAdded[0]);
         },
         function (err) {
           console.error("Orders listener error:", err);
@@ -1375,10 +1477,7 @@
     }
 
     function stopOrdersListener() {
-      if (ordersUnsubscribe) {
-        ordersUnsubscribe();
-        ordersUnsubscribe = null;
-      }
+      if (ordersUnsubscribe) { ordersUnsubscribe(); ordersUnsubscribe = null; }
       initialOrdersSnapshotDone = false;
       knownOrderIds.clear();
     }
@@ -1395,9 +1494,7 @@
       if (!ms) return "";
       try {
         return new Date(ms).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
-      } catch (e) {
-        return "";
-      }
+      } catch (e) { return ""; }
     }
 
     function renderLiveOrders() {
@@ -1423,6 +1520,13 @@
           return '<div class="order-item-line"><span>' + it.qty + ' × ' + escapeHtml(it.name) + '</span><strong>₹' + (it.total ?? (it.price * it.qty)) + '</strong></div>';
         }).join("") : "";
 
+        let upiBadgeHtml = "";
+        if (order.upiUtr) {
+          upiBadgeHtml = '<div><span class="utr-badge">🔖 UPI UTR: ' + escapeHtml(order.upiUtr) + '</span></div>';
+        } else if (order.paymentDone) {
+          upiBadgeHtml = '<div><span class="utr-badge" style="background:#dcfce7;color:#166534;border-color:#86efac;">✅ Customer marked: Payment Done</span></div>';
+        }
+
         return (
           '<div class="order-card status-' + statusClass + '">' +
             '<div class="order-top">' +
@@ -1433,6 +1537,7 @@
               '<div><strong>👤 ' + escapeHtml(order.customerName || "Customer") + '</strong> • 📞 ' + escapeHtml(order.mobile || "") + '</div>' +
               '<div>📍 ' + escapeHtml(order.address || "") + '</div>' +
               '<div>💳 ' + escapeHtml(order.paymentMethod || "COD") + '</div>' +
+              upiBadgeHtml +
             '</div>' +
             '<div class="order-items-box">' + itemsHtml + '</div>' +
             '<div class="order-totals">' +
@@ -1508,6 +1613,8 @@
       document.getElementById("setDeliveryFee").value = shopSettings.deliveryCharge ?? 20;
       document.getElementById("setFreeMin").value = shopSettings.freeDeliveryMin ?? 150;
       document.getElementById("setWhatsapp").value = formatWhatsAppDigits(shopSettings.whatsappNumber) || "";
+      document.getElementById("setUpiId").value = shopSettings.upiId || "";
+      document.getElementById("setPayeeName").value = shopSettings.payeeName || shopSettings.shopName || "Sawaliya Bhel";
     }
 
     async function saveShopSettings(e) {
@@ -1520,11 +1627,14 @@
         return;
       }
 
+      const shopName = document.getElementById("setShopName").value.trim() || "Sawaliya Bhel";
       const updated = {
-        shopName: document.getElementById("setShopName").value.trim() || "Sawaliya Bhel",
+        shopName: shopName,
         deliveryCharge: Math.max(0, Number(document.getElementById("setDeliveryFee").value) || 0),
         freeDeliveryMin: Math.max(0, Number(document.getElementById("setFreeMin").value) || 0),
-        whatsappNumber: cleanWa
+        whatsappNumber: cleanWa,
+        upiId: document.getElementById("setUpiId").value.trim(),
+        payeeName: document.getElementById("setPayeeName").value.trim() || shopName
       };
       shopSettings = Object.assign({}, shopSettings, updated);
       writeCache(CACHE_KEYS.settings, shopSettings);
@@ -1681,7 +1791,6 @@
           signInWithEmailAndPassword: authMod.signInWithEmailAndPassword, signOut: authMod.signOut
         };
 
-        // Auth state persistence listener
         authMod.onAuthStateChanged(auth, function (user) {
           currentAdminUser = user || null;
           updateFooterAdminButton();
@@ -1694,11 +1803,8 @@
           }
         });
 
-        // Seed initial settings/menu if empty
         const settingsSnap = await fsMod.getDoc(settingsDocRef);
-        if (!settingsSnap.exists()) {
-          await fsMod.setDoc(settingsDocRef, DEFAULT_SETTINGS);
-        }
+        if (!settingsSnap.exists()) await fsMod.setDoc(settingsDocRef, DEFAULT_SETTINGS);
 
         const menuSnap = await fsMod.getDocs(menuCollectionRef);
         if (menuSnap.empty) {
@@ -1708,13 +1814,11 @@
           }));
         }
 
-        // Real-time listeners for settings & menu
         fsMod.onSnapshot(settingsDocRef, function (docSnap) {
           clearTimeout(timeoutId);
           markFirebaseConnected();
           if (docSnap.exists()) {
             const data = docSnap.data();
-            // Auto-clean old "91XXXXXXXXXX" placeholder so it never sends only "91"
             if (data.whatsappNumber && !formatWhatsAppDigits(data.whatsappNumber)) {
               data.whatsappNumber = "";
             }
