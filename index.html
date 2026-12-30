@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -29,23 +28,16 @@
       line-height: 1.45;
     }
     .app-shell {
-      max-width: 520px;
-      min-height: 100vh;
-      margin: 0 auto;
-      background: var(--bg);
-      position: relative;
-      padding-bottom: 105px;
-      box-shadow: 0 0 30px rgba(0, 0, 0, 0.08);
+      max-width: 520px; min-height: 100vh; margin: 0 auto; background: var(--bg);
+      position: relative; padding-bottom: 105px; box-shadow: 0 0 30px rgba(0, 0, 0, 0.08);
     }
     .hidden { display: none !important; }
 
     /* Header */
     .header {
       background: linear-gradient(135deg, var(--red) 0%, var(--orange) 100%);
-      color: #fff;
-      padding: 16px 16px 20px;
-      border-bottom-left-radius: 24px;
-      border-bottom-right-radius: 24px;
+      color: #fff; padding: 16px 16px 20px;
+      border-bottom-left-radius: 24px; border-bottom-right-radius: 24px;
       box-shadow: 0 6px 20px rgba(217, 35, 35, 0.22);
     }
     .header-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
@@ -83,7 +75,7 @@
     }
     .promo-banner span.emoji { font-size: 1.35rem; flex-shrink: 0; }
 
-    /* Alert Banners */
+    /* Banners */
     .closed-alert {
       margin: 12px 16px 0; background: #fee2e2; border: 1.5px solid #ef4444; color: #991b1b;
       padding: 12px 14px; border-radius: 14px; display: flex; align-items: center;
@@ -190,7 +182,7 @@
       display: flex; flex-direction: column; overflow: hidden; animation: slideUp 0.25s ease-out;
     }
     .modal-card {
-      width: 100%; max-width: 360px; background: #fff; border-radius: 22px;
+      width: 100%; max-width: 380px; background: #fff; border-radius: 22px;
       padding: 22px 20px; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25); text-align: center;
     }
     @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
@@ -234,6 +226,7 @@
       display: flex; align-items: center; justify-content: center; gap: 8px;
       box-shadow: 0 6px 16px rgba(37, 211, 102, 0.3);
     }
+    .whatsapp-btn:disabled { opacity: 0.7; cursor: wait; }
 
     /* Footer */
     .footer-area { text-align: center; padding: 14px 16px 26px; }
@@ -246,31 +239,119 @@
     .live-sync-pill.error { color: #b91c1c; background: #fee2e2; }
     .admin-trigger-btn {
       margin-top: 10px; background: transparent; border: 1px solid #e5d5c0; color: #78716c;
-      font-size: 0.72rem; font-weight: 600; padding: 5px 12px; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 600; padding: 6px 14px; border-radius: 999px;
       cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
     }
-
-    /* PIN Modal */
-    .pin-input {
-      width: 160px; margin: 14px auto 8px; text-align: center; font-size: 1.7rem; font-weight: 800;
-      letter-spacing: 10px; padding: 10px 12px; border: 2px solid #e5e7eb; border-radius: 14px; outline: none;
+    .admin-trigger-btn.logged-in {
+      background: #dcfce7; color: #166534; border-color: #86efac; font-weight: 700;
     }
-    .pin-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+
+    .login-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
     .btn-primary { background: var(--red); color: #fff; border: none; border-radius: 12px; padding: 11px 14px; font-weight: 800; font-size: 0.9rem; cursor: pointer; }
+    .btn-primary:disabled { opacity: 0.65; cursor: wait; }
     .btn-secondary { background: #f3f4f6; color: var(--text); border: none; border-radius: 12px; padding: 11px 14px; font-weight: 700; font-size: 0.9rem; cursor: pointer; }
 
     /* Admin Panel */
-    .admin-shell { max-width: 520px; min-height: 100vh; margin: 0 auto; background: #f8fafc; padding-bottom: 40px; box-shadow: 0 0 30px rgba(0, 0, 0, 0.08); }
+    .admin-shell { max-width: 520px; min-height: 100vh; margin: 0 auto; background: #f1f5f9; padding-bottom: 40px; box-shadow: 0 0 30px rgba(0, 0, 0, 0.08); }
     .admin-header {
       position: sticky; top: 0; z-index: 30;
       background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-      color: #fff; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between;
+      color: #fff; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
     }
-    .admin-header h2 { font-size: 1.05rem; font-weight: 800; display: flex; align-items: center; gap: 8px; }
-    .logout-btn { background: #ef4444; color: #fff; border: none; padding: 7px 12px; border-radius: 10px; font-size: 0.8rem; font-weight: 800; cursor: pointer; }
-    .admin-body { padding: 14px; display: flex; flex-direction: column; gap: 14px; }
+    .admin-header h2 { font-size: 1rem; font-weight: 800; display: flex; align-items: center; gap: 6px; }
+    .admin-head-actions { display: flex; align-items: center; gap: 6px; }
+    .store-back-btn { background: rgba(255, 255, 255, 0.14); color: #fff; border: none; padding: 6px 10px; border-radius: 9px; font-size: 0.74rem; font-weight: 700; cursor: pointer; }
+    .logout-btn { background: #ef4444; color: #fff; border: none; padding: 6px 10px; border-radius: 9px; font-size: 0.74rem; font-weight: 800; cursor: pointer; }
+
+    /* Admin Nav Tabs */
+    .admin-tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      padding: 12px 14px 4px; background: #f1f5f9; position: sticky; top: 53px; z-index: 25;
+    }
+    .admin-tab-btn {
+      border: 1.5px solid #cbd5e1; background: #fff; color: #334155;
+      font-size: 0.86rem; font-weight: 800; padding: 10px 8px; border-radius: 12px;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .admin-tab-btn.active { background: #0f172a; border-color: #0f172a; color: #fff; box-shadow: 0 4px 10px rgba(15, 23, 42, 0.18); }
+    .badge-count {
+      background: var(--red); color: #fff; font-size: 0.7rem; font-weight: 800;
+      padding: 2px 7px; border-radius: 999px;
+    }
+
+    .admin-body { padding: 10px 14px 20px; display: flex; flex-direction: column; gap: 14px; }
     .admin-card { background: #fff; border-radius: 16px; padding: 14px; border: 1px solid #e2e8f0; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04); }
     .admin-card-title { font-size: 0.96rem; font-weight: 800; color: #0f172a; margin-bottom: 12px; display: flex; align-items: center; gap: 6px; }
+
+    /* Alert & Notification Bar inside Admin */
+    .alert-bar {
+      background: #fff; border: 1px solid #cbd5e1; border-radius: 14px; padding: 10px 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 0.78rem;
+    }
+    .enable-alerts-btn {
+      background: #f59e0b; color: #fff; border: none; padding: 7px 11px; border-radius: 9px;
+      font-size: 0.76rem; font-weight: 800; cursor: pointer; white-space: nowrap;
+    }
+    .enable-alerts-btn.enabled { background: #16a34a; }
+
+    /* New Order Highlighted Banner */
+    .new-order-banner {
+      background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+      color: #fff; padding: 13px 14px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.35);
+      animation: bounceIn 0.35s ease;
+    }
+    @keyframes bounceIn { 0% { transform: scale(0.95); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+
+    /* Order Cards */
+    .order-card {
+      background: #fff; border-radius: 16px; padding: 14px;
+      border: 1.5px solid #e2e8f0; box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+    }
+    .order-card.status-New { border-color: #ef4444; background: #fffafa; }
+    .order-card.status-Preparing { border-color: #f97316; }
+    .order-card.status-Out { border-color: #3b82f6; }
+    .order-card.status-Delivered { border-color: #86efac; opacity: 0.82; }
+
+    .order-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
+    .order-id { font-size: 0.82rem; font-weight: 800; color: #0f172a; }
+    .order-time { font-size: 0.72rem; color: #64748b; font-weight: 600; }
+    .order-status-pill {
+      font-size: 0.72rem; font-weight: 800; padding: 3px 9px; border-radius: 999px;
+    }
+    .pill-New { background: #fee2e2; color: #b91c1c; }
+    .pill-Preparing { background: #ffedd5; color: #c2410c; }
+    .pill-Out { background: #dbeafe; color: #1d4ed8; }
+    .pill-Delivered { background: #dcfce7; color: #15803d; }
+
+    .order-customer { font-size: 0.84rem; color: #1e293b; margin-bottom: 8px; line-height: 1.5; }
+    .order-items-box {
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px;
+      padding: 8px 10px; font-size: 0.8rem; margin-bottom: 8px;
+    }
+    .order-item-line { display: flex; justify-content: space-between; padding: 2px 0; }
+    .order-totals {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.88rem; font-weight: 800; color: var(--red); padding: 4px 0 10px;
+      border-bottom: 1px dashed #e2e8f0;
+    }
+    .order-contact-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
+    .contact-btn {
+      text-decoration: none; text-align: center; padding: 8px 10px; border-radius: 10px;
+      font-size: 0.8rem; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 5px;
+    }
+    .call-btn { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+    .wa-chat-btn { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
+
+    .status-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-top: 8px; }
+    .step-btn {
+      border: 1px solid #cbd5e1; background: #f8fafc; color: #475569;
+      font-size: 0.68rem; font-weight: 700; padding: 7px 4px; border-radius: 8px; cursor: pointer;
+    }
+    .step-btn.active { background: #0f172a; border-color: #0f172a; color: #fff; }
+
+    /* Shop Toggle & Menu Editor */
     .shop-toggle-box {
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
       padding: 12px 14px; border-radius: 14px; background: var(--green-bg); border: 1.5px solid #86efac;
@@ -378,8 +459,8 @@
       <p class="footer-note" id="footerNote">Made fresh to order • Hygienic mineral water • Sawaliya Bhel</p>
       <div><span class="live-sync-pill" id="liveSyncBadge">🟡 Connecting Live Sync...</span></div>
       <div>
-        <button class="admin-trigger-btn" onclick="openPinModal()">
-          <span>🔐</span><span>Admin / Owner Login</span>
+        <button class="admin-trigger-btn" id="adminTriggerBtn" onclick="handleAdminEntry()">
+          <span>🔐</span><span id="adminTriggerText">Admin / Owner Login</span>
         </button>
       </div>
     </footer>
@@ -435,7 +516,7 @@
             </div>
           </div>
           <div class="delivery-note" id="checkoutDeliveryNote">ℹ️ Delivery Charge: ₹20 (Free on orders of ₹150+)</div>
-          <button type="submit" class="whatsapp-btn">
+          <button type="submit" class="whatsapp-btn" id="placeOrderBtn">
             <span>💬</span><span id="btnPlaceOrder">Place Order on WhatsApp</span>
           </button>
         </form>
@@ -443,18 +524,27 @@
     </div>
   </div>
 
-  <!-- PIN LOCK MODAL -->
-  <div class="modal-backdrop center-modal" id="pinModal" onclick="handleBackdropClick(event, 'pinModal')">
+  <!-- FIREBASE EMAIL/PASSWORD ADMIN LOGIN MODAL -->
+  <div class="modal-backdrop center-modal" id="loginModal" onclick="handleBackdropClick(event, 'loginModal')">
     <div class="modal-card">
       <div style="font-size: 2rem;">🔐</div>
       <h3 style="margin-top: 6px; font-size: 1.1rem; font-weight: 800;">Owner Admin Login</h3>
-      <p style="font-size: 0.8rem; color: var(--muted); margin-top: 4px;">Enter 4-digit PIN (Default: <strong>1234</strong>)</p>
-      <form onsubmit="verifyPin(event)">
-        <input type="password" id="pinInput" class="pin-input" maxlength="4" inputmode="numeric" placeholder="••••" autocomplete="off" />
-        <div class="form-error" id="pinError" style="text-align: center;">Incorrect PIN. Try 1234.</div>
-        <div class="pin-actions">
-          <button type="button" class="btn-secondary" onclick="closePinModal()">Cancel</button>
-          <button type="submit" class="btn-primary">Unlock</button>
+      <p style="font-size: 0.78rem; color: var(--muted); margin-top: 4px; margin-bottom: 14px;">
+        Sign in with your Firebase Admin Email &amp; Password
+      </p>
+      <form onsubmit="loginAdminWithFirebase(event)">
+        <div class="form-group">
+          <label class="form-label" for="adminEmail">Admin Email</label>
+          <input type="email" id="adminEmail" class="form-input" placeholder="owner@sawaliyabhel.com" required autocomplete="email" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="adminPassword">Password</label>
+          <input type="password" id="adminPassword" class="form-input" placeholder="••••••••" required autocomplete="current-password" />
+        </div>
+        <div class="form-error" id="loginError" style="text-align: center; margin-bottom: 8px;">Invalid email or password.</div>
+        <div class="login-actions">
+          <button type="button" class="btn-secondary" onclick="closeLoginModal()">Cancel</button>
+          <button type="submit" class="btn-primary" id="loginSubmitBtn">Login</button>
         </div>
       </form>
     </div>
@@ -463,104 +553,146 @@
   <!-- ADMIN PANEL -->
   <div class="admin-shell hidden" id="adminView">
     <header class="admin-header">
-      <h2><span>🛠️</span><span>Owner Admin Panel</span></h2>
-      <button class="logout-btn" onclick="logoutAdmin()">Logout ✕</button>
+      <h2><span>🛠️</span><span>Owner Panel</span></h2>
+      <div class="admin-head-actions">
+        <button class="store-back-btn" onclick="viewStorefront()">Storefront</button>
+        <button class="logout-btn" onclick="logoutAdmin()">Logout</button>
+      </div>
     </header>
+
+    <div class="admin-tabs">
+      <button class="admin-tab-btn active" id="tabOrdersBtn" onclick="switchAdminTab('orders')">
+        <span>🛎️ Live Orders</span>
+        <span class="badge-count" id="newOrdersBadge">0</span>
+      </button>
+      <button class="admin-tab-btn" id="tabMenuBtn" onclick="switchAdminTab('menu')">
+        <span>🧆 Menu &amp; Shop</span>
+      </button>
+    </div>
 
     <div class="admin-body">
       <div class="firebase-alert hidden" id="adminFirebaseAlert" style="margin:0;">
         <span>⚠️</span><span id="adminFirebaseErrorText">Firebase not connected.</span>
       </div>
 
-      <section class="admin-card">
-        <div class="admin-card-title">🏪 Shop Status (Dukan Khuli / Band)</div>
-        <div class="shop-toggle-box" id="adminToggleBox">
-          <div>
-            <div class="toggle-label-main" id="adminStatusTitle">SHOP IS OPEN</div>
-            <div class="toggle-label-sub" id="adminStatusSub">Customers can place orders</div>
-          </div>
-          <label class="switch" aria-label="Toggle Shop Open or Closed">
-            <input type="checkbox" id="adminShopOpenSwitch" onchange="toggleShopStatus()" />
-            <span class="slider"></span>
-          </label>
+      <!-- NEW ORDER HIGHLIGHT BANNER -->
+      <div class="new-order-banner hidden" id="newOrderBanner">
+        <div>
+          <div style="font-weight:800;font-size:0.95rem;">🔔 Naya Order Aaya Hai!</div>
+          <div style="font-size:0.78rem;opacity:0.95;" id="newOrderBannerSub">Check Live Orders below</div>
         </div>
-      </section>
+        <button type="button" onclick="dismissNewOrderBanner()" style="background:rgba(255,255,255,0.22);border:none;color:#fff;padding:5px 10px;border-radius:8px;font-weight:800;cursor:pointer;">OK</button>
+      </div>
 
-      <section class="admin-card">
-        <div class="admin-card-title">⚙️ Shop Settings</div>
-        <form onsubmit="saveShopSettings(event)">
-          <div class="form-group">
-            <label class="form-label" for="setShopName">Shop Name</label>
-            <input type="text" id="setShopName" class="form-input" required />
+      <!-- LIVE ORDERS TAB -->
+      <div id="adminOrdersSection">
+        <div class="alert-bar" style="margin-bottom:12px;">
+          <div>
+            <strong>🔔 Order Sound &amp; Alerts</strong>
+            <div style="font-size:0.72rem;color:#64748b;" id="notifStatusText">Tap Enable Alerts for phone notifications &amp; chime</div>
           </div>
-          <div class="admin-grid-2">
-            <div class="form-group">
-              <label class="form-label" for="setDeliveryFee">Delivery Charge (₹)</label>
-              <input type="number" id="setDeliveryFee" class="form-input" min="0" required />
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="setFreeMin">Free Delivery Min Order (₹)</label>
-              <input type="number" id="setFreeMin" class="form-input" min="0" required />
-            </div>
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="setWhatsapp">WhatsApp Number (with 91)</label>
-            <input type="tel" id="setWhatsapp" class="form-input" placeholder="919876543210" required />
-          </div>
-          <button type="submit" class="save-full-btn">💾 Save Shop Settings</button>
-        </form>
-      </section>
+          <button type="button" class="enable-alerts-btn" id="enableAlertsBtn" onclick="enableNotificationsAndSound()">Enable Alerts</button>
+        </div>
 
-      <section class="admin-card">
-        <div class="admin-card-title">➕ Add New Menu Item</div>
-        <form id="addItemForm" onsubmit="addNewMenuItem(event)">
-          <div class="form-group">
-            <label class="form-label" for="newItemName">Item Name *</label>
-            <input type="text" id="newItemName" class="form-input" placeholder="e.g., Ragda Patties" required />
-          </div>
-          <div class="admin-grid-2">
-            <div class="form-group">
-              <label class="form-label" for="newItemPrice">Price (₹) *</label>
-              <input type="number" id="newItemPrice" class="form-input" min="1" placeholder="40" required />
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="newItemCategory">Category *</label>
-              <select id="newItemCategory" class="form-select">
-                <option value="Pani Puri">Pani Puri</option>
-                <option value="Chaat">Chaat</option>
-                <option value="Family Packs">Family Packs</option>
-                <option value="Extras">Extras</option>
-              </select>
-            </div>
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="newItemEmoji">Emoji / Icon</label>
-            <input type="text" id="newItemEmoji" class="form-input" value="🧆" maxlength="4" />
-            <div class="emoji-chips">
-              <button type="button" class="emoji-chip" onclick="pickEmoji('🟢')">🟢</button>
-              <button type="button" class="emoji-chip" onclick="pickEmoji('🌶️')">🌶️</button>
-              <button type="button" class="emoji-chip" onclick="pickEmoji('🥙')">🥙</button>
-              <button type="button" class="emoji-chip" onclick="pickEmoji('🥣')">🥣</button>
-              <button type="button" class="emoji-chip" onclick="pickEmoji('🥗')">🥗</button>
-              <button type="button" class="emoji-chip" onclick="pickEmoji('🎉')">🎉</button>
-              <button type="button" class="emoji-chip" onclick="pickEmoji('🍾')">🍾</button>
-              <button type="button" class="emoji-chip" onclick="pickEmoji('🍋')">🍋</button>
-            </div>
-          </div>
-          <button type="submit" class="btn-primary" style="width: 100%; padding: 12px;">+ Add Item to Menu</button>
-        </form>
-      </section>
+        <div id="ordersListContainer" style="display:flex;flex-direction:column;gap:12px;">
+          <div style="text-align:center;color:#64748b;padding:24px;font-size:0.86rem;">⏳ Loading live orders...</div>
+        </div>
+      </div>
 
-      <section class="admin-card">
-        <div class="admin-card-title">📝 Manage Menu Items (<span id="adminMenuCount">0</span>)</div>
-        <div id="adminMenuList"></div>
-      </section>
+      <!-- MENU & SHOP SETTINGS TAB -->
+      <div id="adminMenuSection" class="hidden" style="display:flex;flex-direction:column;gap:14px;">
+        <section class="admin-card">
+          <div class="admin-card-title">🏪 Shop Status (Dukan Khuli / Band)</div>
+          <div class="shop-toggle-box" id="adminToggleBox">
+            <div>
+              <div class="toggle-label-main" id="adminStatusTitle">SHOP IS OPEN</div>
+              <div class="toggle-label-sub" id="adminStatusSub">Customers can place orders</div>
+            </div>
+            <label class="switch" aria-label="Toggle Shop Open or Closed">
+              <input type="checkbox" id="adminShopOpenSwitch" onchange="toggleShopStatus()" />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </section>
+
+        <section class="admin-card">
+          <div class="admin-card-title">⚙️ Shop Settings</div>
+          <form onsubmit="saveShopSettings(event)">
+            <div class="form-group">
+              <label class="form-label" for="setShopName">Shop Name</label>
+              <input type="text" id="setShopName" class="form-input" required />
+            </div>
+            <div class="admin-grid-2">
+              <div class="form-group">
+                <label class="form-label" for="setDeliveryFee">Delivery Charge (₹)</label>
+                <input type="number" id="setDeliveryFee" class="form-input" min="0" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="setFreeMin">Free Delivery Min Order (₹)</label>
+                <input type="number" id="setFreeMin" class="form-input" min="0" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="setWhatsapp">WhatsApp Number (10 digits or with 91)</label>
+              <input type="tel" id="setWhatsapp" class="form-input" placeholder="919876543210" required />
+            </div>
+            <button type="submit" class="save-full-btn">💾 Save Shop Settings</button>
+          </form>
+        </section>
+
+        <section class="admin-card">
+          <div class="admin-card-title">➕ Add New Menu Item</div>
+          <form id="addItemForm" onsubmit="addNewMenuItem(event)">
+            <div class="form-group">
+              <label class="form-label" for="newItemName">Item Name *</label>
+              <input type="text" id="newItemName" class="form-input" placeholder="e.g., Ragda Patties" required />
+            </div>
+            <div class="admin-grid-2">
+              <div class="form-group">
+                <label class="form-label" for="newItemPrice">Price (₹) *</label>
+                <input type="number" id="newItemPrice" class="form-input" min="1" placeholder="40" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="newItemCategory">Category *</label>
+                <select id="newItemCategory" class="form-select">
+                  <option value="Pani Puri">Pani Puri</option>
+                  <option value="Chaat">Chaat</option>
+                  <option value="Family Packs">Family Packs</option>
+                  <option value="Extras">Extras</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="newItemEmoji">Emoji / Icon</label>
+              <input type="text" id="newItemEmoji" class="form-input" value="🧆" maxlength="4" />
+              <div class="emoji-chips">
+                <button type="button" class="emoji-chip" onclick="pickEmoji('🟢')">🟢</button>
+                <button type="button" class="emoji-chip" onclick="pickEmoji('🌶️')">🌶️</button>
+                <button type="button" class="emoji-chip" onclick="pickEmoji('🥙')">🥙</button>
+                <button type="button" class="emoji-chip" onclick="pickEmoji('🥣')">🥣</button>
+                <button type="button" class="emoji-chip" onclick="pickEmoji('🥗')">🥗</button>
+                <button type="button" class="emoji-chip" onclick="pickEmoji('🎉')">🎉</button>
+                <button type="button" class="emoji-chip" onclick="pickEmoji('🍾')">🍾</button>
+                <button type="button" class="emoji-chip" onclick="pickEmoji('🍋')">🍋</button>
+              </div>
+            </div>
+            <button type="submit" class="btn-primary" style="width: 100%; padding: 12px;">+ Add Item to Menu</button>
+          </form>
+        </section>
+
+        <section class="admin-card">
+          <div class="admin-card-title">📝 Manage Menu Items (<span id="adminMenuCount">0</span>)</div>
+          <div id="adminMenuList"></div>
+        </section>
+      </div>
     </div>
   </div>
 
   <script>
-    const ADMIN_PIN = "1234";
-    const CACHE_KEYS = { settings: "sawaliya_cache_settings_v1", menu: "sawaliya_cache_menu_v1" };
+    // =========================================================================
+    // 1. DEFAULT DATA & STATE
+    // =========================================================================
+    const CACHE_KEYS = { settings: "sawaliya_cache_settings_v2", menu: "sawaliya_cache_menu_v2" };
 
     const firebaseConfig = {
       apiKey: "AIzaSyD-UHyOL78npZR-Wp6DCud6UCEfDcFLPx0",
@@ -577,7 +709,7 @@
       isOpen: true,
       deliveryCharge: 20,
       freeDeliveryMin: 150,
-      whatsappNumber: "91XXXXXXXXXX"
+      whatsappNumber: ""
     };
 
     const DEFAULT_MENU = [
@@ -598,6 +730,8 @@
       { key: "Extras", en: "Extras", hi: "एक्स्ट्रा" }
     ];
 
+    const ORDER_STATUSES = ["New", "Preparing", "Out for Delivery", "Delivered"];
+
     function clone(obj) { return JSON.parse(JSON.stringify(obj)); }
     function readCache(key, fallback) {
       try { const r = localStorage.getItem(key); return r ? JSON.parse(r) : clone(fallback); }
@@ -609,13 +743,139 @@
 
     let shopSettings = readCache(CACHE_KEYS.settings, DEFAULT_SETTINGS);
     let menuItems = readCache(CACHE_KEYS.menu, DEFAULT_MENU);
+    let liveOrders = [];
     let currentLang = "en";
     let activeCategory = "All";
     let cart = {};
-    let isAdminLoggedIn = false;
+
+    // Auth & Admin runtime state
+    let currentAdminUser = null;
+    let isAdminViewOpen = false;
+    let activeAdminTab = "orders";
+    let ordersUnsubscribe = null;
+    let initialOrdersSnapshotDone = false;
+    let knownOrderIds = new Set();
+
+    // Firebase SDK handles
     let fb = null;
     let firebaseConnected = false;
 
+    // =========================================================================
+    // 2. WEB AUDIO CHIME & BROWSER NOTIFICATIONS
+    // =========================================================================
+    let audioCtx = null;
+
+    function unlockAudio() {
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+      } catch (e) {}
+    }
+
+    function playOrderChime() {
+      try {
+        unlockAudio();
+        if (!audioCtx) return;
+        const notes = [587.33, 880, 1174.66];
+        notes.forEach(function (freq, i) {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          const startAt = audioCtx.currentTime + i * 0.14;
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, startAt);
+          gain.gain.setValueAtTime(0.001, startAt);
+          gain.gain.exponentialRampToValueAtTime(0.38, startAt + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, startAt + 0.36);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(startAt);
+          osc.stop(startAt + 0.38);
+        });
+      } catch (e) {}
+    }
+
+    function updateNotificationButtonUI() {
+      const btn = document.getElementById("enableAlertsBtn");
+      const statusTxt = document.getElementById("notifStatusText");
+      if (!("Notification" in window)) {
+        btn.textContent = "Sound On";
+        btn.classList.add("enabled");
+        statusTxt.textContent = "Sound chime enabled (Browser notifications not supported)";
+        return;
+      }
+      if (Notification.permission === "granted") {
+        btn.textContent = "🔔 Alerts Active";
+        btn.classList.add("enabled");
+        statusTxt.textContent = "Sound chime & phone notifications are ON";
+      } else if (Notification.permission === "denied") {
+        btn.textContent = "Blocked";
+        statusTxt.textContent = "Notifications blocked in browser settings (sound still works)";
+      } else {
+        btn.textContent = "Enable Alerts";
+        btn.classList.remove("enabled");
+        statusTxt.textContent = "Tap Enable Alerts for phone notifications & chime";
+      }
+    }
+
+    async function enableNotificationsAndSound() {
+      unlockAudio();
+      playOrderChime();
+      if ("Notification" in window && Notification.permission === "default") {
+        try {
+          await Notification.requestPermission();
+        } catch (e) {}
+      }
+      updateNotificationButtonUI();
+      showToast("🔔 Order alerts enabled!");
+    }
+
+    function triggerNewOrderAlert(orderData) {
+      playOrderChime();
+      const banner = document.getElementById("newOrderBanner");
+      document.getElementById("newOrderBannerSub").textContent =
+        (orderData.customerName || "Customer") + " • ₹" + (orderData.total || 0) + " (" + (orderData.paymentMethod || "COD") + ")";
+      banner.classList.remove("hidden");
+      showToast("🔔 Naya Order Aaya Hai!");
+
+      if ("Notification" in window && Notification.permission === "granted") {
+        try {
+          new Notification("🔔 Naya Order Aaya Hai! - " + (shopSettings.shopName || "Sawaliya Bhel"), {
+            body: (orderData.customerName || "Customer") + " • ₹" + orderData.total + " • " + (orderData.address || ""),
+            tag: orderData.orderId || ("order-" + Date.now())
+          });
+        } catch (e) {}
+      }
+    }
+
+    function dismissNewOrderBanner() {
+      document.getElementById("newOrderBanner").classList.add("hidden");
+    }
+
+    // =========================================================================
+    // 3. WHATSAPP NUMBER NORMALIZATION (Fixes "91"-only Bug)
+    // =========================================================================
+    function formatWhatsAppDigits(raw) {
+      const digits = String(raw || "").replace(/\D/g, "");
+      if (!digits || digits === "91" || digits.length < 10) return "";
+      if (digits.length === 10) return "91" + digits;
+      return digits;
+    }
+
+    function buildWhatsAppUrl(rawNumber, message) {
+      const cleanWa = formatWhatsAppDigits(rawNumber);
+      const encoded = encodeURIComponent(message);
+      if (cleanWa) {
+        return "https://wa.me/" + cleanWa + "?text=" + encoded;
+      }
+      // Safe fallback when shop WhatsApp isn't configured yet: never sends "wa.me/91"
+      return "https://api.whatsapp.com/send?text=" + encoded;
+    }
+
+    // =========================================================================
+    // 4. CUSTOMER STOREFRONT
+    // =========================================================================
     function getUIText() {
       const fee = Number(shopSettings.deliveryCharge ?? 20);
       const minFree = Number(shopSettings.freeDeliveryMin ?? 150);
@@ -776,6 +1036,9 @@
       container.innerHTML = html || '<p style="text-align:center;color:var(--muted);padding:24px;">No items in this category.</p>';
     }
 
+    // =========================================================================
+    // 5. CART, FIRESTORE ORDER SAVE & WHATSAPP CHECKOUT
+    // =========================================================================
     function changeQty(itemId, delta) {
       if (!shopSettings.isOpen) { showToast("Abhi dukan band hai!"); return; }
       const next = (cart[itemId] || 0) + delta;
@@ -787,17 +1050,21 @@
 
     function getCartTotals() {
       let totalItems = 0, subtotal = 0;
+      const orderItems = [];
       Object.entries(cart).forEach(function (entry) {
         const item = menuItems.find(function (m) { return m.id === entry[0]; });
+        const qty = entry[1];
         if (item && item.inStock !== false) {
-          totalItems += entry[1];
-          subtotal += Number(item.price) * entry[1];
+          const lineTotal = Number(item.price) * qty;
+          totalItems += qty;
+          subtotal += lineTotal;
+          orderItems.push({ id: item.id, name: item.name, price: Number(item.price), qty: qty, total: lineTotal });
         }
       });
       const fee = Number(shopSettings.deliveryCharge ?? 20);
       const minFree = Number(shopSettings.freeDeliveryMin ?? 150);
       const deliveryCharge = subtotal === 0 ? 0 : (subtotal >= minFree ? 0 : fee);
-      return { totalItems: totalItems, subtotal: subtotal, deliveryCharge: deliveryCharge, grandTotal: subtotal + deliveryCharge };
+      return { totalItems: totalItems, subtotal: subtotal, deliveryCharge: deliveryCharge, grandTotal: subtotal + deliveryCharge, orderItems: orderItems };
     }
 
     function updateCartUI() {
@@ -829,7 +1096,7 @@
     function handleBackdropClick(e, modalId) {
       if (e.target.id === modalId) {
         if (modalId === "checkoutModal") closeCheckout();
-        if (modalId === "pinModal") closePinModal();
+        if (modalId === "loginModal") closeLoginModal();
       }
     }
 
@@ -868,9 +1135,10 @@
       document.getElementById("payUpiCard").classList.toggle("selected", selected === "UPI");
     }
 
-    function placeWhatsAppOrder(e) {
+    async function placeWhatsAppOrder(e) {
       e.preventDefault();
       if (!shopSettings.isOpen) { closeCheckout(); showToast("Abhi dukan band hai!"); return; }
+
       const name = document.getElementById("custName").value.trim();
       const phone = document.getElementById("custPhone").value.trim().replace(/\D/g, "");
       const address = document.getElementById("custAddress").value.trim();
@@ -887,60 +1155,325 @@
       if (!valid) return;
 
       const totals = getCartTotals();
+      if (totals.orderItems.length === 0) return;
+
+      const orderId = "SB-" + Date.now().toString().slice(-6);
+      const orderPayload = {
+        orderId: orderId,
+        customerName: name,
+        mobile: phone,
+        address: address,
+        items: totals.orderItems,
+        subtotal: totals.subtotal,
+        deliveryCharge: totals.deliveryCharge,
+        total: totals.grandTotal,
+        paymentMethod: payment,
+        status: "New",
+        createdAt: Date.now()
+      };
+
       let itemLines = "";
-      Object.entries(cart).forEach(function (entry, index) {
-        const item = menuItems.find(function (m) { return m.id === entry[0]; });
-        if (item) itemLines += (index + 1) + ". " + item.name + " × " + entry[1] + " = ₹" + (Number(item.price) * entry[1]) + "\n";
+      totals.orderItems.forEach(function (it, idx) {
+        itemLines += (idx + 1) + ". " + it.name + " × " + it.qty + " = ₹" + it.total + "\n";
       });
 
       const message =
-        "*🌶️ NEW ORDER - " + (shopSettings.shopName || "Sawaliya Bhel").toUpperCase() + " 🧆*\n\n" +
+        "*🌶️ NEW ORDER (" + orderId + ") - " + (shopSettings.shopName || "Sawaliya Bhel").toUpperCase() + " 🧆*\n\n" +
         "*Order Items:*\n" + itemLines +
         "\n----------------------------\n*Subtotal:* ₹" + totals.subtotal +
         "\n*Delivery Charge:* " + (totals.deliveryCharge === 0 ? "FREE" : "₹" + totals.deliveryCharge) +
         "\n*Grand Total:* *₹" + totals.grandTotal + "*\n----------------------------\n\n" +
         "*Customer Details:*\n👤 *Name:* " + name + "\n📞 *Mobile:* " + phone + "\n📍 *Address:* " + address + "\n💳 *Payment:* " + payment;
 
-      const cleanWa = (shopSettings.whatsappNumber || "").replace(/\D/g, "") || "91XXXXXXXXXX";
-      window.open("https://wa.me/" + cleanWa + "?text=" + encodeURIComponent(message), "_blank");
-    }
+      const whatsappUrl = buildWhatsAppUrl(shopSettings.whatsappNumber, message);
+      const btn = document.getElementById("placeOrderBtn");
+      btn.disabled = true;
 
-    // Admin Panel
-    function openPinModal() {
-      document.getElementById("pinInput").value = "";
-      document.getElementById("pinError").style.display = "none";
-      document.getElementById("pinModal").classList.add("open");
-      setTimeout(function () { document.getElementById("pinInput").focus(); }, 100);
-    }
-    function closePinModal() { document.getElementById("pinModal").classList.remove("open"); }
-    function verifyPin(e) {
-      e.preventDefault();
-      if (document.getElementById("pinInput").value.trim() === ADMIN_PIN) {
-        closePinModal();
-        openAdminPanel();
+      // Pre-open window synchronously so mobile browsers don't block popup after async Firestore save
+      const waWin = window.open("", "_blank");
+
+      if (fb && fb.ordersCollectionRef) {
+        try {
+          await fb.addDoc(fb.ordersCollectionRef, orderPayload);
+          showToast("Order placed! Opening WhatsApp...");
+        } catch (err) {
+          console.error("Failed to save order to Firestore:", err);
+        }
+      }
+
+      btn.disabled = false;
+      cart = {};
+      closeCheckout();
+      renderMenu();
+      updateCartUI();
+
+      if (waWin) {
+        waWin.location.href = whatsappUrl;
       } else {
-        document.getElementById("pinError").style.display = "block";
-        document.getElementById("pinInput").value = "";
-        document.getElementById("pinInput").focus();
+        window.location.href = whatsappUrl;
       }
     }
+
+    // =========================================================================
+    // 6. FIREBASE AUTHENTICATION (EMAIL & PASSWORD) & ADMIN NAVIGATION
+    // =========================================================================
+    function handleAdminEntry() {
+      unlockAudio();
+      if (currentAdminUser) {
+        openAdminPanel();
+      } else {
+        openLoginModal();
+      }
+    }
+
+    function openLoginModal() {
+      if (!fb || !fb.auth) {
+        showToast("Firebase Auth still loading. Try again in a moment.");
+        return;
+      }
+      document.getElementById("loginError").style.display = "none";
+      document.getElementById("loginModal").classList.add("open");
+      setTimeout(function () { document.getElementById("adminEmail").focus(); }, 100);
+    }
+
+    function closeLoginModal() {
+      document.getElementById("loginModal").classList.remove("open");
+    }
+
+    async function loginAdminWithFirebase(e) {
+      e.preventDefault();
+      unlockAudio();
+      if (!fb || !fb.auth) return;
+
+      const email = document.getElementById("adminEmail").value.trim();
+      const password = document.getElementById("adminPassword").value;
+      const errEl = document.getElementById("loginError");
+      const btn = document.getElementById("loginSubmitBtn");
+
+      errEl.style.display = "none";
+      btn.disabled = true;
+      btn.textContent = "Signing in...";
+
+      try {
+        await fb.signInWithEmailAndPassword(fb.auth, email, password);
+        document.getElementById("adminPassword").value = "";
+        closeLoginModal();
+        openAdminPanel();
+        showToast("Welcome back, Owner! 🛠️");
+      } catch (err) {
+        let msg = "Incorrect email or password.";
+        if (err.code === "auth/invalid-email") msg = "Please enter a valid email address.";
+        else if (err.code === "auth/too-many-requests") msg = "Too many attempts. Please wait a minute.";
+        else if (err.code === "auth/network-request-failed") msg = "Network error. Check your internet connection.";
+        errEl.textContent = msg;
+        errEl.style.display = "block";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Login";
+      }
+    }
+
+    function updateFooterAdminButton() {
+      const btn = document.getElementById("adminTriggerBtn");
+      const txt = document.getElementById("adminTriggerText");
+      if (currentAdminUser) {
+        btn.classList.add("logged-in");
+        txt.textContent = "Open Admin Panel (Logged In)";
+      } else {
+        btn.classList.remove("logged-in");
+        txt.textContent = "Admin / Owner Login";
+      }
+    }
+
     function openAdminPanel() {
-      isAdminLoggedIn = true;
+      if (!currentAdminUser) { openLoginModal(); return; }
+      isAdminViewOpen = true;
       document.getElementById("customerView").classList.add("hidden");
       document.getElementById("stickyCart").classList.remove("visible");
       document.getElementById("adminView").classList.remove("hidden");
       window.scrollTo(0, 0);
+      updateNotificationButtonUI();
+      startOrdersListener();
       renderAdminPanel();
     }
-    function logoutAdmin() {
-      isAdminLoggedIn = false;
+
+    function viewStorefront() {
+      isAdminViewOpen = false;
       document.getElementById("adminView").classList.add("hidden");
       document.getElementById("customerView").classList.remove("hidden");
       window.scrollTo(0, 0);
       renderCustomerStore();
-      showToast("Returned to Customer View");
     }
-    function renderAdminPanel() { renderAdminStatusToggle(); renderAdminSettingsForm(); renderAdminMenuList(); }
+
+    async function logoutAdmin() {
+      stopOrdersListener();
+      isAdminViewOpen = false;
+      if (fb && fb.auth) {
+        try { await fb.signOut(fb.auth); } catch (e) {}
+      }
+      document.getElementById("adminView").classList.add("hidden");
+      document.getElementById("customerView").classList.remove("hidden");
+      window.scrollTo(0, 0);
+      renderCustomerStore();
+      showToast("Logged out successfully");
+    }
+
+    function switchAdminTab(tab) {
+      activeAdminTab = tab;
+      document.getElementById("tabOrdersBtn").classList.toggle("active", tab === "orders");
+      document.getElementById("tabMenuBtn").classList.toggle("active", tab === "menu");
+      document.getElementById("adminOrdersSection").classList.toggle("hidden", tab !== "orders");
+      document.getElementById("adminMenuSection").classList.toggle("hidden", tab !== "menu");
+    }
+
+    // =========================================================================
+    // 7. ADMIN LIVE ORDERS LISTENER & ACTIONS
+    // =========================================================================
+    function startOrdersListener() {
+      if (!fb || !fb.ordersCollectionRef || ordersUnsubscribe) return;
+      initialOrdersSnapshotDone = false;
+      knownOrderIds.clear();
+
+      ordersUnsubscribe = fb.onSnapshot(
+        fb.ordersCollectionRef,
+        function (snapshot) {
+          const newlyAdded = [];
+          const all = [];
+
+          snapshot.docChanges().forEach(function (change) {
+            if (change.type === "added" && initialOrdersSnapshotDone && !knownOrderIds.has(change.doc.id)) {
+              newlyAdded.push(Object.assign({ docId: change.doc.id }, change.doc.data()));
+            }
+          });
+
+          snapshot.forEach(function (d) {
+            knownOrderIds.add(d.id);
+            all.push(Object.assign({ docId: d.id }, d.data()));
+          });
+
+          // Sort newest-first
+          all.sort(function (a, b) {
+            const ta = getTimeMs(a.createdAt);
+            const tb = getTimeMs(b.createdAt);
+            return tb - ta;
+          });
+
+          liveOrders = all;
+          renderLiveOrders();
+
+          if (!initialOrdersSnapshotDone) {
+            initialOrdersSnapshotDone = true;
+          } else if (newlyAdded.length > 0 && isAdminViewOpen) {
+            triggerNewOrderAlert(newlyAdded[0]);
+          }
+        },
+        function (err) {
+          console.error("Orders listener error:", err);
+          showFirebaseError("Orders sync error: " + (err.code || err.message));
+        }
+      );
+    }
+
+    function stopOrdersListener() {
+      if (ordersUnsubscribe) {
+        ordersUnsubscribe();
+        ordersUnsubscribe = null;
+      }
+      initialOrdersSnapshotDone = false;
+      knownOrderIds.clear();
+    }
+
+    function getTimeMs(val) {
+      if (!val) return 0;
+      if (typeof val === "number") return val;
+      if (typeof val.toMillis === "function") return val.toMillis();
+      return 0;
+    }
+
+    function formatOrderTime(val) {
+      const ms = getTimeMs(val);
+      if (!ms) return "";
+      try {
+        return new Date(ms).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+      } catch (e) {
+        return "";
+      }
+    }
+
+    function renderLiveOrders() {
+      const container = document.getElementById("ordersListContainer");
+      const newCount = liveOrders.filter(function (o) { return (o.status || "New") === "New"; }).length;
+      document.getElementById("newOrdersBadge").textContent = newCount;
+
+      if (liveOrders.length === 0) {
+        container.innerHTML = '<div class="admin-card" style="text-align:center;color:#64748b;padding:28px;">📭 No orders yet. New orders will appear here live!</div>';
+        return;
+      }
+
+      container.innerHTML = liveOrders.map(function (order) {
+        const status = order.status || "New";
+        const statusClass = status.split(" ")[0];
+        const safeDocId = escapeAttr(order.docId);
+        const mobileClean = String(order.mobile || "").replace(/\D/g, "");
+        const waReplyUrl = mobileClean.length >= 10
+          ? "https://wa.me/" + (mobileClean.length === 10 ? "91" + mobileClean : mobileClean) + "?text=" + encodeURIComponent("Hello " + (order.customerName || "") + ", update on your Sawaliya Bhel order " + (order.orderId || "") + ": Status is now *" + status + "*.")
+          : "#";
+
+        const itemsHtml = Array.isArray(order.items) ? order.items.map(function (it) {
+          return '<div class="order-item-line"><span>' + it.qty + ' × ' + escapeHtml(it.name) + '</span><strong>₹' + (it.total ?? (it.price * it.qty)) + '</strong></div>';
+        }).join("") : "";
+
+        return (
+          '<div class="order-card status-' + statusClass + '">' +
+            '<div class="order-top">' +
+              '<div><div class="order-id">🧾 ' + escapeHtml(order.orderId || order.docId.slice(0, 6)) + '</div><div class="order-time">🕒 ' + formatOrderTime(order.createdAt) + '</div></div>' +
+              '<span class="order-status-pill pill-' + statusClass + '">' + escapeHtml(status) + '</span>' +
+            '</div>' +
+            '<div class="order-customer">' +
+              '<div><strong>👤 ' + escapeHtml(order.customerName || "Customer") + '</strong> • 📞 ' + escapeHtml(order.mobile || "") + '</div>' +
+              '<div>📍 ' + escapeHtml(order.address || "") + '</div>' +
+              '<div>💳 ' + escapeHtml(order.paymentMethod || "COD") + '</div>' +
+            '</div>' +
+            '<div class="order-items-box">' + itemsHtml + '</div>' +
+            '<div class="order-totals">' +
+              '<span style="font-size:0.76rem;color:#475569;font-weight:600;">Sub: ₹' + (order.subtotal || 0) + ' + Del: ' + ((order.deliveryCharge || 0) === 0 ? "FREE" : "₹" + order.deliveryCharge) + '</span>' +
+              '<span>Total: ₹' + (order.total || 0) + '</span>' +
+            '</div>' +
+            '<div class="order-contact-row">' +
+              '<a href="tel:' + escapeAttr(mobileClean) + '" class="contact-btn call-btn">📞 Call Customer</a>' +
+              '<a href="' + waReplyUrl + '" target="_blank" rel="noopener" class="contact-btn wa-chat-btn">💬 WhatsApp</a>' +
+            '</div>' +
+            '<div class="status-steps">' +
+              ORDER_STATUSES.map(function (st) {
+                const shortLabel = st === "Out for Delivery" ? "Out 🛵" : st;
+                return '<button type="button" class="step-btn ' + (status === st ? "active" : "") + '" onclick="updateOrderStatus(\'' + safeDocId + '\', \'' + st + '\')">' + shortLabel + '</button>';
+              }).join("") +
+            '</div>' +
+          '</div>'
+        );
+      }).join("");
+    }
+
+    async function updateOrderStatus(docId, newStatus) {
+      if (!fb) return;
+      showToast("Updating status...");
+      try {
+        await fb.updateDoc(fb.doc(fb.db, "orders", docId), { status: newStatus });
+        showToast("Order marked: " + newStatus + " ✅");
+      } catch (err) {
+        showFirebaseError("Failed to update order status: " + (err.code || err.message));
+      }
+    }
+
+    // =========================================================================
+    // 8. ADMIN MENU & SHOP SETTINGS
+    // =========================================================================
+    function renderAdminPanel() {
+      renderAdminStatusToggle();
+      renderAdminSettingsForm();
+      renderAdminMenuList();
+      renderLiveOrders();
+    }
 
     function renderAdminStatusToggle() {
       const box = document.getElementById("adminToggleBox");
@@ -974,16 +1507,24 @@
       document.getElementById("setShopName").value = shopSettings.shopName || "Sawaliya Bhel";
       document.getElementById("setDeliveryFee").value = shopSettings.deliveryCharge ?? 20;
       document.getElementById("setFreeMin").value = shopSettings.freeDeliveryMin ?? 150;
-      document.getElementById("setWhatsapp").value = shopSettings.whatsappNumber || "91XXXXXXXXXX";
+      document.getElementById("setWhatsapp").value = formatWhatsAppDigits(shopSettings.whatsappNumber) || "";
     }
 
     async function saveShopSettings(e) {
       e.preventDefault();
+      const rawWa = document.getElementById("setWhatsapp").value.trim();
+      const cleanWa = formatWhatsAppDigits(rawWa);
+      if (!cleanWa) {
+        showToast("❌ Enter valid 10 or 12-digit WhatsApp number");
+        document.getElementById("setWhatsapp").focus();
+        return;
+      }
+
       const updated = {
         shopName: document.getElementById("setShopName").value.trim() || "Sawaliya Bhel",
         deliveryCharge: Math.max(0, Number(document.getElementById("setDeliveryFee").value) || 0),
         freeDeliveryMin: Math.max(0, Number(document.getElementById("setFreeMin").value) || 0),
-        whatsappNumber: document.getElementById("setWhatsapp").value.trim() || "91XXXXXXXXXX"
+        whatsappNumber: cleanWa
       };
       shopSettings = Object.assign({}, shopSettings, updated);
       writeCache(CACHE_KEYS.settings, shopSettings);
@@ -1008,15 +1549,7 @@
       if (!name || !price || price <= 0) return;
 
       const payload = { name: name, nameHi: name, price: price, category: category, emoji: emoji, inStock: true, tag: "Fresh", sortOrder: menuItems.length + 10, createdAt: Date.now() };
-      if (!fb) {
-        menuItems.push(Object.assign({ id: "local-" + Date.now() }, payload));
-        writeCache(CACHE_KEYS.menu, menuItems);
-        document.getElementById("addItemForm").reset();
-        document.getElementById("newItemEmoji").value = "🧆";
-        renderAdminMenuList();
-        showToast("Added locally (Firebase offline)");
-        return;
-      }
+      if (!fb) { showToast("Firebase offline"); return; }
       showToast("Saving...");
       try {
         await fb.addDoc(fb.menuCollectionRef, payload);
@@ -1072,9 +1605,7 @@
         patch.inStock = Boolean(value);
       }
 
-      const localIdx = menuItems.findIndex(function (m) { return m.id === itemId; });
-      if (localIdx !== -1) { Object.assign(menuItems[localIdx], patch); writeCache(CACHE_KEYS.menu, menuItems); }
-      if (!fb) { renderAdminMenuList(); showToast("Saved locally (Firebase offline)"); return; }
+      if (!fb) { showToast("Firebase offline"); return; }
       showToast("Saving...");
       try {
         await fb.updateDoc(fb.doc(fb.db, "menuItems", itemId), patch);
@@ -1086,13 +1617,7 @@
 
     async function deleteMenuItem(itemId, itemName) {
       if (!confirm('Delete "' + itemName + '" from menu?')) return;
-      if (!fb) {
-        menuItems = menuItems.filter(function (m) { return m.id !== itemId; });
-        writeCache(CACHE_KEYS.menu, menuItems);
-        renderAdminMenuList();
-        showToast("Deleted locally");
-        return;
-      }
+      if (!fb) { showToast("Firebase offline"); return; }
       showToast("Deleting...");
       try {
         await fb.deleteDoc(fb.doc(fb.db, "menuItems", itemId));
@@ -1102,10 +1627,12 @@
       }
     }
 
-    // Safe Firebase Init + Visible Fallback Banner
+    // =========================================================================
+    // 9. SAFE FIREBASE INITIALIZATION (App + Firestore + Auth)
+    // =========================================================================
     function showFirebaseError(reason) {
       firebaseConnected = false;
-      const msg = "Live database connection issue (" + reason + "). Showing fallback/cached menu. Check internet or Firebase Firestore Rules.";
+      const msg = "Live database issue (" + reason + "). Showing fallback menu. Check internet or Firebase Rules.";
       document.getElementById("firebaseErrorText").textContent = msg;
       document.getElementById("firebaseErrorAlert").classList.remove("hidden");
       document.getElementById("adminFirebaseErrorText").textContent = msg;
@@ -1132,22 +1659,46 @@
       try {
         const mods = await Promise.all([
           import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"),
-          import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js")
+          import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js"),
+          import("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js")
         ]);
-        const appMod = mods[0], fsMod = mods[1];
+        const appMod = mods[0], fsMod = mods[1], authMod = mods[2];
         const app = appMod.initializeApp(firebaseConfig);
         const db = fsMod.getFirestore(app);
+        const auth = authMod.getAuth(app);
+
         const settingsDocRef = fsMod.doc(db, "settings", "shop");
         const menuCollectionRef = fsMod.collection(db, "menuItems");
+        const ordersCollectionRef = fsMod.collection(db, "orders");
 
         fb = {
-          db: db, settingsDocRef: settingsDocRef, menuCollectionRef: menuCollectionRef,
+          db: db, auth: auth,
+          settingsDocRef: settingsDocRef,
+          menuCollectionRef: menuCollectionRef,
+          ordersCollectionRef: ordersCollectionRef,
           doc: fsMod.doc, setDoc: fsMod.setDoc, addDoc: fsMod.addDoc,
-          updateDoc: fsMod.updateDoc, deleteDoc: fsMod.deleteDoc
+          updateDoc: fsMod.updateDoc, deleteDoc: fsMod.deleteDoc, onSnapshot: fsMod.onSnapshot,
+          signInWithEmailAndPassword: authMod.signInWithEmailAndPassword, signOut: authMod.signOut
         };
 
+        // Auth state persistence listener
+        authMod.onAuthStateChanged(auth, function (user) {
+          currentAdminUser = user || null;
+          updateFooterAdminButton();
+          if (user && isAdminViewOpen) {
+            startOrdersListener();
+            renderAdminPanel();
+          } else if (!user) {
+            stopOrdersListener();
+            if (isAdminViewOpen) viewStorefront();
+          }
+        });
+
+        // Seed initial settings/menu if empty
         const settingsSnap = await fsMod.getDoc(settingsDocRef);
-        if (!settingsSnap.exists()) await fsMod.setDoc(settingsDocRef, DEFAULT_SETTINGS);
+        if (!settingsSnap.exists()) {
+          await fsMod.setDoc(settingsDocRef, DEFAULT_SETTINGS);
+        }
 
         const menuSnap = await fsMod.getDocs(menuCollectionRef);
         if (menuSnap.empty) {
@@ -1157,15 +1708,21 @@
           }));
         }
 
+        // Real-time listeners for settings & menu
         fsMod.onSnapshot(settingsDocRef, function (docSnap) {
           clearTimeout(timeoutId);
           markFirebaseConnected();
           if (docSnap.exists()) {
-            shopSettings = Object.assign({}, DEFAULT_SETTINGS, docSnap.data());
+            const data = docSnap.data();
+            // Auto-clean old "91XXXXXXXXXX" placeholder so it never sends only "91"
+            if (data.whatsappNumber && !formatWhatsAppDigits(data.whatsappNumber)) {
+              data.whatsappNumber = "";
+            }
+            shopSettings = Object.assign({}, DEFAULT_SETTINGS, data);
             writeCache(CACHE_KEYS.settings, shopSettings);
           }
           renderCustomerStore();
-          if (isAdminLoggedIn) { renderAdminStatusToggle(); renderAdminSettingsForm(); }
+          if (isAdminViewOpen) { renderAdminStatusToggle(); renderAdminSettingsForm(); }
           if (document.getElementById("checkoutModal").classList.contains("open")) {
             if (!shopSettings.isOpen) { closeCheckout(); showToast("Abhi dukan band hai!"); }
             else renderOrderSummary();
@@ -1190,7 +1747,7 @@
           menuItems = items;
           writeCache(CACHE_KEYS.menu, menuItems);
           renderCustomerStore();
-          if (isAdminLoggedIn) renderAdminMenuList();
+          if (isAdminViewOpen) renderAdminMenuList();
           if (document.getElementById("checkoutModal").classList.contains("open")) {
             if (getCartTotals().totalItems === 0) closeCheckout();
             else renderOrderSummary();
@@ -1212,7 +1769,7 @@
       el.textContent = msg;
       el.classList.add("show");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(function () { el.classList.remove("show"); }, 2200);
+      toastTimer = setTimeout(function () { el.classList.remove("show"); }, 2400);
     }
     function escapeHtml(str) {
       return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -1224,4 +1781,3 @@
   </script>
 </body>
 </html>
-```
