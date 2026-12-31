@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -2366,3 +2365,431 @@
         const day = now.getDay(); const diffToMon = day === 0 ? 6 : day - 1;
         const mon = new Date(now.getFullYear(), now.getMonth(), now.getDate() - diffToMon);
         fromEl.value = toDateInputStr(mon); toEl.value = toDateInputStr(now);
+      } else if (preset === "month") {
+        fromEl.value = toDateInputStr(new Date(now.getFullYear(), now.getMonth(), 1)); toEl.value = toDateInputStr(now);
+      } else { fromEl.value = ""; toEl.value = ""; }
+      if (shouldRender) renderReportsLedger();
+    }
+
+    function onCustomDateChange() {
+      currentReportFilter = "custom";
+      ["today", "yesterday", "week", "month", "all"].forEach(function (k) { document.getElementById("flt-" + k).classList.remove("active"); });
+      renderReportsLedger();
+    }
+
+    function getDateFilteredOrders() {
+      const startMs = parseLocalDateStart(document.getElementById("repFromDate").value);
+      const endMs = parseLocalDateEnd(document.getElementById("repToDate").value);
+      return liveOrders.filter(function (o) {
+        const t = getTimeMs(o.createdAt);
+        if (startMs !== null && t < startMs) return false;
+        if (endMs !== null && t > endMs) return false;
+        return true;
+      });
+    }
+
+    function isUpiOrder(order) { return String(order.paymentMethod || "").toLowerCase().indexOf("upi") !== -1; }
+
+    function calculateSummaryStats(orders) {
+      let validOrders = 0, totalIncome = 0, codIncome = 0, upiIncome = 0, deliveredCount = 0, pendingCount = 0, cancelledCount = 0;
+      orders.forEach(function (o) {
+        const st = o.status || "New";
+        if (st === "Cancelled") { cancelledCount++; return; }
+        const amt = Number(o.total || 0);
+        validOrders++; totalIncome += amt;
+        if (isUpiOrder(o)) upiIncome += amt; else codIncome += amt;
+        if (st === "Delivered") deliveredCount++; else pendingCount++;
+      });
+      return { validOrders: validOrders, totalIncome: totalIncome, codIncome: codIncome, upiIncome: upiIncome, avgOrder: validOrders > 0 ? Math.round(totalIncome / validOrders) : 0, deliveredCount: deliveredCount, pendingCount: pendingCount, cancelledCount: cancelledCount };
+    }
+
+    function getSearchFilteredOrders(dateOrders) {
+      const q = (document.getElementById("ledgerSearchInput").value || "").trim().toLowerCase();
+      if (!q) return dateOrders;
+      return dateOrders.filter(function (o) {
+        return String(o.customerName || "").toLowerCase().indexOf(q) !== -1 ||
+          String(o.mobile || "").toLowerCase().indexOf(q) !== -1 ||
+          String(o.orderId || o.docId || "").toLowerCase().indexOf(q) !== -1;
+      });
+    }
+
+    function renderReportsLedger() {
+      const dateOrders = getDateFilteredOrders();
+      const stats = calculateSummaryStats(dateOrders);
+      const visibleOrders = getSearchFilteredOrders(dateOrders);
+
+      document.getElementById("reportSummaryCards").innerHTML =
+        '<div class="stat-card highlight">' +
+          '<div class="stat-label">Total Income (Excl. Cancelled)</div>' +
+          '<div class="stat-val">₹' + stats.totalIncome + '</div>' +
+          '<div class="stat-sub">Delivered: ' + stats.deliveredCount + ' • Pending: ' + stats.pendingCount + (stats.cancelledCount ? ' • Cancelled: ' + stats.cancelledCount : '') + '</div>' +
+        '</div>' +
+        '<div class="stat-card"><div class="stat-label">Total Orders</div><div class="stat-val">' + stats.validOrders + '</div><div class="stat-sub">Avg Order: ₹' + stats.avgOrder + '</div></div>' +
+        '<div class="stat-card"><div class="stat-label">Delivered vs Pending</div><div class="stat-val">' + stats.deliveredCount + ' / ' + stats.pendingCount + '</div><div class="stat-sub">' + stats.cancelledCount + ' Cancelled</div></div>' +
+        '<div class="stat-card"><div class="stat-label">💵 Cash / COD</div><div class="stat-val" style="color:#15803d;">₹' + stats.codIncome + '</div></div>' +
+        '<div class="stat-card"><div class="stat-label">📱 UPI / Online</div><div class="stat-val" style="color:#5b21b6;">₹' + stats.upiIncome + '</div></div>';
+
+      document.getElementById("ledgerRowCount").textContent = visibleOrders.length;
+      const tableWrap = document.getElementById("ledgerTableContainer");
+      if (visibleOrders.length === 0) {
+        tableWrap.innerHTML = '<div style="text-align:center;padding:24px;color:#64748b;font-size:0.84rem;">No matching orders for selected date/search.</div>';
+        return;
+      }
+
+      let visibleValidTotal = 0;
+      const rowsHtml = visibleOrders.map(function (o) {
+        const st = o.status || "New";
+        const isCancelled = st === "Cancelled";
+        if (!isCancelled) visibleValidTotal += Number(o.total || 0);
+        const itemsSummary = Array.isArray(o.items) ? o.items.map(function (it) { return it.qty + "x " + it.name; }).join(", ") : "";
+        const payLabel = isUpiOrder(o) ? ("UPI" + (o.upiUtr ? " (" + o.upiUtr + ")" : "")) : "COD";
+        return (
+          '<tr class="' + (isCancelled ? "cancelled-row" : "") + '">' +
+            '<td style="white-space:nowrap;">' + formatOrderTime(o.createdAt) + '</td>' +
+            '<td style="white-space:nowrap;font-weight:700;">' + escapeHtml(o.orderId || o.docId.slice(0, 6)) + '</td>' +
+            '<td><strong>' + escapeHtml(o.customerName || "") + '</strong><br><span style="color:#64748b;font-size:0.7rem;">' + escapeHtml(o.mobile || "") + '</span></td>' +
+            '<td style="min-width:150px;">' + escapeHtml(itemsSummary) + '</td>' +
+            '<td>' + escapeHtml(payLabel) + '</td>' +
+            '<td><span class="order-status-pill pill-' + st.split(" ")[0] + '">' + escapeHtml(st) + '</span></td>' +
+            '<td style="font-weight:800;white-space:nowrap;">₹' + (o.total || 0) + '</td>' +
+          '</tr>'
+        );
+      }).join("");
+
+      tableWrap.innerHTML =
+        '<table class="ledger-table">' +
+          '<thead><tr><th>Date &amp; Time</th><th>Order ID</th><th>Customer</th><th>Items Summary</th><th>Payment</th><th>Status</th><th>Total (₹)</th></tr></thead>' +
+          '<tbody>' + rowsHtml + '</tbody>' +
+          '<tfoot><tr><td colspan="6" style="text-align:right;">Total Income (Non-Cancelled):</td><td>₹' + visibleValidTotal + '</td></tr></tfoot>' +
+        '</table>';
+    }
+
+    function csvCell(val) { return '"' + String(val === undefined || val === null ? "" : val).replace(/"/g, '""') + '"'; }
+
+    function downloadLedgerCsv() {
+      const orders = getSearchFilteredOrders(getDateFilteredOrders());
+      if (orders.length === 0) { showToast("No orders to export"); return; }
+
+      const headers = ["Date & Time", "Order ID", "Customer Name", "Mobile", "Items Summary", "Payment Mode", "UPI UTR", "Status", "Subtotal (Rs)", "Delivery (Rs)", "Total (Rs)"];
+      const lines = [headers.map(csvCell).join(",")];
+      let validCount = 0, sumSub = 0, sumDel = 0, sumTotal = 0;
+
+      orders.forEach(function (o) {
+        const st = o.status || "New", isCancelled = st === "Cancelled";
+        const sub = Number(o.subtotal || 0), del = Number(o.deliveryCharge || 0), tot = Number(o.total || 0);
+        if (!isCancelled) { validCount++; sumSub += sub; sumDel += del; sumTotal += tot; }
+        const ms = getTimeMs(o.createdAt);
+        const dtStr = ms ? new Date(ms).toLocaleString("en-GB", { year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false }) : "";
+        const itemsStr = Array.isArray(o.items) ? o.items.map(function (it) { return it.qty + "x " + it.name; }).join("; ") : "";
+        lines.push([dtStr, o.orderId || o.docId, o.customerName || "", o.mobile || "", itemsStr, isUpiOrder(o) ? "UPI" : "COD", o.upiUtr || "", st, isCancelled ? 0 : sub, isCancelled ? 0 : del, isCancelled ? 0 : tot].map(csvCell).join(","));
+      });
+
+      lines.push(["TOTAL (Excl. Cancelled)", validCount + " Orders", "", "", "", "", "", "", sumSub, sumDel, sumTotal].map(csvCell).join(","));
+      const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = "sawaliya-bhel-ledger-" + toDateInputStr(new Date()) + ".csv";
+      document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+      showToast("CSV downloaded! 📥");
+    }
+
+    function getActiveRangeLabel() {
+      const f = document.getElementById("repFromDate").value, t = document.getElementById("repToDate").value;
+      if (!f && !t) return "All Time";
+      if (f === t) return f;
+      return (f || "Start") + " to " + (t || "Today");
+    }
+
+    function shareSummaryOnWhatsApp() {
+      const stats = calculateSummaryStats(getDateFilteredOrders());
+      const shop = shopSettings.shopName || "Sawaliya Bhel";
+      const msg =
+        "*📊 " + shop.toUpperCase() + " - SALES LEDGER REPORT*\n" +
+        "📅 *Period:* " + getActiveRangeLabel() + "\n----------------------------\n" +
+        "🧾 *Total Orders:* " + stats.validOrders + "\n" +
+        "✅ *Delivered:* " + stats.deliveredCount + " | ⏳ *Pending:* " + stats.pendingCount +
+        (stats.cancelledCount ? " | ❌ *Cancelled:* " + stats.cancelledCount : "") + "\n" +
+        "💵 *Cash / COD Income:* ₹" + stats.codIncome + "\n" +
+        "📱 *UPI / Online Income:* ₹" + stats.upiIncome + "\n" +
+        "📈 *Avg Order Value:* ₹" + stats.avgOrder + "\n----------------------------\n" +
+        "💰 *GRAND TOTAL INCOME: ₹" + stats.totalIncome + "*";
+      window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(msg), "_blank");
+    }
+
+    // =========================================================================
+    // 11. ADMIN MENU & SHOP SETTINGS
+    // =========================================================================
+    function renderAdminPanel() {
+      renderAdminStatusToggle();
+      renderAdminSettingsForm();
+      renderAdminMenuList();
+      renderLiveOrders();
+      if (activeAdminTab === "reports") renderReportsLedger();
+    }
+
+    function renderAdminStatusToggle() {
+      const box = document.getElementById("adminToggleBox"), sw = document.getElementById("adminShopOpenSwitch");
+      const title = document.getElementById("adminStatusTitle"), sub = document.getElementById("adminStatusSub");
+      sw.checked = Boolean(shopSettings.isOpen);
+      if (shopSettings.isOpen) { box.classList.remove("closed"); title.textContent = "SHOP IS OPEN"; sub.textContent = "Customers can browse and order"; }
+      else { box.classList.add("closed"); title.textContent = "SHOP IS CLOSED"; sub.textContent = 'Customers see: "Abhi dukan band hai"'; }
+    }
+
+    async function toggleShopStatus() {
+      if (!isAdminUser(currentUser)) return;
+      const newStatus = document.getElementById("adminShopOpenSwitch").checked;
+      shopSettings.isOpen = newStatus; writeCache(CACHE_KEYS.settings, shopSettings); renderAdminStatusToggle();
+      if (!fb) { showToast("Saved locally (Firebase offline)"); return; }
+      showToast("Saving...");
+      try { await fb.setDoc(fb.settingsDocRef, { isOpen: newStatus }, { merge: true }); showToast(newStatus ? "Saved! Shop is OPEN 🟢" : "Saved! Shop is CLOSED 🔴"); }
+      catch (err) { showFirebaseError("Failed to save shop status: " + (err.code || err.message)); }
+    }
+
+    function renderAdminSettingsForm() {
+      document.getElementById("setShopName").value = shopSettings.shopName || "Sawaliya Bhel";
+      document.getElementById("setDeliveryFee").value = shopSettings.deliveryCharge ?? 20;
+      document.getElementById("setFreeMin").value = shopSettings.freeDeliveryMin ?? 150;
+      document.getElementById("setWhatsapp").value = formatWhatsAppDigits(shopSettings.whatsappNumber) || "";
+      document.getElementById("setUpiId").value = shopSettings.upiId || "";
+      document.getElementById("setPayeeName").value = shopSettings.payeeName || shopSettings.shopName || "Sawaliya Bhel";
+    }
+
+    async function saveShopSettings(e) {
+      e.preventDefault();
+      if (!isAdminUser(currentUser)) return;
+      const cleanWa = formatWhatsAppDigits(document.getElementById("setWhatsapp").value.trim());
+      if (!cleanWa) { showToast("❌ Enter valid 10 or 12-digit WhatsApp number"); document.getElementById("setWhatsapp").focus(); return; }
+      const shopName = document.getElementById("setShopName").value.trim() || "Sawaliya Bhel";
+      const updated = {
+        shopName: shopName, deliveryCharge: Math.max(0, Number(document.getElementById("setDeliveryFee").value) || 0),
+        freeDeliveryMin: Math.max(0, Number(document.getElementById("setFreeMin").value) || 0),
+        whatsappNumber: cleanWa, upiId: document.getElementById("setUpiId").value.trim(),
+        payeeName: document.getElementById("setPayeeName").value.trim() || shopName
+      };
+      shopSettings = Object.assign({}, shopSettings, updated); writeCache(CACHE_KEYS.settings, shopSettings);
+      if (!fb) { showToast("Saved locally (Firebase offline)"); return; }
+      showToast("Saving...");
+      try { await fb.setDoc(fb.settingsDocRef, updated, { merge: true }); showToast("Saved! ✅"); }
+      catch (err) { showFirebaseError("Failed to save settings: " + (err.code || err.message)); }
+    }
+
+    function pickEmoji(em) { document.getElementById("newItemEmoji").value = em; }
+
+    async function addNewMenuItem(e) {
+      e.preventDefault();
+      if (!isAdminUser(currentUser)) return;
+      const name = document.getElementById("newItemName").value.trim(), price = Number(document.getElementById("newItemPrice").value);
+      const category = document.getElementById("newItemCategory").value, emoji = document.getElementById("newItemEmoji").value.trim() || "🧆";
+      if (!name || !price || price <= 0) return;
+      const payload = { name: name, nameHi: name, price: price, category: category, emoji: emoji, inStock: true, tag: "Fresh", sortOrder: menuItems.length + 10, createdAt: Date.now() };
+      if (!fb) { showToast("Firebase offline"); return; }
+      showToast("Saving...");
+      try {
+        await fb.addDoc(fb.menuCollectionRef, payload);
+        document.getElementById("addItemForm").reset(); document.getElementById("newItemEmoji").value = "🧆";
+        showToast('Saved! Added "' + name + '" ✅');
+      } catch (err) { showFirebaseError("Failed to add item: " + (err.code || err.message)); }
+    }
+
+    function renderAdminMenuList() {
+      const listEl = document.getElementById("adminMenuList");
+      document.getElementById("adminMenuCount").textContent = menuItems.length;
+      if (menuItems.length === 0) { listEl.innerHTML = '<p style="color:#64748b;font-size:0.85rem;">No items in menu. Add one above!</p>'; return; }
+      const catOptions = ["Pani Puri", "Chaat", "Family Packs", "Extras"];
+      listEl.innerHTML = menuItems.map(function (item) {
+        const isStock = item.inStock !== false, safeId = escapeAttr(item.id);
+        return (
+          '<div class="admin-item-card">' +
+            '<div class="admin-item-top"><div class="admin-item-emoji">' + escapeHtml(item.emoji || "🧆") + '</div>' +
+            '<input type="text" class="form-input" value="' + escapeAttr(item.name) + '" onchange="updateItemField(\'' + safeId + '\', \'name\', this.value)" aria-label="Item Name" /></div>' +
+            '<div class="admin-grid-2">' +
+              '<div><label class="form-label">Price (₹)</label><input type="number" class="form-input" min="1" value="' + item.price + '" onchange="updateItemField(\'' + safeId + '\', \'price\', this.value)" /></div>' +
+              '<div><label class="form-label">Category</label><select class="form-select" onchange="updateItemField(\'' + safeId + '\', \'category\', this.value)">' +
+                catOptions.map(function (c) { return '<option value="' + c + '" ' + (item.category === c ? "selected" : "") + '>' + c + '</option>'; }).join("") +
+              '</select></div>' +
+            '</div>' +
+            '<div class="admin-item-controls">' +
+              '<div class="stock-toggle-wrap"><label class="switch switch-sm"><input type="checkbox" ' + (isStock ? "checked" : "") + ' onchange="updateItemField(\'' + safeId + '\', \'inStock\', this.checked)" /><span class="slider"></span></label>' +
+              '<span style="color:' + (isStock ? "#16a34a" : "#dc2626") + ';">' + (isStock ? "In Stock" : "Out of Stock") + '</span></div>' +
+              '<button type="button" class="delete-btn" onclick="deleteMenuItem(\'' + safeId + '\', \'' + escapeAttr(item.name) + '\')">🗑️ Delete</button>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join("");
+    }
+
+    async function updateItemField(itemId, field, value) {
+      if (!isAdminUser(currentUser)) return;
+      const patch = {};
+      if (field === "name") { const t = value.trim(); if (!t) { renderAdminMenuList(); return; } patch.name = t; patch.nameHi = t; }
+      else if (field === "price") { const n = Number(value); if (!n || n <= 0) { renderAdminMenuList(); return; } patch.price = n; }
+      else if (field === "category") patch.category = value;
+      else if (field === "inStock") patch.inStock = Boolean(value);
+
+      if (!fb) { showToast("Firebase offline"); return; }
+      showToast("Saving...");
+      try { await fb.updateDoc(fb.doc(fb.db, "menuItems", itemId), patch); showToast("Saved! ✅"); }
+      catch (err) { showFirebaseError("Failed to update item: " + (err.code || err.message)); }
+    }
+
+    async function deleteMenuItem(itemId, itemName) {
+      if (!isAdminUser(currentUser) || !confirm('Delete "' + itemName + '" from menu?')) return;
+      if (!fb) { showToast("Firebase offline"); return; }
+      showToast("Deleting...");
+      try { await fb.deleteDoc(fb.doc(fb.db, "menuItems", itemId)); showToast("Deleted! 🗑️"); }
+      catch (err) { showFirebaseError("Failed to delete item: " + (err.code || err.message)); }
+    }
+
+    // =========================================================================
+    // 12. SAFE FIREBASE INITIALIZATION
+    // =========================================================================
+    function showFirebaseError(reason) {
+      firebaseConnected = false;
+      const msg = "Live database issue (" + reason + "). Showing fallback menu. Check internet or Firebase Rules.";
+      document.getElementById("firebaseErrorText").textContent = msg;
+      document.getElementById("firebaseErrorAlert").classList.remove("hidden");
+      document.getElementById("adminFirebaseErrorText").textContent = msg;
+      document.getElementById("adminFirebaseAlert").classList.remove("hidden");
+      const pill = document.getElementById("liveSyncBadge");
+      pill.className = "live-sync-pill error"; pill.textContent = "🔴 Live Sync Offline (Fallback Mode)";
+    }
+
+    function markFirebaseConnected() {
+      firebaseConnected = true;
+      document.getElementById("firebaseErrorAlert").classList.add("hidden");
+      document.getElementById("adminFirebaseAlert").classList.add("hidden");
+      const pill = document.getElementById("liveSyncBadge");
+      pill.className = "live-sync-pill connected"; pill.textContent = "🟢 Live Sync Connected";
+    }
+
+    async function initFirebaseSafely() {
+      const timeoutId = setTimeout(function () { if (!firebaseConnected) showFirebaseError("Connection timed out"); }, 7000);
+
+      try {
+        const mods = await Promise.all([
+          import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"),
+          import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js"),
+          import("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js")
+        ]);
+        const appMod = mods[0], fsMod = mods[1], authMod = mods[2];
+        const app = appMod.initializeApp(firebaseConfig);
+        const db = fsMod.getFirestore(app);
+        const auth = authMod.getAuth(app);
+
+        const settingsDocRef = fsMod.doc(db, "settings", "shop");
+        const menuCollectionRef = fsMod.collection(db, "menuItems");
+        const ordersCollectionRef = fsMod.collection(db, "orders");
+
+        fb = {
+          db: db, auth: auth,
+          settingsDocRef: settingsDocRef, menuCollectionRef: menuCollectionRef, ordersCollectionRef: ordersCollectionRef,
+          doc: fsMod.doc, getDoc: fsMod.getDoc, setDoc: fsMod.setDoc, addDoc: fsMod.addDoc,
+          updateDoc: fsMod.updateDoc, deleteDoc: fsMod.deleteDoc, onSnapshot: fsMod.onSnapshot,
+          query: fsMod.query, where: fsMod.where,
+          signInWithEmailAndPassword: authMod.signInWithEmailAndPassword,
+          createUserWithEmailAndPassword: authMod.createUserWithEmailAndPassword,
+          signOut: authMod.signOut
+        };
+
+        authMod.onAuthStateChanged(auth, function (user) {
+          currentUser = user || null;
+          updateFooterAdminButton();
+          updateHeaderAuthUI();
+
+          if (user) {
+            loadCustomerProfile(user.uid);
+            startCustomerOrdersListener(user.uid);
+            if (isAdminUser(user) && isAdminViewOpen) {
+              startOrdersListener();
+              renderAdminPanel();
+            } else if (!isAdminUser(user) && isAdminViewOpen) {
+              stopOrdersListener();
+              viewStorefront();
+              showToast("Access Denied: Owner account required.");
+            }
+          } else {
+            customerProfile = null;
+            stopCustomerOrdersListener();
+            stopOrdersListener();
+            if (isAdminViewOpen) viewStorefront();
+          }
+
+          if (document.getElementById("customerModal").classList.contains("open")) {
+            renderCustomerModalState();
+          }
+          if (document.getElementById("checkoutModal").classList.contains("open")) {
+            prefillCheckoutFromProfile();
+          }
+        });
+
+        const settingsSnap = await fsMod.getDoc(settingsDocRef);
+        if (!settingsSnap.exists()) await fsMod.setDoc(settingsDocRef, DEFAULT_SETTINGS);
+
+        const menuSnap = await fsMod.getDocs(menuCollectionRef);
+        if (menuSnap.empty) {
+          await Promise.all(DEFAULT_MENU.map(function (item) {
+            const copy = clone(item); const id = copy.id; delete copy.id;
+            return fsMod.setDoc(fsMod.doc(db, "menuItems", id), copy);
+          }));
+        }
+
+        fsMod.onSnapshot(settingsDocRef, function (docSnap) {
+          clearTimeout(timeoutId);
+          markFirebaseConnected();
+          if (docSnap.exists()) {
+            const data = docSnap.data();
+            if (data.whatsappNumber && !formatWhatsAppDigits(data.whatsappNumber)) data.whatsappNumber = "";
+            shopSettings = Object.assign({}, DEFAULT_SETTINGS, data);
+            writeCache(CACHE_KEYS.settings, shopSettings);
+          }
+          renderCustomerStore();
+          if (isAdminViewOpen) { renderAdminStatusToggle(); renderAdminSettingsForm(); }
+          if (document.getElementById("checkoutModal").classList.contains("open")) {
+            if (!shopSettings.isOpen) { closeCheckout(); showToast("Abhi dukan band hai!"); }
+            else renderOrderSummary();
+          }
+        }, function (err) { clearTimeout(timeoutId); showFirebaseError(err.code || err.message || "settings error"); });
+
+        fsMod.onSnapshot(menuCollectionRef, function (querySnapshot) {
+          clearTimeout(timeoutId);
+          markFirebaseConnected();
+          const items = [];
+          querySnapshot.forEach(function (d) { items.push(Object.assign({ id: d.id }, d.data())); });
+          items.sort(function (a, b) {
+            const oa = a.sortOrder ?? 9999, ob = b.sortOrder ?? 9999;
+            if (oa !== ob) return oa - ob;
+            const ca = a.createdAt ?? 0, cb = b.createdAt ?? 0;
+            if (ca !== cb) return ca - cb;
+            return (a.name || "").localeCompare(b.name || "");
+          });
+          menuItems = items;
+          writeCache(CACHE_KEYS.menu, menuItems);
+          renderCustomerStore();
+          if (isAdminViewOpen) renderAdminMenuList();
+          if (document.getElementById("checkoutModal").classList.contains("open")) {
+            if (getCartTotals().totalItems === 0) closeCheckout();
+            else renderOrderSummary();
+          }
+        }, function (err) { clearTimeout(timeoutId); showFirebaseError(err.code || err.message || "menu error"); });
+      } catch (err) {
+        clearTimeout(timeoutId);
+        console.error("Firebase init failed:", err);
+        showFirebaseError(err.code || err.message || "CDN blocked or offline");
+      }
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg; el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { el.classList.remove("show"); }, 2400);
+    }
+    function escapeHtml(str) { return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+    function escapeAttr(str) { return escapeHtml(str).replace(/'/g, "&#39;"); }
+
+    renderCustomerStore();
+    initFirebaseSafely();
+  </script>
+</body>
+</html>
