@@ -1,16 +1,11 @@
 {
-  "id": "/",
   "name": "Sawaliya Bhel",
   "short_name": "Sawaliya Bhel",
   "description": "Order fresh Bhel Puri, Sev Puri, Dahi Puri, and authentic street-style chaat from Sawaliya Bhel.",
   "start_url": "/",
-  "scope": "/",
   "display": "standalone",
-  "orientation": "portrait-primary",
   "background_color": "#fffaf3",
   "theme_color": "#d92323",
-  "lang": "en-IN",
-  "categories": ["food", "shopping"],
   "icons": [
     {
       "src": "/icon-192.png",
@@ -23,12 +18,6 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
-    },
-    {
-      "src": "/icon-maskable-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
     }
   ]
 }
