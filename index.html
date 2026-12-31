@@ -25,34 +25,85 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
       background: #f5ece0; color: var(--text); line-height: 1.45;
     }
+    .hidden { display: none !important; }
+
+    /* Loading Screen */
+    .loading-screen {
+      max-width: 520px; min-height: 100vh; margin: 0 auto;
+      background: linear-gradient(160deg, var(--red) 0%, var(--orange) 55%, var(--yellow) 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      color: #fff; padding: 24px; text-align: center;
+    }
+    .spinner {
+      width: 44px; height: 44px; border: 4px solid rgba(255, 255, 255, 0.32);
+      border-top-color: #fff; border-radius: 50%; animation: spin 0.8s linear infinite; margin: 16px 0 12px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Full-Screen Auth Gate (Login Page) */
+    .auth-gate {
+      max-width: 520px; min-height: 100vh; margin: 0 auto; background: var(--bg);
+      display: flex; flex-direction: column; box-shadow: 0 0 30px rgba(0, 0, 0, 0.08);
+    }
+    .auth-hero {
+      background: linear-gradient(135deg, var(--red) 0%, var(--orange) 100%);
+      color: #fff; padding: 28px 20px 44px; text-align: center;
+      border-bottom-left-radius: 30px; border-bottom-right-radius: 30px;
+      box-shadow: 0 8px 24px rgba(217, 35, 35, 0.25);
+    }
+    .auth-hero-logo {
+      width: 68px; height: 68px; margin: 0 auto 10px; border-radius: 20px;
+      background: var(--yellow); display: flex; align-items: center; justify-content: center;
+      font-size: 38px; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+    }
+    .auth-hero h1 { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.3px; }
+    .auth-hero p { font-size: 0.86rem; opacity: 0.94; margin-top: 4px; }
+    .auth-tagline {
+      display: inline-block; margin-top: 10px; background: #fef3c7; color: #7c2d12;
+      font-size: 0.78rem; font-weight: 800; padding: 5px 12px; border-radius: 999px;
+    }
+    .auth-card-wrap { padding: 0 16px 28px; margin-top: -26px; flex: 1; }
+    .auth-card {
+      background: #fff; border-radius: 22px; padding: 18px 16px 20px;
+      border: 1px solid var(--border); box-shadow: 0 10px 28px rgba(217, 35, 35, 0.12);
+    }
+    .gate-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; background: #fff7ed; padding: 4px; border-radius: 14px; border: 1px solid #fed7aa; }
+    .gate-tab-btn {
+      border: none; background: transparent; color: #7c2d12; font-size: 0.84rem; font-weight: 800;
+      padding: 10px 8px; border-radius: 11px; cursor: pointer; transition: all 0.2s;
+    }
+    .gate-tab-btn.active { background: var(--red); color: #fff; box-shadow: 0 3px 10px rgba(217, 35, 35, 0.25); }
+
+    /* Customer App Shell */
     .app-shell {
       max-width: 520px; min-height: 100vh; margin: 0 auto; background: var(--bg);
       position: relative; padding-bottom: 105px; box-shadow: 0 0 30px rgba(0, 0, 0, 0.08);
     }
-    .hidden { display: none !important; }
-
-    /* Header */
     .header {
       background: linear-gradient(135deg, var(--red) 0%, var(--orange) 100%);
       color: #fff; padding: 16px 16px 18px;
       border-bottom-left-radius: 24px; border-bottom-right-radius: 24px;
       box-shadow: 0 6px 20px rgba(217, 35, 35, 0.22);
     }
-    .header-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-    .brand { display: flex; align-items: center; gap: 10px; }
+    .header-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .brand-logo {
-      width: 46px; height: 46px; border-radius: 14px; background: var(--yellow);
-      display: flex; align-items: center; justify-content: center; font-size: 26px;
+      width: 44px; height: 44px; border-radius: 14px; background: var(--yellow);
+      display: flex; align-items: center; justify-content: center; font-size: 25px;
       box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15); flex-shrink: 0;
     }
-    .brand-name { font-size: 1.3rem; font-weight: 800; letter-spacing: -0.3px; line-height: 1.15; }
-    .brand-sub { font-size: 0.76rem; opacity: 0.92; margin-top: 2px; }
-    .lang-toggle { display: inline-flex; background: rgba(255, 255, 255, 0.2); border-radius: 20px; padding: 3px; flex-shrink: 0; }
-    .lang-btn { border: none; background: transparent; color: #fff; font-size: 0.72rem; font-weight: 700; padding: 5px 9px; border-radius: 16px; cursor: pointer; }
+    .brand-name { font-size: 1.24rem; font-weight: 800; letter-spacing: -0.3px; line-height: 1.15; }
+    .brand-sub { font-size: 0.74rem; opacity: 0.92; margin-top: 2px; }
+    .header-right-tools { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .lang-toggle { display: inline-flex; background: rgba(255, 255, 255, 0.2); border-radius: 20px; padding: 3px; }
+    .lang-btn { border: none; background: transparent; color: #fff; font-size: 0.68rem; font-weight: 700; padding: 4px 8px; border-radius: 16px; cursor: pointer; }
     .lang-btn.active { background: #fff; color: var(--red); }
+    .hdr-logout-btn {
+      border: 1px solid rgba(255, 255, 255, 0.45); background: rgba(0, 0, 0, 0.18); color: #fff;
+      font-size: 0.7rem; font-weight: 800; padding: 5px 9px; border-radius: 999px; cursor: pointer;
+    }
 
-    .meta-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; }
-    .meta-left { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .meta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 12px; }
     .status-badge {
       display: inline-flex; align-items: center; gap: 6px; font-size: 0.73rem;
       font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #fff; color: var(--green);
@@ -203,7 +254,7 @@
       font-size: 0.92rem; font-family: inherit; background: #fff; outline: none;
     }
     .form-input:focus, .form-textarea:focus, .form-select:focus { border-color: var(--orange); }
-    .form-error { color: var(--red); font-size: 0.75rem; font-weight: 600; margin-top: 4px; display: none; }
+    .form-error { color: var(--red); font-size: 0.76rem; font-weight: 700; margin-top: 4px; display: none; }
     .payment-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .pay-card {
       border: 1.5px solid #e5e7eb; border-radius: 12px; padding: 10px;
@@ -249,7 +300,7 @@
     /* Customer Account & Order History */
     .cust-auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
     .cust-tab-btn {
-      border: 1.5px solid #e5e7eb; background: #f9fafb; color: #4b5563; font-size: 0.84rem;
+      border: 1.5px solid #e5e7eb; background: #f9fafb; color: #4b5563; font-size: 0.82rem;
       font-weight: 800; padding: 9px; border-radius: 12px; cursor: pointer;
     }
     .cust-tab-btn.active { background: var(--red); border-color: var(--red); color: #fff; }
@@ -330,14 +381,8 @@
     .live-sync-pill { display: inline-flex; align-items: center; gap: 5px; font-size: 0.7rem; font-weight: 700; color: #92400e; background: #fef3c7; padding: 3px 9px; border-radius: 999px; margin-top: 8px; }
     .live-sync-pill.connected { color: #15803d; background: #dcfce7; }
     .live-sync-pill.error { color: #b91c1c; background: #fee2e2; }
-    .admin-trigger-btn {
-      margin-top: 10px; background: transparent; border: 1px solid #e5d5c0; color: #78716c;
-      font-size: 0.72rem; font-weight: 600; padding: 6px 14px; border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
-    }
-    .admin-trigger-btn.logged-in { background: #dcfce7; color: #166534; border-color: #86efac; font-weight: 700; }
 
-    .login-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
-    .btn-primary { background: var(--red); color: #fff; border: none; border-radius: 12px; padding: 11px 14px; font-weight: 800; font-size: 0.9rem; cursor: pointer; }
+    .btn-primary { background: var(--red); color: #fff; border: none; border-radius: 12px; padding: 12px 14px; font-weight: 800; font-size: 0.92rem; cursor: pointer; }
     .btn-primary:disabled { opacity: 0.65; cursor: wait; }
     .btn-secondary { background: #f3f4f6; color: var(--text); border: none; border-radius: 12px; padding: 11px 14px; font-weight: 700; font-size: 0.9rem; cursor: pointer; }
 
@@ -349,9 +394,7 @@
       color: #fff; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
     }
     .admin-header h2 { font-size: 1rem; font-weight: 800; display: flex; align-items: center; gap: 6px; }
-    .admin-head-actions { display: flex; align-items: center; gap: 6px; }
-    .store-back-btn { background: rgba(255, 255, 255, 0.14); color: #fff; border: none; padding: 6px 10px; border-radius: 9px; font-size: 0.74rem; font-weight: 700; cursor: pointer; }
-    .logout-btn { background: #ef4444; color: #fff; border: none; padding: 6px 10px; border-radius: 9px; font-size: 0.74rem; font-weight: 800; cursor: pointer; }
+    .logout-btn { background: #ef4444; color: #fff; border: none; padding: 7px 12px; border-radius: 9px; font-size: 0.78rem; font-weight: 800; cursor: pointer; }
 
     .admin-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 10px 12px 4px; background: #f1f5f9; position: sticky; top: 53px; z-index: 25; }
     .admin-tab-btn {
@@ -474,8 +517,112 @@
 
   <div class="toast" id="toast">Saved!</div>
 
-  <!-- CUSTOMER STOREFRONT -->
-  <div class="app-shell" id="customerView">
+  <!-- =====================================================================
+       0. INITIAL AUTH LOADING SCREEN (Shown while onAuthStateChanged checks)
+       ===================================================================== -->
+  <div class="loading-screen" id="authLoadingScreen">
+    <div class="auth-hero-logo">🧆</div>
+    <h1 style="font-size:1.5rem;font-weight:800;">Sawaliya Bhel</h1>
+    <div class="spinner" aria-hidden="true"></div>
+    <p style="font-size:0.9rem;font-weight:700;opacity:0.95;">Loading Sawaliya Bhel...</p>
+  </div>
+
+  <!-- =====================================================================
+       1. FULL-SCREEN LOGIN PAGE (AUTH GATE)
+       ===================================================================== -->
+  <div class="auth-gate hidden" id="authGateView">
+    <div class="auth-hero">
+      <div class="auth-hero-logo">🧆</div>
+      <h1 id="gateShopName">Sawaliya Bhel</h1>
+      <p>Fresh Pani Puri, Chaat &amp; Bhel Home Delivery</p>
+      <span class="auth-tagline">🌶️ Ghar baithe garma-garam Pani Puri mangwayein!</span>
+    </div>
+
+    <div class="auth-card-wrap">
+      <div class="firebase-alert hidden" id="authGateFirebaseAlert" style="margin:0 0 12px;">
+        <span>⚠️</span><span id="authGateFirebaseErrorText">Connecting issue.</span>
+      </div>
+
+      <div class="auth-card">
+        <!-- Main Role Tabs: Customer Login vs Admin Login -->
+        <div class="gate-tabs">
+          <button type="button" class="gate-tab-btn active" id="gateTabCustomer" onclick="switchGateRole('customer')">👤 Customer Login</button>
+          <button type="button" class="gate-tab-btn" id="gateTabAdmin" onclick="switchGateRole('admin')">🔐 Admin Login</button>
+        </div>
+
+        <!-- CUSTOMER LOGIN / SIGNUP PANEL -->
+        <div id="gateCustomerPanel">
+          <div class="cust-auth-tabs">
+            <button type="button" class="cust-tab-btn active" id="tabGateCustLogin" onclick="switchGateCustMode('login')">Login</button>
+            <button type="button" class="cust-tab-btn" id="tabGateCustSignup" onclick="switchGateCustMode('signup')">Create Account (Sign Up)</button>
+          </div>
+
+          <form id="gateCustLoginForm" onsubmit="loginCustomerFromGate(event)">
+            <div class="form-group">
+              <label class="form-label" for="gateCustEmail">Email *</label>
+              <input type="email" id="gateCustEmail" class="form-input" placeholder="you@example.com" required autocomplete="email" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="gateCustPass">Password *</label>
+              <input type="password" id="gateCustPass" class="form-input" placeholder="••••••••" required autocomplete="current-password" />
+            </div>
+            <div class="form-error" id="gateCustLoginErr" style="margin-bottom:10px;"></div>
+            <button type="submit" class="btn-primary" style="width:100%;" id="gateCustLoginBtn">Login &amp; View Menu</button>
+          </form>
+
+          <form id="gateCustSignupForm" class="hidden" onsubmit="signupCustomerFromGate(event)">
+            <div class="form-group">
+              <label class="form-label" for="gateSignName">Full Name *</label>
+              <input type="text" id="gateSignName" class="form-input" placeholder="e.g., Priya Patil" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="gateSignPhone">Mobile Number (10 digits) *</label>
+              <input type="tel" id="gateSignPhone" class="form-input" maxlength="10" inputmode="numeric" placeholder="9876543210" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="gateSignAddress">Delivery Address / Landmark *</label>
+              <textarea id="gateSignAddress" class="form-textarea" rows="2" placeholder="Flat/House No, Area, Landmark..." required></textarea>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="gateSignEmail">Email *</label>
+              <input type="email" id="gateSignEmail" class="form-input" placeholder="you@example.com" required autocomplete="email" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="gateSignPass">Password (min 6 chars) *</label>
+              <input type="password" id="gateSignPass" class="form-input" minlength="6" placeholder="Create password" required autocomplete="new-password" />
+            </div>
+            <div class="form-error" id="gateCustSignupErr" style="margin-bottom:10px;"></div>
+            <button type="submit" class="btn-primary" style="width:100%;" id="gateCustSignupBtn">Create Account &amp; Order</button>
+          </form>
+        </div>
+
+        <!-- ADMIN (OWNER) LOGIN PANEL -->
+        <div id="gateAdminPanel" class="hidden">
+          <div style="text-align:center;margin-bottom:12px;">
+            <div style="font-size:0.95rem;font-weight:800;color:#0f172a;">🛠️ Shop Owner (Admin) Login</div>
+            <p style="font-size:0.76rem;color:var(--muted);margin-top:2px;">Strictly for authorized Sawaliya Bhel Owner account</p>
+          </div>
+          <form onsubmit="loginAdminFromGate(event)">
+            <div class="form-group">
+              <label class="form-label" for="gateAdminEmail">Owner Admin Email *</label>
+              <input type="email" id="gateAdminEmail" class="form-input" placeholder="owner@sawaliyabhel.com" required autocomplete="email" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="gateAdminPass">Password *</label>
+              <input type="password" id="gateAdminPass" class="form-input" placeholder="••••••••" required autocomplete="current-password" />
+            </div>
+            <div class="form-error" id="gateAdminErr" style="margin-bottom:10px;"></div>
+            <button type="submit" class="btn-primary" style="width:100%;background:#0f172a;" id="gateAdminBtn">Login to Owner Panel</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       2. CUSTOMER STOREFRONT (Shown only after Customer logs in)
+       ===================================================================== -->
+  <div class="app-shell hidden" id="customerView">
     <header class="header">
       <div class="header-top">
         <div class="brand">
@@ -485,9 +632,12 @@
             <p class="brand-sub" id="shopSubtitle">Fresh Pani Puri &amp; Chaat Corner</p>
           </div>
         </div>
-        <div class="lang-toggle" role="group" aria-label="Language switch">
-          <button class="lang-btn active" id="btnEn" onclick="setLanguage('en')">EN</button>
-          <button class="lang-btn" id="btnHi" onclick="setLanguage('hi')">मराठी / हिं</button>
+        <div class="header-right-tools">
+          <div class="lang-toggle" role="group" aria-label="Language switch">
+            <button class="lang-btn active" id="btnEn" onclick="setLanguage('en')">EN</button>
+            <button class="lang-btn" id="btnHi" onclick="setLanguage('hi')">मराठी</button>
+          </div>
+          <button class="hdr-logout-btn" onclick="logoutCurrentUser()">Logout</button>
         </div>
       </div>
 
@@ -505,8 +655,8 @@
         <button class="hdr-action-btn" onclick="openTrackModal()">
           <span>🛵</span><span id="btnTrackHeader">Track Order</span>
         </button>
-        <button class="hdr-action-btn secondary" id="btnCustAuthHeader" onclick="openCustomerModal()">
-          <span>👤</span><span id="txtCustAuthHeader">Login / My Orders</span>
+        <button class="hdr-action-btn secondary" onclick="openCustomerModal()">
+          <span>📦</span><span id="txtCustAuthHeader">My Orders</span>
         </button>
       </div>
 
@@ -540,11 +690,6 @@
     <footer class="footer-area">
       <p class="footer-note" id="footerNote">Made fresh to order • Hygienic mineral water • Sawaliya Bhel</p>
       <div><span class="live-sync-pill" id="liveSyncBadge">🟡 Connecting Live Sync...</span></div>
-      <div>
-        <button class="admin-trigger-btn" id="adminTriggerBtn" onclick="handleAdminEntry()">
-          <span>🔐</span><span id="adminTriggerText">Admin / Owner Login</span>
-        </button>
-      </div>
     </footer>
   </div>
 
@@ -614,101 +759,46 @@
     </div>
   </div>
 
-  <!-- CUSTOMER LOGIN / SIGNUP & MY ORDERS MODAL -->
+  <!-- CUSTOMER MY ORDERS & PROFILE MODAL -->
   <div class="modal-backdrop" id="customerModal" onclick="handleBackdropClick(event, 'customerModal')">
     <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="customerModalTitle">
       <div class="modal-header">
-        <h2 class="modal-title" id="customerModalTitle">👤 Customer Account</h2>
+        <h2 class="modal-title" id="customerModalTitle">📦 My Orders &amp; Account</h2>
         <button class="close-btn" onclick="closeCustomerModal()" aria-label="Close">✕</button>
       </div>
       <div class="modal-body">
-        <!-- Guest View (Login / Sign Up) -->
-        <div id="custGuestSection">
-          <div class="cust-auth-tabs">
-            <button type="button" class="cust-tab-btn active" id="tabCustLoginBtn" onclick="switchCustAuthTab('login')">Login</button>
-            <button type="button" class="cust-tab-btn" id="tabCustSignupBtn" onclick="switchCustAuthTab('signup')">Create Account</button>
+        <div class="cust-user-bar">
+          <div style="min-width:0;">
+            <div style="font-size:0.9rem;font-weight:800;color:#0f172a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" id="custBarName">Customer</div>
+            <div style="font-size:0.74rem;color:#64748b;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" id="custBarEmail"></div>
           </div>
-
-          <!-- Customer Login Form -->
-          <form id="custLoginForm" onsubmit="loginCustomer(event)">
-            <div class="form-group">
-              <label class="form-label" for="custLoginEmail">Email *</label>
-              <input type="email" id="custLoginEmail" class="form-input" placeholder="you@example.com" required autocomplete="email" />
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="custLoginPass">Password *</label>
-              <input type="password" id="custLoginPass" class="form-input" placeholder="••••••••" required autocomplete="current-password" />
-            </div>
-            <div class="form-error" id="custAuthError" style="margin-bottom:10px;"></div>
-            <button type="submit" class="btn-primary" style="width:100%;padding:12px;" id="custLoginSubmitBtn">Login &amp; View My Orders</button>
-          </form>
-
-          <!-- Customer Sign Up Form -->
-          <form id="custSignupForm" class="hidden" onsubmit="signupCustomer(event)">
-            <div class="form-group">
-              <label class="form-label" for="signupName">Full Name *</label>
-              <input type="text" id="signupName" class="form-input" placeholder="e.g., Priya Patil" required />
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="signupPhone">Mobile Number (10 digits) *</label>
-              <input type="tel" id="signupPhone" class="form-input" maxlength="10" inputmode="numeric" placeholder="9876543210" required />
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="signupAddress">Delivery Address / Landmark *</label>
-              <textarea id="signupAddress" class="form-textarea" rows="2" placeholder="Flat/House No, Area, Landmark..." required></textarea>
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="signupEmail">Email *</label>
-              <input type="email" id="signupEmail" class="form-input" placeholder="you@example.com" required autocomplete="email" />
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="signupPass">Password (min 6 chars) *</label>
-              <input type="password" id="signupPass" class="form-input" minlength="6" placeholder="Create password" required autocomplete="new-password" />
-            </div>
-            <div class="form-error" id="custSignupError" style="margin-bottom:10px;"></div>
-            <button type="submit" class="btn-primary" style="width:100%;padding:12px;" id="custSignupSubmitBtn">Create Account</button>
-          </form>
-
-          <button type="button" class="btn-secondary" style="width:100%;margin-top:10px;" onclick="closeCustomerModal()">Continue as Guest</button>
+          <button type="button" class="cust-logout-btn" onclick="logoutCurrentUser()">Logout</button>
         </div>
 
-        <!-- Logged-In Customer View (My Orders & Profile) -->
-        <div id="custLoggedInSection" class="hidden">
-          <div class="cust-user-bar">
-            <div style="min-width:0;">
-              <div style="font-size:0.9rem;font-weight:800;color:#0f172a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" id="custBarName">Customer</div>
-              <div style="font-size:0.74rem;color:#64748b;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" id="custBarEmail"></div>
-            </div>
-            <button type="button" class="cust-logout-btn" onclick="logoutCurrentUser()">Logout</button>
-          </div>
-
-          <div class="cust-auth-tabs">
-            <button type="button" class="cust-tab-btn active" id="tabMyOrdersBtn" onclick="switchCustProfileTab('orders')">📦 My Orders</button>
-            <button type="button" class="cust-tab-btn" id="tabMyProfileBtn" onclick="switchCustProfileTab('profile')">👤 Saved Address</button>
-          </div>
-
-          <!-- My Orders List -->
-          <div id="custOrdersListContainer">
-            <div style="text-align:center;padding:24px;color:var(--muted);font-size:0.86rem;">⏳ Loading your orders...</div>
-          </div>
-
-          <!-- Saved Profile Editor -->
-          <form id="custProfileForm" class="hidden" onsubmit="saveCustomerProfile(event)">
-            <div class="form-group">
-              <label class="form-label" for="profName">Full Name *</label>
-              <input type="text" id="profName" class="form-input" required />
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="profPhone">Mobile Number *</label>
-              <input type="tel" id="profPhone" class="form-input" maxlength="10" inputmode="numeric" required />
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="profAddress">Saved Delivery Address *</label>
-              <textarea id="profAddress" class="form-textarea" rows="2" required></textarea>
-            </div>
-            <button type="submit" class="save-full-btn" id="saveProfBtn">💾 Save Profile Details</button>
-          </form>
+        <div class="cust-auth-tabs">
+          <button type="button" class="cust-tab-btn active" id="tabMyOrdersBtn" onclick="switchCustProfileTab('orders')">📦 My Orders</button>
+          <button type="button" class="cust-tab-btn" id="tabMyProfileBtn" onclick="switchCustProfileTab('profile')">👤 Saved Address</button>
         </div>
+
+        <div id="custOrdersListContainer">
+          <div style="text-align:center;padding:24px;color:var(--muted);font-size:0.86rem;">⏳ Loading your orders...</div>
+        </div>
+
+        <form id="custProfileForm" class="hidden" onsubmit="saveCustomerProfile(event)">
+          <div class="form-group">
+            <label class="form-label" for="profName">Full Name *</label>
+            <input type="text" id="profName" class="form-input" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="profPhone">Mobile Number *</label>
+            <input type="tel" id="profPhone" class="form-input" maxlength="10" inputmode="numeric" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="profAddress">Saved Delivery Address *</label>
+            <textarea id="profAddress" class="form-textarea" rows="2" required></textarea>
+          </div>
+          <button type="submit" class="save-full-btn" id="saveProfBtn">💾 Save Profile Details</button>
+        </form>
       </div>
     </div>
   </div>
@@ -757,40 +847,13 @@
     </div>
   </div>
 
-  <!-- FIREBASE EMAIL/PASSWORD OWNER ADMIN LOGIN MODAL -->
-  <div class="modal-backdrop center-modal" id="loginModal" onclick="handleBackdropClick(event, 'loginModal')">
-    <div class="modal-card">
-      <div style="font-size: 2rem;">🔐</div>
-      <h3 style="margin-top: 6px; font-size: 1.1rem; font-weight: 800;">Owner Admin Login</h3>
-      <p style="font-size: 0.78rem; color: var(--muted); margin-top: 4px; margin-bottom: 14px;">
-        Sign in with the Owner Admin Email &amp; Password
-      </p>
-      <form onsubmit="loginAdminWithFirebase(event)">
-        <div class="form-group">
-          <label class="form-label" for="adminEmail">Owner Admin Email</label>
-          <input type="email" id="adminEmail" class="form-input" placeholder="owner@sawaliyabhel.com" required autocomplete="email" />
-        </div>
-        <div class="form-group">
-          <label class="form-label" for="adminPassword">Password</label>
-          <input type="password" id="adminPassword" class="form-input" placeholder="••••••••" required autocomplete="current-password" />
-        </div>
-        <div class="form-error" id="loginError" style="text-align: center; margin-bottom: 8px;">Invalid email or password.</div>
-        <div class="login-actions">
-          <button type="button" class="btn-secondary" onclick="closeLoginModal()">Cancel</button>
-          <button type="submit" class="btn-primary" id="loginSubmitBtn">Login</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- OWNER ADMIN PANEL -->
+  <!-- =====================================================================
+       3. OWNER ADMIN PANEL (Shown only when logged in as ADMIN_EMAIL)
+       ===================================================================== -->
   <div class="admin-shell hidden" id="adminView">
     <header class="admin-header">
       <h2><span>🛠️</span><span>Owner Panel</span></h2>
-      <div class="admin-head-actions">
-        <button class="store-back-btn" onclick="viewStorefront()">Storefront</button>
-        <button class="logout-btn" onclick="logoutCurrentUser()">Logout</button>
-      </div>
+      <button class="logout-btn" onclick="logoutCurrentUser()">Logout ✕</button>
     </header>
 
     <div class="admin-tabs">
@@ -979,8 +1042,8 @@
     const ADMIN_EMAIL = "YOUR_ADMIN_EMAIL@gmail.com"; // <-- Replace with your Owner/Admin Firebase email
 
     const CACHE_KEYS = {
-      settings: "sawaliya_cache_settings_v6",
-      menu: "sawaliya_cache_menu_v6",
+      settings: "sawaliya_cache_settings_v7",
+      menu: "sawaliya_cache_menu_v7",
       recentOrder: "sawaliya_recent_order_v1"
     };
 
@@ -1044,7 +1107,8 @@
     let lastPlacedOrderInfo = readCache(CACHE_KEYS.recentOrder, null);
 
     let currentUser = null;
-    let isAdminViewOpen = false;
+    let authResolved = false;
+    let isAttemptingAdminLogin = false;
     let activeAdminTab = "orders";
     let currentReportFilter = "today";
     let ordersUnsubscribe = null;
@@ -1061,7 +1125,177 @@
     }
 
     // =========================================================================
-    // 2. WEB AUDIO CHIME & BROWSER NOTIFICATIONS
+    // 2. FULL-SCREEN AUTH GATE & VIEW ROUTING
+    // =========================================================================
+    function showView(viewName) {
+      document.getElementById("authLoadingScreen").classList.toggle("hidden", viewName !== "loading");
+      document.getElementById("authGateView").classList.toggle("hidden", viewName !== "gate");
+      document.getElementById("customerView").classList.toggle("hidden", viewName !== "customer");
+      document.getElementById("adminView").classList.toggle("hidden", viewName !== "admin");
+      if (viewName !== "customer") {
+        document.getElementById("stickyCart").classList.remove("visible");
+      }
+      window.scrollTo(0, 0);
+    }
+
+    function switchGateRole(role) {
+      document.getElementById("gateTabCustomer").classList.toggle("active", role === "customer");
+      document.getElementById("gateTabAdmin").classList.toggle("active", role === "admin");
+      document.getElementById("gateCustomerPanel").classList.toggle("hidden", role !== "customer");
+      document.getElementById("gateAdminPanel").classList.toggle("hidden", role !== "admin");
+      document.getElementById("gateCustLoginErr").style.display = "none";
+      document.getElementById("gateCustSignupErr").style.display = "none";
+      document.getElementById("gateAdminErr").style.display = "none";
+    }
+
+    function switchGateCustMode(mode) {
+      document.getElementById("tabGateCustLogin").classList.toggle("active", mode === "login");
+      document.getElementById("tabGateCustSignup").classList.toggle("active", mode === "signup");
+      document.getElementById("gateCustLoginForm").classList.toggle("hidden", mode !== "login");
+      document.getElementById("gateCustSignupForm").classList.toggle("hidden", mode !== "signup");
+      document.getElementById("gateCustLoginErr").style.display = "none";
+      document.getElementById("gateCustSignupErr").style.display = "none";
+    }
+
+    async function loginCustomerFromGate(e) {
+      e.preventDefault();
+      if (!fb || !fb.auth) { showToast("Please wait, connecting to Firebase..."); return; }
+      const email = document.getElementById("gateCustEmail").value.trim();
+      const pass = document.getElementById("gateCustPass").value;
+      const errEl = document.getElementById("gateCustLoginErr");
+      const btn = document.getElementById("gateCustLoginBtn");
+
+      errEl.style.display = "none";
+      btn.disabled = true; btn.textContent = "Logging in...";
+      try {
+        await fb.signInWithEmailAndPassword(fb.auth, email, pass);
+        document.getElementById("gateCustPass").value = "";
+        showToast("Welcome to " + (shopSettings.shopName || "Sawaliya Bhel") + "! 🧆");
+      } catch (err) {
+        errEl.textContent = friendlyAuthError(err);
+        errEl.style.display = "block";
+      } finally {
+        btn.disabled = false; btn.textContent = "Login & View Menu";
+      }
+    }
+
+    async function signupCustomerFromGate(e) {
+      e.preventDefault();
+      if (!fb || !fb.auth) { showToast("Please wait, connecting to Firebase..."); return; }
+      const name = document.getElementById("gateSignName").value.trim();
+      const mobile = document.getElementById("gateSignPhone").value.trim().replace(/\D/g, "");
+      const address = document.getElementById("gateSignAddress").value.trim();
+      const email = document.getElementById("gateSignEmail").value.trim();
+      const pass = document.getElementById("gateSignPass").value;
+      const errEl = document.getElementById("gateCustSignupErr");
+      const btn = document.getElementById("gateCustSignupBtn");
+
+      errEl.style.display = "none";
+      if (!name || !/^\d{10}$/.test(mobile) || !address) {
+        errEl.textContent = "Please enter valid name, 10-digit mobile, and address.";
+        errEl.style.display = "block";
+        return;
+      }
+
+      btn.disabled = true; btn.textContent = "Creating account...";
+      try {
+        const cred = await fb.createUserWithEmailAndPassword(fb.auth, email, pass);
+        const profileData = { name: name, mobile: mobile, address: address, email: email, createdAt: Date.now(), updatedAt: Date.now() };
+        await fb.setDoc(fb.doc(fb.db, "users", cred.user.uid), profileData, { merge: true });
+        customerProfile = profileData;
+        document.getElementById("gateCustSignupForm").reset();
+        prefillCheckoutFromProfile();
+        showToast("Account created! Welcome 🎉");
+      } catch (err) {
+        errEl.textContent = friendlyAuthError(err);
+        errEl.style.display = "block";
+      } finally {
+        btn.disabled = false; btn.textContent = "Create Account & Order";
+      }
+    }
+
+    async function loginAdminFromGate(e) {
+      e.preventDefault();
+      unlockAudio();
+      if (!fb || !fb.auth) { showToast("Please wait, connecting to Firebase..."); return; }
+      const email = document.getElementById("gateAdminEmail").value.trim();
+      const pass = document.getElementById("gateAdminPass").value;
+      const errEl = document.getElementById("gateAdminErr");
+      const btn = document.getElementById("gateAdminBtn");
+
+      errEl.style.display = "none";
+      btn.disabled = true; btn.textContent = "Verifying Owner...";
+      isAttemptingAdminLogin = true;
+
+      try {
+        const cred = await fb.signInWithEmailAndPassword(fb.auth, email, pass);
+        if (!isAdminUser(cred.user)) {
+          await fb.signOut(fb.auth);
+          isAttemptingAdminLogin = false;
+          errEl.textContent = "Access Denied: Yeh sirf Shop Owner (Admin) account ke liye hai.";
+          errEl.style.display = "block";
+          showView("gate");
+          return;
+        }
+        isAttemptingAdminLogin = false;
+        document.getElementById("gateAdminPass").value = "";
+        openOwnerPanel();
+        showToast("Welcome back, Owner! 🛠️");
+      } catch (err) {
+        isAttemptingAdminLogin = false;
+        errEl.textContent = friendlyAuthError(err);
+        errEl.style.display = "block";
+      } finally {
+        btn.disabled = false; btn.textContent = "Login to Owner Panel";
+      }
+    }
+
+    function openOwnerPanel() {
+      showView("admin");
+      updateNotificationButtonUI();
+      if (!document.getElementById("repFromDate").value) setReportFilter("today", false);
+      startOrdersListener();
+      renderAdminPanel();
+    }
+
+    async function logoutCurrentUser() {
+      stopOrdersListener();
+      stopCustomerOrdersListener();
+      stopTrackOrderListener();
+      customerProfile = null;
+      cart = {};
+      closeCheckout();
+      closeCustomerModal();
+      closeTrackModal();
+      closeConfirmModal();
+      document.getElementById("custName").value = "";
+      document.getElementById("custPhone").value = "";
+      document.getElementById("custAddress").value = "";
+
+      if (fb && fb.auth) {
+        try { await fb.signOut(fb.auth); } catch (e) {}
+      }
+      showView("gate");
+      showToast("Logged out successfully");
+    }
+
+    function friendlyAuthError(err) {
+      if (!err) return "Authentication failed.";
+      switch (err.code) {
+        case "auth/invalid-email": return "Please enter a valid email address.";
+        case "auth/email-already-in-use": return "This email is already registered. Please Login.";
+        case "auth/weak-password": return "Password must be at least 6 characters.";
+        case "auth/user-not-found":
+        case "auth/wrong-password":
+        case "auth/invalid-credential": return "Incorrect email or password.";
+        case "auth/too-many-requests": return "Too many attempts. Please wait a minute.";
+        case "auth/network-request-failed": return "Network error. Check your internet.";
+        default: return err.message || "Authentication failed.";
+      }
+    }
+
+    // =========================================================================
+    // 3. WEB AUDIO CHIME & BROWSER NOTIFICATIONS
     // =========================================================================
     let audioCtx = null;
 
@@ -1146,7 +1380,7 @@
     function dismissNewOrderBanner() { document.getElementById("newOrderBanner").classList.add("hidden"); }
 
     // =========================================================================
-    // 3. WHATSAPP, CLIPBOARD & DIRECT UPI HELPERS
+    // 4. WHATSAPP, CLIPBOARD & DIRECT UPI HELPERS
     // =========================================================================
     function formatWhatsAppDigits(raw) {
       const digits = String(raw || "").replace(/\D/g, "");
@@ -1174,22 +1408,16 @@
         showToast(successMsg || "Copied! ✅");
       } catch (e) {
         const tmp = document.createElement("input");
-        tmp.value = text;
-        document.body.appendChild(tmp);
-        tmp.select();
-        document.execCommand("copy");
-        document.body.removeChild(tmp);
+        tmp.value = text; document.body.appendChild(tmp); tmp.select(); document.execCommand("copy"); document.body.removeChild(tmp);
         showToast(successMsg || "Copied! ✅");
       }
     }
 
     function copyShopUpiId() { copyText((shopSettings.upiId || "").trim(), "UPI ID Copied! ✅"); }
-    function copyPlacedOrderId() {
-      copyText(document.getElementById("confirmOrderIdText").textContent.trim(), "Order ID Copied! ✅");
-    }
+    function copyPlacedOrderId() { copyText(document.getElementById("confirmOrderIdText").textContent.trim(), "Order ID Copied! ✅"); }
 
     // =========================================================================
-    // 4. CUSTOMER STOREFRONT
+    // 5. CUSTOMER STOREFRONT & MY ORDERS
     // =========================================================================
     function getUIText() {
       const fee = Number(shopSettings.deliveryCharge ?? 20);
@@ -1200,10 +1428,7 @@
           shopTitle: name, shopSubtitle: "Fresh Pani Puri & Chaat Corner",
           openNow: "Open Now", closedNow: "Closed",
           closedBanner: "Abhi dukan band hai! Orders are currently paused.",
-          timing: "🕒 11 AM – 8 PM",
-          trackBtn: "Track Order",
-          custBtnGuest: "Login / My Orders",
-          custBtnLogged: "My Orders",
+          timing: "🕒 11 AM – 8 PM", trackBtn: "Track Order", myOrdersBtn: "My Orders",
           banner: "Ghar baithe garma-garam Pani Puri mangwayein!",
           offerStrip: fee === 0 ? "Free Home Delivery on all orders!" : "Delivery Charge: ₹" + fee + " (Free on orders of ₹" + minFree + "+)",
           add: "+ ADD", outOfStock: "Out of Stock", closedBtn: "Closed",
@@ -1221,10 +1446,7 @@
           shopTitle: name, shopSubtitle: "ताजी पाणी पुरी आणि चाट कॉर्नर",
           openNow: "सध्या चालू (Open)", closedNow: "बंद (Closed)",
           closedBanner: "Abhi dukan band hai! सध्या ऑर्डर बंद आहेत.",
-          timing: "🕒 ११ ते रात्री ८",
-          trackBtn: "ऑर्डर ट्रॅक",
-          custBtnGuest: "लॉगिन / माझ्या ऑर्डर्स",
-          custBtnLogged: "माझ्या ऑर्डर्स",
+          timing: "🕒 ११ ते रात्री ८", trackBtn: "ऑर्डर ट्रॅक", myOrdersBtn: "माझ्या ऑर्डर्स",
           banner: "घर बसल्या गरमा-गरम पाणी पुरी मागवा!",
           offerStrip: fee === 0 ? "सर्व ऑर्डरवर मोफत होम डिलिव्हरी!" : "डिलिव्हरी चार्ज: ₹" + fee + " (₹" + minFree + "+ ऑर्डरवर मोफत)",
           add: "+ जोडा", outOfStock: "स्टॉक संपला", closedBtn: "बंद आहे",
@@ -1284,6 +1506,7 @@
     function renderLanguage() {
       const t = getUIText();
       document.title = (shopSettings.shopName || "Sawaliya Bhel") + " | Fresh Pani Puri & Chaat Delivery";
+      document.getElementById("gateShopName").textContent = shopSettings.shopName || "Sawaliya Bhel";
       document.getElementById("shopTitle").textContent = t.shopTitle;
       document.getElementById("shopSubtitle").textContent = t.shopSubtitle;
       document.getElementById("timingText").textContent = t.timing;
@@ -1306,13 +1529,10 @@
     function updateHeaderAuthUI() {
       const t = getUIText();
       const txtEl = document.getElementById("txtCustAuthHeader");
-      if (currentUser) {
-        const display = customerProfile && customerProfile.name
-          ? customerProfile.name.split(" ")[0] + " • " + t.custBtnLogged
-          : t.custBtnLogged;
-        txtEl.textContent = display;
+      if (currentUser && customerProfile && customerProfile.name) {
+        txtEl.textContent = customerProfile.name.split(" ")[0] + " • " + t.myOrdersBtn;
       } else {
-        txtEl.textContent = t.custBtnGuest;
+        txtEl.textContent = t.myOrdersBtn;
       }
     }
 
@@ -1365,11 +1585,12 @@
       container.innerHTML = html || '<p style="text-align:center;color:var(--muted);padding:24px;">No items in this category.</p>';
     }
 
-    // =========================================================================
-    // 5. CUSTOMER AUTH, PROFILE AUTO-FILL & MY ORDERS HISTORY
-    // =========================================================================
     function openCustomerModal() {
-      renderCustomerModalState();
+      if (!currentUser) { showView("gate"); return; }
+      document.getElementById("custBarName").textContent = (customerProfile && customerProfile.name) || "Customer Account";
+      document.getElementById("custBarEmail").textContent = currentUser.email || "";
+      populateCustomerProfileForm();
+      renderCustomerOrdersList();
       document.getElementById("customerModal").classList.add("open");
       document.body.style.overflow = "hidden";
     }
@@ -1379,37 +1600,12 @@
       document.body.style.overflow = "";
     }
 
-    function switchCustAuthTab(tab) {
-      document.getElementById("tabCustLoginBtn").classList.toggle("active", tab === "login");
-      document.getElementById("tabCustSignupBtn").classList.toggle("active", tab === "signup");
-      document.getElementById("custLoginForm").classList.toggle("hidden", tab !== "login");
-      document.getElementById("custSignupForm").classList.toggle("hidden", tab !== "signup");
-      document.getElementById("custAuthError").style.display = "none";
-      document.getElementById("custSignupError").style.display = "none";
-    }
-
     function switchCustProfileTab(tab) {
       document.getElementById("tabMyOrdersBtn").classList.toggle("active", tab === "orders");
       document.getElementById("tabMyProfileBtn").classList.toggle("active", tab === "profile");
       document.getElementById("custOrdersListContainer").classList.toggle("hidden", tab !== "orders");
       document.getElementById("custProfileForm").classList.toggle("hidden", tab !== "profile");
       if (tab === "profile") populateCustomerProfileForm();
-    }
-
-    function renderCustomerModalState() {
-      const guestSec = document.getElementById("custGuestSection");
-      const loggedSec = document.getElementById("custLoggedInSection");
-      if (currentUser) {
-        guestSec.classList.add("hidden");
-        loggedSec.classList.remove("hidden");
-        document.getElementById("custBarName").textContent = (customerProfile && customerProfile.name) || "Customer Account";
-        document.getElementById("custBarEmail").textContent = currentUser.email || "";
-        populateCustomerProfileForm();
-        renderCustomerOrdersList();
-      } else {
-        loggedSec.classList.add("hidden");
-        guestSec.classList.remove("hidden");
-      }
     }
 
     function populateCustomerProfileForm() {
@@ -1421,22 +1617,13 @@
 
     function prefillCheckoutFromProfile() {
       const noteEl = document.getElementById("checkoutUserPrefillNote");
-      if (!currentUser) {
-        noteEl.classList.add("hidden");
-        return;
-      }
+      if (!currentUser) { noteEl.classList.add("hidden"); return; }
       noteEl.classList.remove("hidden");
       document.getElementById("checkoutUserEmailText").textContent = "✅ Logged in (" + (currentUser.email || "") + ")";
       if (customerProfile) {
-        if (!document.getElementById("custName").value.trim() && customerProfile.name) {
-          document.getElementById("custName").value = customerProfile.name;
-        }
-        if (!document.getElementById("custPhone").value.trim() && customerProfile.mobile) {
-          document.getElementById("custPhone").value = customerProfile.mobile;
-        }
-        if (!document.getElementById("custAddress").value.trim() && customerProfile.address) {
-          document.getElementById("custAddress").value = customerProfile.address;
-        }
+        if (!document.getElementById("custName").value.trim() && customerProfile.name) document.getElementById("custName").value = customerProfile.name;
+        if (!document.getElementById("custPhone").value.trim() && customerProfile.mobile) document.getElementById("custPhone").value = customerProfile.mobile;
+        if (!document.getElementById("custAddress").value.trim() && customerProfile.address) document.getElementById("custAddress").value = customerProfile.address;
       }
     }
 
@@ -1444,75 +1631,17 @@
       if (!fb || !fb.db || !uid) return;
       try {
         const snap = await fb.getDoc(fb.doc(fb.db, "users", uid));
-        if (snap.exists()) {
-          customerProfile = snap.data();
-        } else {
-          customerProfile = { name: "", mobile: "", address: "", email: currentUser ? currentUser.email : "" };
-        }
+        customerProfile = snap.exists()
+          ? snap.data()
+          : { name: "", mobile: "", address: "", email: currentUser ? currentUser.email : "" };
         updateHeaderAuthUI();
         prefillCheckoutFromProfile();
         if (document.getElementById("customerModal").classList.contains("open")) {
-          renderCustomerModalState();
+          document.getElementById("custBarName").textContent = customerProfile.name || "Customer Account";
+          populateCustomerProfileForm();
         }
       } catch (err) {
         console.error("Profile fetch error:", err);
-      }
-    }
-
-    async function loginCustomer(e) {
-      e.preventDefault();
-      if (!fb || !fb.auth) { showToast("Firebase loading..."); return; }
-      const email = document.getElementById("custLoginEmail").value.trim();
-      const pass = document.getElementById("custLoginPass").value;
-      const errEl = document.getElementById("custAuthError");
-      const btn = document.getElementById("custLoginSubmitBtn");
-
-      errEl.style.display = "none";
-      btn.disabled = true; btn.textContent = "Signing in...";
-      try {
-        await fb.signInWithEmailAndPassword(fb.auth, email, pass);
-        document.getElementById("custLoginPass").value = "";
-        showToast("Logged in! ✅");
-      } catch (err) {
-        errEl.textContent = friendlyAuthError(err);
-        errEl.style.display = "block";
-      } finally {
-        btn.disabled = false; btn.textContent = "Login & View My Orders";
-      }
-    }
-
-    async function signupCustomer(e) {
-      e.preventDefault();
-      if (!fb || !fb.auth) { showToast("Firebase loading..."); return; }
-      const name = document.getElementById("signupName").value.trim();
-      const mobile = document.getElementById("signupPhone").value.trim().replace(/\D/g, "");
-      const address = document.getElementById("signupAddress").value.trim();
-      const email = document.getElementById("signupEmail").value.trim();
-      const pass = document.getElementById("signupPass").value;
-      const errEl = document.getElementById("custSignupError");
-      const btn = document.getElementById("custSignupSubmitBtn");
-
-      errEl.style.display = "none";
-      if (!name || !/^\d{10}$/.test(mobile) || !address) {
-        errEl.textContent = "Please enter valid name, 10-digit mobile, and address.";
-        errEl.style.display = "block";
-        return;
-      }
-
-      btn.disabled = true; btn.textContent = "Creating account...";
-      try {
-        const cred = await fb.createUserWithEmailAndPassword(fb.auth, email, pass);
-        const profileData = { name: name, mobile: mobile, address: address, email: email, createdAt: Date.now(), updatedAt: Date.now() };
-        await fb.setDoc(fb.doc(fb.db, "users", cred.user.uid), profileData, { merge: true });
-        customerProfile = profileData;
-        document.getElementById("custSignupForm").reset();
-        prefillCheckoutFromProfile();
-        showToast("Account created & logged in! 🎉");
-      } catch (err) {
-        errEl.textContent = friendlyAuthError(err);
-        errEl.style.display = "block";
-      } finally {
-        btn.disabled = false; btn.textContent = "Create Account";
       }
     }
 
@@ -1556,9 +1685,7 @@
           snapshot.forEach(function (d) { list.push(Object.assign({ docId: d.id }, d.data())); });
           list.sort(function (a, b) { return getTimeMs(b.createdAt) - getTimeMs(a.createdAt); });
           customerOrders = list;
-          if (document.getElementById("customerModal").classList.contains("open")) {
-            renderCustomerOrdersList();
-          }
+          if (document.getElementById("customerModal").classList.contains("open")) renderCustomerOrdersList();
         },
         function (err) {
           console.error("Customer orders listener error:", err);
@@ -1577,7 +1704,7 @@
       const container = document.getElementById("custOrdersListContainer");
       if (!currentUser) return;
       if (customerOrders.length === 0) {
-        container.innerHTML = '<div style="text-align:center;padding:28px 10px;color:var(--muted);font-size:0.86rem;">🛍️ You haven\'t placed any orders yet while logged in.</div>';
+        container.innerHTML = '<div style="text-align:center;padding:28px 10px;color:var(--muted);font-size:0.86rem;">🛍️ You haven\'t placed any orders yet.</div>';
         return;
       }
 
@@ -1609,16 +1736,10 @@
       }).join("");
     }
 
-    function trackHistoryOrder(docId) {
-      closeCustomerModal();
-      openTrackModal(docId);
-    }
+    function trackHistoryOrder(docId) { closeCustomerModal(); openTrackModal(docId); }
 
     function reorderFromHistory(docId) {
-      if (!shopSettings.isOpen) {
-        showToast("Abhi dukan band hai!");
-        return;
-      }
+      if (!shopSettings.isOpen) { showToast("Abhi dukan band hai!"); return; }
       const order = customerOrders.find(function (o) { return o.docId === docId; });
       if (!order || !Array.isArray(order.items)) return;
 
@@ -1632,30 +1753,11 @@
         }
       });
 
-      if (addedCount === 0) {
-        showToast("Sorry, those items are currently out of stock.");
-        return;
-      }
-
+      if (addedCount === 0) { showToast("Sorry, those items are currently out of stock."); return; }
       renderMenu();
       updateCartUI();
       closeCustomerModal();
       showToast("Added items to your cart! 🛒");
-    }
-
-    function friendlyAuthError(err) {
-      if (!err) return "Authentication failed.";
-      switch (err.code) {
-        case "auth/invalid-email": return "Please enter a valid email address.";
-        case "auth/email-already-in-use": return "This email is already registered. Please Login.";
-        case "auth/weak-password": return "Password must be at least 6 characters.";
-        case "auth/user-not-found":
-        case "auth/wrong-password":
-        case "auth/invalid-credential": return "Incorrect email or password.";
-        case "auth/too-many-requests": return "Too many attempts. Please wait a minute.";
-        case "auth/network-request-failed": return "Network error. Check your internet.";
-        default: return err.message || "Authentication failed.";
-      }
     }
 
     // =========================================================================
@@ -1664,8 +1766,7 @@
     function changeQty(itemId, delta) {
       if (!shopSettings.isOpen) { showToast("Abhi dukan band hai!"); return; }
       const next = (cart[itemId] || 0) + delta;
-      if (next <= 0) delete cart[itemId];
-      else cart[itemId] = next;
+      if (next <= 0) delete cart[itemId]; else cart[itemId] = next;
       renderMenu();
       updateCartUI();
     }
@@ -1678,8 +1779,7 @@
         const qty = entry[1];
         if (item && item.inStock !== false) {
           const lineTotal = Number(item.price) * qty;
-          totalItems += qty;
-          subtotal += lineTotal;
+          totalItems += qty; subtotal += lineTotal;
           orderItems.push({ id: item.id, name: item.name, price: Number(item.price), qty: qty, total: lineTotal });
         }
       });
@@ -1693,7 +1793,7 @@
       const totals = getCartTotals();
       const sticky = document.getElementById("stickyCart");
       const t = getUIText();
-      if (totals.totalItems > 0 && shopSettings.isOpen) {
+      if (totals.totalItems > 0 && shopSettings.isOpen && !document.getElementById("customerView").classList.contains("hidden")) {
         sticky.classList.add("visible");
         document.getElementById("cartCountText").textContent = totals.totalItems + " " + (totals.totalItems === 1 ? t.item : t.items);
         document.getElementById("cartTotalText").textContent = "₹" + totals.subtotal;
@@ -1720,7 +1820,6 @@
     function handleBackdropClick(e, modalId) {
       if (e.target.id === modalId) {
         if (modalId === "checkoutModal") closeCheckout();
-        if (modalId === "loginModal") closeLoginModal();
         if (modalId === "confirmModal") closeConfirmModal();
         if (modalId === "trackModal") closeTrackModal();
         if (modalId === "customerModal") closeCustomerModal();
@@ -1732,11 +1831,8 @@
       const t = getUIText();
       const minFree = Number(shopSettings.freeDeliveryMin ?? 150);
       const hintEl = document.getElementById("freeDeliveryHint");
-      if (totals.deliveryCharge === 0) {
-        hintEl.className = "free-hint unlocked"; hintEl.textContent = t.freeUnlocked;
-      } else {
-        hintEl.className = "free-hint"; hintEl.textContent = t.addMoreFree(minFree - totals.subtotal);
-      }
+      if (totals.deliveryCharge === 0) { hintEl.className = "free-hint unlocked"; hintEl.textContent = t.freeUnlocked; }
+      else { hintEl.className = "free-hint"; hintEl.textContent = t.addMoreFree(minFree - totals.subtotal); }
 
       let rows = "";
       Object.entries(cart).forEach(function (entry) {
@@ -1753,9 +1849,7 @@
         '<div class="summary-item summary-total"><span>' + t.grandTotal + '</span><span>₹' + totals.grandTotal + '</span></div>';
       document.getElementById("orderSummaryBox").innerHTML = rows;
 
-      if (document.querySelector('input[name="paymentMethod"]:checked').value !== "Cash on Delivery") {
-        renderUpiPaymentBox();
-      }
+      if (document.querySelector('input[name="paymentMethod"]:checked').value !== "Cash on Delivery") renderUpiPaymentBox();
     }
 
     function updatePaymentStyle() {
@@ -1794,8 +1888,7 @@
     }
 
     function generateOrderId() {
-      const rand = Math.floor(10 + Math.random() * 90);
-      return "SB-" + Date.now().toString().slice(-6) + rand;
+      return "SB-" + Date.now().toString().slice(-6) + Math.floor(10 + Math.random() * 90);
     }
 
     async function placeWhatsAppOrder(e) {
@@ -1872,7 +1965,6 @@
         try {
           await fb.setDoc(fb.doc(fb.db, "orders", orderId), orderPayload);
           savedDocId = orderId;
-          // Also save/update logged-in customer's profile in users/{uid}
           if (currentUser) {
             const profData = { name: name, mobile: phone, address: address, email: currentUser.email || "", updatedAt: Date.now() };
             fb.setDoc(fb.doc(fb.db, "users", currentUser.uid), profData, { merge: true }).catch(function () {});
@@ -1880,16 +1972,12 @@
             updateHeaderAuthUI();
           }
         } catch (err) {
-          console.error("Failed to save order to Firestore:", err);
+          console.error("Failed to save order:", err);
         }
       }
 
       lastPlacedOrderInfo = {
-        orderDocId: savedDocId,
-        orderId: orderId,
-        customerName: name,
-        total: totals.grandTotal,
-        createdAt: orderPayload.createdAt
+        orderDocId: savedDocId, orderId: orderId, customerName: name, total: totals.grandTotal, createdAt: orderPayload.createdAt
       };
       writeCache(CACHE_KEYS.recentOrder, lastPlacedOrderInfo);
 
@@ -1900,7 +1988,6 @@
       updateCartUI();
 
       if (waWin) waWin.location.href = whatsappUrl;
-
       document.getElementById("confirmOrderIdText").textContent = orderId;
       document.getElementById("confirmWaReopenLink").href = whatsappUrl;
       document.getElementById("confirmModal").classList.add("open");
@@ -1919,7 +2006,6 @@
       renderRecentOrderShortcut();
       document.getElementById("trackModal").classList.add("open");
       document.body.style.overflow = "hidden";
-
       const targetId = autoOrderDocId || (lastPlacedOrderInfo ? lastPlacedOrderInfo.orderDocId : "");
       if (targetId) {
         document.getElementById("trackOrderInput").value = targetId;
@@ -1936,9 +2022,7 @@
     function renderRecentOrderShortcut() {
       const box = document.getElementById("recentOrderShortcut");
       lastPlacedOrderInfo = readCache(CACHE_KEYS.recentOrder, null);
-      if (!lastPlacedOrderInfo || !lastPlacedOrderInfo.orderDocId) {
-        box.classList.add("hidden"); box.innerHTML = ""; return;
-      }
+      if (!lastPlacedOrderInfo || !lastPlacedOrderInfo.orderDocId) { box.classList.add("hidden"); box.innerHTML = ""; return; }
       box.classList.remove("hidden");
       box.innerHTML =
         '<div class="recent-order-card" onclick="openRecentOrder()">' +
@@ -1960,8 +2044,7 @@
     function searchOrderById(e) {
       e.preventDefault();
       const raw = document.getElementById("trackOrderInput").value.trim();
-      if (!raw) return;
-      subscribeToTrackedOrder(raw);
+      if (raw) subscribeToTrackedOrder(raw);
     }
 
     function stopTrackOrderListener() {
@@ -2082,114 +2165,8 @@
     }
 
     // =========================================================================
-    // 8. STRICT OWNER ADMIN AUTHENTICATION & LOGOUT
+    // 8. ADMIN PANEL TABS, LIVE ORDERS, REPORTS & MENU/SETTINGS
     // =========================================================================
-    function handleAdminEntry() {
-      unlockAudio();
-      if (currentUser) {
-        if (isAdminUser(currentUser)) {
-          openAdminPanel();
-        } else {
-          showToast("Access Denied: Owner account required.");
-        }
-      } else {
-        openLoginModal();
-      }
-    }
-
-    function openLoginModal() {
-      if (!fb || !fb.auth) { showToast("Firebase Auth still loading. Try again."); return; }
-      document.getElementById("loginError").style.display = "none";
-      document.getElementById("loginModal").classList.add("open");
-      setTimeout(function () { document.getElementById("adminEmail").focus(); }, 100);
-    }
-
-    function closeLoginModal() { document.getElementById("loginModal").classList.remove("open"); }
-
-    async function loginAdminWithFirebase(e) {
-      e.preventDefault();
-      unlockAudio();
-      if (!fb || !fb.auth) return;
-
-      const email = document.getElementById("adminEmail").value.trim();
-      const password = document.getElementById("adminPassword").value;
-      const errEl = document.getElementById("loginError");
-      const btn = document.getElementById("loginSubmitBtn");
-
-      errEl.style.display = "none";
-      btn.disabled = true;
-      btn.textContent = "Signing in...";
-
-      try {
-        const cred = await fb.signInWithEmailAndPassword(fb.auth, email, password);
-        if (!isAdminUser(cred.user)) {
-          await fb.signOut(fb.auth);
-          errEl.textContent = "Access Denied: Owner account required.";
-          errEl.style.display = "block";
-          return;
-        }
-        document.getElementById("adminPassword").value = "";
-        closeLoginModal();
-        openAdminPanel();
-        showToast("Welcome back, Owner! 🛠️");
-      } catch (err) {
-        errEl.textContent = friendlyAuthError(err);
-        errEl.style.display = "block";
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Login";
-      }
-    }
-
-    function updateFooterAdminButton() {
-      const btn = document.getElementById("adminTriggerBtn");
-      const txt = document.getElementById("adminTriggerText");
-      if (isAdminUser(currentUser)) {
-        btn.classList.add("logged-in"); txt.textContent = "Open Admin Panel (Owner Logged In)";
-      } else {
-        btn.classList.remove("logged-in"); txt.textContent = "Admin / Owner Login";
-      }
-    }
-
-    function openAdminPanel() {
-      if (!isAdminUser(currentUser)) {
-        showToast("Access Denied: Owner account required.");
-        if (!currentUser) openLoginModal();
-        return;
-      }
-      isAdminViewOpen = true;
-      document.getElementById("customerView").classList.add("hidden");
-      document.getElementById("stickyCart").classList.remove("visible");
-      document.getElementById("adminView").classList.remove("hidden");
-      window.scrollTo(0, 0);
-      updateNotificationButtonUI();
-      if (!document.getElementById("repFromDate").value) setReportFilter("today", false);
-      startOrdersListener();
-      renderAdminPanel();
-    }
-
-    function viewStorefront() {
-      isAdminViewOpen = false;
-      document.getElementById("adminView").classList.add("hidden");
-      document.getElementById("customerView").classList.remove("hidden");
-      window.scrollTo(0, 0);
-      renderCustomerStore();
-    }
-
-    async function logoutCurrentUser() {
-      stopOrdersListener();
-      stopCustomerOrdersListener();
-      isAdminViewOpen = false;
-      customerProfile = null;
-      if (fb && fb.auth) { try { await fb.signOut(fb.auth); } catch (e) {} }
-      document.getElementById("adminView").classList.add("hidden");
-      document.getElementById("customerView").classList.remove("hidden");
-      closeCustomerModal();
-      window.scrollTo(0, 0);
-      renderCustomerStore();
-      showToast("Logged out successfully");
-    }
-
     function switchAdminTab(tab) {
       activeAdminTab = tab;
       document.getElementById("tabOrdersBtn").classList.toggle("active", tab === "orders");
@@ -2201,9 +2178,6 @@
       if (tab === "reports") renderReportsLedger();
     }
 
-    // =========================================================================
-    // 9. ADMIN LIVE ORDERS LISTENER & ACTIONS
-    // =========================================================================
     function startOrdersListener() {
       if (!fb || !fb.ordersCollectionRef || ordersUnsubscribe || !isAdminUser(currentUser)) return;
       initialOrdersSnapshotDone = false;
@@ -2232,7 +2206,7 @@
           if (activeAdminTab === "reports") renderReportsLedger();
 
           if (!initialOrdersSnapshotDone) initialOrdersSnapshotDone = true;
-          else if (newlyAdded.length > 0 && isAdminViewOpen) triggerNewOrderAlert(newlyAdded[0]);
+          else if (newlyAdded.length > 0 && isAdminUser(currentUser)) triggerNewOrderAlert(newlyAdded[0]);
         },
         function (err) {
           console.error("Orders listener error:", err);
@@ -2333,41 +2307,23 @@
       }
     }
 
-    // =========================================================================
-    // 10. REPORTS / LEDGER
-    // =========================================================================
-    function toDateInputStr(d) {
-      return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
-    }
-    function parseLocalDateStart(str) {
-      if (!str) return null;
-      const p = str.split("-").map(Number);
-      return new Date(p[0], p[1] - 1, p[2], 0, 0, 0, 0).getTime();
-    }
-    function parseLocalDateEnd(str) {
-      if (!str) return null;
-      const p = str.split("-").map(Number);
-      return new Date(p[0], p[1] - 1, p[2], 23, 59, 59, 999).getTime();
-    }
+    // Reports / Ledger
+    function toDateInputStr(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+    function parseLocalDateStart(str) { if (!str) return null; const p = str.split("-").map(Number); return new Date(p[0], p[1] - 1, p[2], 0, 0, 0, 0).getTime(); }
+    function parseLocalDateEnd(str) { if (!str) return null; const p = str.split("-").map(Number); return new Date(p[0], p[1] - 1, p[2], 23, 59, 59, 999).getTime(); }
 
     function setReportFilter(preset, shouldRender) {
       if (shouldRender === undefined) shouldRender = true;
       currentReportFilter = preset;
-      ["today", "yesterday", "week", "month", "all"].forEach(function (k) {
-        document.getElementById("flt-" + k).classList.toggle("active", preset === k);
-      });
-      const now = new Date();
-      const fromEl = document.getElementById("repFromDate");
-      const toEl = document.getElementById("repToDate");
+      ["today", "yesterday", "week", "month", "all"].forEach(function (k) { document.getElementById("flt-" + k).classList.toggle("active", preset === k); });
+      const now = new Date(), fromEl = document.getElementById("repFromDate"), toEl = document.getElementById("repToDate");
       if (preset === "today") { const s = toDateInputStr(now); fromEl.value = s; toEl.value = s; }
       else if (preset === "yesterday") { const y = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1); const s = toDateInputStr(y); fromEl.value = s; toEl.value = s; }
       else if (preset === "week") {
-        const day = now.getDay(); const diffToMon = day === 0 ? 6 : day - 1;
-        const mon = new Date(now.getFullYear(), now.getMonth(), now.getDate() - diffToMon);
-        fromEl.value = toDateInputStr(mon); toEl.value = toDateInputStr(now);
-      } else if (preset === "month") {
-        fromEl.value = toDateInputStr(new Date(now.getFullYear(), now.getMonth(), 1)); toEl.value = toDateInputStr(now);
-      } else { fromEl.value = ""; toEl.value = ""; }
+        const day = now.getDay(), diffToMon = day === 0 ? 6 : day - 1;
+        fromEl.value = toDateInputStr(new Date(now.getFullYear(), now.getMonth(), now.getDate() - diffToMon)); toEl.value = toDateInputStr(now);
+      } else if (preset === "month") { fromEl.value = toDateInputStr(new Date(now.getFullYear(), now.getMonth(), 1)); toEl.value = toDateInputStr(now); }
+      else { fromEl.value = ""; toEl.value = ""; }
       if (shouldRender) renderReportsLedger();
     }
 
@@ -2419,11 +2375,7 @@
       const visibleOrders = getSearchFilteredOrders(dateOrders);
 
       document.getElementById("reportSummaryCards").innerHTML =
-        '<div class="stat-card highlight">' +
-          '<div class="stat-label">Total Income (Excl. Cancelled)</div>' +
-          '<div class="stat-val">₹' + stats.totalIncome + '</div>' +
-          '<div class="stat-sub">Delivered: ' + stats.deliveredCount + ' • Pending: ' + stats.pendingCount + (stats.cancelledCount ? ' • Cancelled: ' + stats.cancelledCount : '') + '</div>' +
-        '</div>' +
+        '<div class="stat-card highlight"><div class="stat-label">Total Income (Excl. Cancelled)</div><div class="stat-val">₹' + stats.totalIncome + '</div><div class="stat-sub">Delivered: ' + stats.deliveredCount + ' • Pending: ' + stats.pendingCount + (stats.cancelledCount ? ' • Cancelled: ' + stats.cancelledCount : '') + '</div></div>' +
         '<div class="stat-card"><div class="stat-label">Total Orders</div><div class="stat-val">' + stats.validOrders + '</div><div class="stat-sub">Avg Order: ₹' + stats.avgOrder + '</div></div>' +
         '<div class="stat-card"><div class="stat-label">Delivered vs Pending</div><div class="stat-val">' + stats.deliveredCount + ' / ' + stats.pendingCount + '</div><div class="stat-sub">' + stats.cancelledCount + ' Cancelled</div></div>' +
         '<div class="stat-card"><div class="stat-label">💵 Cash / COD</div><div class="stat-val" style="color:#15803d;">₹' + stats.codIncome + '</div></div>' +
@@ -2438,8 +2390,7 @@
 
       let visibleValidTotal = 0;
       const rowsHtml = visibleOrders.map(function (o) {
-        const st = o.status || "New";
-        const isCancelled = st === "Cancelled";
+        const st = o.status || "New", isCancelled = st === "Cancelled";
         if (!isCancelled) visibleValidTotal += Number(o.total || 0);
         const itemsSummary = Array.isArray(o.items) ? o.items.map(function (it) { return it.qty + "x " + it.name; }).join(", ") : "";
         const payLabel = isUpiOrder(o) ? ("UPI" + (o.upiUtr ? " (" + o.upiUtr + ")" : "")) : "COD";
@@ -2469,7 +2420,6 @@
     function downloadLedgerCsv() {
       const orders = getSearchFilteredOrders(getDateFilteredOrders());
       if (orders.length === 0) { showToast("No orders to export"); return; }
-
       const headers = ["Date & Time", "Order ID", "Customer Name", "Mobile", "Items Summary", "Payment Mode", "UPI UTR", "Status", "Subtotal (Rs)", "Delivery (Rs)", "Total (Rs)"];
       const lines = [headers.map(csvCell).join(",")];
       let validCount = 0, sumSub = 0, sumDel = 0, sumTotal = 0;
@@ -2516,14 +2466,9 @@
       window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(msg), "_blank");
     }
 
-    // =========================================================================
-    // 11. ADMIN MENU & SHOP SETTINGS
-    // =========================================================================
+    // Admin Menu & Settings
     function renderAdminPanel() {
-      renderAdminStatusToggle();
-      renderAdminSettingsForm();
-      renderAdminMenuList();
-      renderLiveOrders();
+      renderAdminStatusToggle(); renderAdminSettingsForm(); renderAdminMenuList(); renderLiveOrders();
       if (activeAdminTab === "reports") renderReportsLedger();
     }
 
@@ -2539,7 +2484,7 @@
       if (!isAdminUser(currentUser)) return;
       const newStatus = document.getElementById("adminShopOpenSwitch").checked;
       shopSettings.isOpen = newStatus; writeCache(CACHE_KEYS.settings, shopSettings); renderAdminStatusToggle();
-      if (!fb) { showToast("Saved locally (Firebase offline)"); return; }
+      if (!fb) { showToast("Saved locally"); return; }
       showToast("Saving...");
       try { await fb.setDoc(fb.settingsDocRef, { isOpen: newStatus }, { merge: true }); showToast(newStatus ? "Saved! Shop is OPEN 🟢" : "Saved! Shop is CLOSED 🔴"); }
       catch (err) { showFirebaseError("Failed to save shop status: " + (err.code || err.message)); }
@@ -2567,7 +2512,7 @@
         payeeName: document.getElementById("setPayeeName").value.trim() || shopName
       };
       shopSettings = Object.assign({}, shopSettings, updated); writeCache(CACHE_KEYS.settings, shopSettings);
-      if (!fb) { showToast("Saved locally (Firebase offline)"); return; }
+      if (!fb) { showToast("Saved locally"); return; }
       showToast("Saving...");
       try { await fb.setDoc(fb.settingsDocRef, updated, { merge: true }); showToast("Saved! ✅"); }
       catch (err) { showFirebaseError("Failed to save settings: " + (err.code || err.message)); }
@@ -2641,15 +2586,17 @@
     }
 
     // =========================================================================
-    // 12. SAFE FIREBASE INITIALIZATION
+    // 9. SAFE FIREBASE INITIALIZATION & AUTH STATE ROUTING
     // =========================================================================
     function showFirebaseError(reason) {
       firebaseConnected = false;
-      const msg = "Live database issue (" + reason + "). Showing fallback menu. Check internet or Firebase Rules.";
+      const msg = "Live database issue (" + reason + "). Check internet or Firebase Rules.";
       document.getElementById("firebaseErrorText").textContent = msg;
       document.getElementById("firebaseErrorAlert").classList.remove("hidden");
       document.getElementById("adminFirebaseErrorText").textContent = msg;
       document.getElementById("adminFirebaseAlert").classList.remove("hidden");
+      document.getElementById("authGateFirebaseErrorText").textContent = msg;
+      document.getElementById("authGateFirebaseAlert").classList.remove("hidden");
       const pill = document.getElementById("liveSyncBadge");
       pill.className = "live-sync-pill error"; pill.textContent = "🔴 Live Sync Offline (Fallback Mode)";
     }
@@ -2658,12 +2605,21 @@
       firebaseConnected = true;
       document.getElementById("firebaseErrorAlert").classList.add("hidden");
       document.getElementById("adminFirebaseAlert").classList.add("hidden");
+      document.getElementById("authGateFirebaseAlert").classList.add("hidden");
       const pill = document.getElementById("liveSyncBadge");
       pill.className = "live-sync-pill connected"; pill.textContent = "🟢 Live Sync Connected";
     }
 
     async function initFirebaseSafely() {
-      const timeoutId = setTimeout(function () { if (!firebaseConnected) showFirebaseError("Connection timed out"); }, 7000);
+      const timeoutId = setTimeout(function () {
+        if (!authResolved) {
+          authResolved = true;
+          showView("gate");
+          showFirebaseError("Connection timed out");
+        } else if (!firebaseConnected) {
+          showFirebaseError("Connection timed out");
+        }
+      }, 7000);
 
       try {
         const mods = await Promise.all([
@@ -2691,50 +2647,55 @@
           signOut: authMod.signOut
         };
 
+        // Auth State Gate Listener
         authMod.onAuthStateChanged(auth, function (user) {
+          clearTimeout(timeoutId);
+          authResolved = true;
           currentUser = user || null;
-          updateFooterAdminButton();
-          updateHeaderAuthUI();
 
-          if (user) {
+          if (!user) {
+            customerProfile = null;
+            stopOrdersListener();
+            stopCustomerOrdersListener();
+            showView("gate");
+            return;
+          }
+
+          if (isAttemptingAdminLogin && !isAdminUser(user)) {
+            // loginAdminFromGate will sign out and display Access Denied on Admin tab
+            return;
+          }
+
+          if (isAdminUser(user)) {
+            stopCustomerOrdersListener();
+            openOwnerPanel();
+          } else {
+            stopOrdersListener();
+            showView("customer");
+            renderCustomerStore();
             loadCustomerProfile(user.uid);
             startCustomerOrdersListener(user.uid);
-            if (isAdminUser(user) && isAdminViewOpen) {
-              startOrdersListener();
-              renderAdminPanel();
-            } else if (!isAdminUser(user) && isAdminViewOpen) {
-              stopOrdersListener();
-              viewStorefront();
-              showToast("Access Denied: Owner account required.");
-            }
-          } else {
-            customerProfile = null;
-            stopCustomerOrdersListener();
-            stopOrdersListener();
-            if (isAdminViewOpen) viewStorefront();
-          }
-
-          if (document.getElementById("customerModal").classList.contains("open")) {
-            renderCustomerModalState();
-          }
-          if (document.getElementById("checkoutModal").classList.contains("open")) {
-            prefillCheckoutFromProfile();
           }
         });
 
-        const settingsSnap = await fsMod.getDoc(settingsDocRef);
-        if (!settingsSnap.exists()) await fsMod.setDoc(settingsDocRef, DEFAULT_SETTINGS);
+        // Seed initial data if empty
+        try {
+          const settingsSnap = await fsMod.getDoc(settingsDocRef);
+          if (!settingsSnap.exists()) await fsMod.setDoc(settingsDocRef, DEFAULT_SETTINGS);
 
-        const menuSnap = await fsMod.getDocs(menuCollectionRef);
-        if (menuSnap.empty) {
-          await Promise.all(DEFAULT_MENU.map(function (item) {
-            const copy = clone(item); const id = copy.id; delete copy.id;
-            return fsMod.setDoc(fsMod.doc(db, "menuItems", id), copy);
-          }));
+          const menuSnap = await fsMod.getDocs(menuCollectionRef);
+          if (menuSnap.empty) {
+            await Promise.all(DEFAULT_MENU.map(function (item) {
+              const copy = clone(item); const id = copy.id; delete copy.id;
+              return fsMod.setDoc(fsMod.doc(db, "menuItems", id), copy);
+            }));
+          }
+        } catch (seedErr) {
+          console.warn("Seed check skipped/failed:", seedErr.code || seedErr.message);
         }
 
+        // Live Settings Listener
         fsMod.onSnapshot(settingsDocRef, function (docSnap) {
-          clearTimeout(timeoutId);
           markFirebaseConnected();
           if (docSnap.exists()) {
             const data = docSnap.data();
@@ -2743,15 +2704,17 @@
             writeCache(CACHE_KEYS.settings, shopSettings);
           }
           renderCustomerStore();
-          if (isAdminViewOpen) { renderAdminStatusToggle(); renderAdminSettingsForm(); }
+          if (isAdminUser(currentUser)) { renderAdminStatusToggle(); renderAdminSettingsForm(); }
           if (document.getElementById("checkoutModal").classList.contains("open")) {
             if (!shopSettings.isOpen) { closeCheckout(); showToast("Abhi dukan band hai!"); }
             else renderOrderSummary();
           }
-        }, function (err) { clearTimeout(timeoutId); showFirebaseError(err.code || err.message || "settings error"); });
+        }, function (err) {
+          showFirebaseError(err.code || err.message || "settings error");
+        });
 
+        // Live Menu Listener
         fsMod.onSnapshot(menuCollectionRef, function (querySnapshot) {
-          clearTimeout(timeoutId);
           markFirebaseConnected();
           const items = [];
           querySnapshot.forEach(function (d) { items.push(Object.assign({ id: d.id }, d.data())); });
@@ -2765,15 +2728,19 @@
           menuItems = items;
           writeCache(CACHE_KEYS.menu, menuItems);
           renderCustomerStore();
-          if (isAdminViewOpen) renderAdminMenuList();
+          if (isAdminUser(currentUser)) renderAdminMenuList();
           if (document.getElementById("checkoutModal").classList.contains("open")) {
             if (getCartTotals().totalItems === 0) closeCheckout();
             else renderOrderSummary();
           }
-        }, function (err) { clearTimeout(timeoutId); showFirebaseError(err.code || err.message || "menu error"); });
+        }, function (err) {
+          showFirebaseError(err.code || err.message || "menu error");
+        });
       } catch (err) {
         clearTimeout(timeoutId);
+        authResolved = true;
         console.error("Firebase init failed:", err);
+        showView("gate");
         showFirebaseError(err.code || err.message || "CDN blocked or offline");
       }
     }
@@ -2793,3 +2760,4 @@
   </script>
 </body>
 </html>
+```
